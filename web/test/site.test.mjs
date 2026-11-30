@@ -41,3 +41,17 @@ test('November Product Hunt ranks resolve to fifty distinct searchable catalog e
     assert.ok(searchTools(items, {query: launch}).some(tool => tool.id === id), launch);
   }
 });
+
+
+test('November 29 Product Hunt picks resolve to dated profiles and news', () => {
+  const page = renderRoute('/product-hunt-picks', items, {});
+  const news = renderRoute('/news/product-hunt-november-29-voice-publishing-skill-checks', items, {});
+  for (const id of ['voice-cursor', 'nashra', 'skillland']) {
+    assert.ok(items.some(tool => tool.id === id), id);
+    assert.ok(page.includes('href="/tools/' + id + '"'), id);
+  }
+  assert.ok(page.includes('id="november-29-picks"'));
+  assert.ok(page.includes('Product Hunt · #1 on Nov 29'));
+  assert.ok(news.includes('Curated by Ashley Kays'));
+  assert.ok(news.includes('2026-11-29'));
+});
