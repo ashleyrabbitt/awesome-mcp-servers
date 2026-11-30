@@ -4,9 +4,27 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-11-29';
+export const newsEdition = '2026-11-30';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+{
+  id: 'product-hunt-november-29-voice-publishing-skill-checks',
+  date: '2026-11-29',
+  datePublished: '2026-11-30',
+  dateModified: '2026-11-30',
+  topic: 'Productivity',
+  publisher: 'Product Hunt',
+  art: 'review',
+  title: 'Product Hunt’s November 29 leaders cover voice, publishing and skill checks',
+  description: 'Compare Voice Cursor, Nashra and Skillland by the decision each asks a person to review.',
+  summary: 'Voice Cursor, Nashra and Skillland finished first, second and third on Product Hunt’s completed November 29 daily board. Their publishers describe three separate jobs: drafting and revising text by voice, running an expert publishing hub and checking Agent Skills files against documented rules.',
+  takeaway: 'Our take: the useful comparison is the human review point. Voice Cursor needs a transcript check, Nashra needs publishing and consent approval, and Skillland needs a real-task test after its structural score.',
+  action: 'Choose one job and use sample material. Compare the output with a written acceptance check before connecting an account, importing contacts or installing a skill.',
+  caveat: 'Placement reflects Product Hunt activity on one completed daily board. Product descriptions come from the publishers. AI Superpower has not tested these tools, and a launch rank does not establish performance.',
+  sourceTitle: 'Product Hunt daily leaderboard, November 29, 2026',
+  sourceUrl: 'https://www.producthunt.com/leaderboard/daily/2026/11/29',
+  next: ['/product-hunt-picks#november-29-picks', 'Review the three picks and their publisher sources']
+},
 {
   "id": "product-hunt-november-28-marketing-retention-agent-approvals",
   "date": "2026-11-28",
