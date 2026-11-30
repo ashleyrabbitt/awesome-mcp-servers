@@ -102,5 +102,74 @@ export const november28Picks = [
       "checked_at": "2026-11-29",
       "url": "https://www.producthunt.com/leaderboard/daily/2026/11/28"
     }
+  },
+  {
+    "type": "AI apps",
+    "level": "Guided setup",
+    "status": "Documentation reviewed",
+    "tested": false,
+    "date": "2026-11-29",
+    "directory_updated_at": "2026-11-29",
+    "pricing": "Check provider",
+    "id": "dex-telemetry",
+    "name": "Dex Telemetry",
+    "publisher": "Exmergo",
+    "category": "Development",
+    "roles": [
+      "Developers"
+    ],
+    "description": "Dex provides analytics tooling for coding agents. Its telemetry release helps teams inspect analytics work and investigate changes.",
+    "url": "https://trydex.ai/",
+    "sourceUrl": "https://trydex.ai/",
+    "discoveryUrl": "https://www.producthunt.com/products/dex-by-exmergo",
+    "bestFor": "Teams maintaining agent-assisted analytics projects.",
+    "firstTry": "Use a small sample of orders, including one refund. Write down the expected net total before asking for a transformation.",
+    "checkpoint": "Compare the generated metric with the hand calculation and inspect how the refund was treated.",
+    "limitation": "A trace can explain a transformation while the underlying business definition is still wrong.",
+    "permissions": "Use a disposable dataset and a read-only connection until the team reviews the proposed changes.",
+    "hosting": "CLI and hosted services",
+    "tag": "Product Hunt · #5 on Nov 28",
+    "productHuntRank": {
+      "period": "day",
+      "date": "2026-11-28",
+      "rank": 5,
+      "checked_at": "2026-11-29",
+      "url": "https://www.producthunt.com/leaderboard/daily/2026/11/28"
+    }
+  },
+  {
+    "type": "AI apps",
+    "level": "Guided setup",
+    "status": "Documentation reviewed",
+    "tested": false,
+    "date": "2026-11-29",
+    "directory_updated_at": "2026-11-29",
+    "pricing": "Check provider",
+    "id": "superrelay",
+    "name": "Superrelay",
+    "publisher": "Superrelay",
+    "category": "Productivity",
+    "roles": [
+      "Developers",
+      "Product managers"
+    ],
+    "description": "Superrelay brings several support channels into one inbox and uses a connected knowledge base to answer questions and hand cases to a person.",
+    "url": "https://superrelay.com/",
+    "sourceUrl": "https://superrelay.com/",
+    "discoveryUrl": "https://www.producthunt.com/products/superrelay",
+    "bestFor": "Small software teams sharing support across products.",
+    "firstTry": "Create two fictional products with different return policies. Write one support question for each and check which policy the answer cites.",
+    "checkpoint": "Review the citation, the selected product and the information passed to a human when the policy is silent.",
+    "limitation": "A shared inbox makes it especially important to keep each product’s documentation and access rules distinct.",
+    "permissions": "Start with sample tickets and review what information each connected channel can expose.",
+    "hosting": "Hosted service",
+    "tag": "Product Hunt · #6 on Nov 28",
+    "productHuntRank": {
+      "period": "day",
+      "date": "2026-11-28",
+      "rank": 6,
+      "checked_at": "2026-11-29",
+      "url": "https://www.producthunt.com/leaderboard/daily/2026/11/28"
+    }
   }
 ];
