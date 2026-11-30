@@ -4,9 +4,30 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-11-27';
+export const newsEdition = '2026-11-29';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+{
+  "id": "product-hunt-november-28-marketing-retention-agent-approvals",
+  "date": "2026-11-28",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "topic": "Productivity",
+  "publisher": "Product Hunt",
+  "art": "review",
+  "title": "Three Product Hunt leaders put a different decision in front of a human",
+  "description": "Compare a marketing approval, a customer retention signal and a sensitive account change in the November 28 launches.",
+  "summary": "Overads.io, RetainIQ and GrayPass finished first, second and third on the November 28 daily board. Their makers describe three different jobs: reviewing marketing drafts, deciding which customer needs attention and checking control of an account before a sensitive change.",
+  "takeaway": "A marketing manager needs to see the exact post awaiting approval. A customer success lead needs the evidence behind a flag. A product team needs to know what happens when an account change is held. Those are three different buying questions.",
+  "action": "Pick the decision your team actually makes. Use a fictional post, a sample account or a simulated change to write down what a reviewer must see before proceeding. The directory cards include a first task for each tool.",
+  "caveat": "Placement reflects Product Hunt community activity on one day. Product capabilities are attributed to their publishers. AI Superpower has not tested these tools.",
+  "sourceTitle": "Product Hunt daily leaderboard, November 28, 2026",
+  "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/28",
+  "next": [
+    "/product-hunt-picks#november-28-picks",
+    "Explore all three picks and their publisher sources"
+  ]
+},
 {
   id: 'copilot-code-review-billing-december-decision', date: '2026-11-25', datePublished: '2026-11-27', dateModified: '2026-11-27',
   topic: 'Design & tech', publisher: 'GitHub', art: 'review',
