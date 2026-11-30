@@ -1,0 +1,20 @@
+.startup-opportunities {padding-bottom: 4rem}
+.opportunity-header {padding: clamp(2.5rem, 7vw, 6rem) 0 2rem; max-width: 65rem}
+.opportunity-header h1 {font-size: clamp(2.65rem, 7vw, 5.75rem); line-height: 1.02; max-width: 16ch; margin: .4em 0 .25em}
+.opportunity-header .intro {max-width: 65ch; line-height: 1.55}
+.opportunity-header nav, .opportunity-links {display: flex; flex-wrap: wrap; gap: .65rem 1.3rem}
+.opportunity-header nav {margin-top: 1.6rem}
+.opportunity-header nav a {border: 1px solid currentColor; border-radius: 2rem; padding: .55rem .95rem; text-decoration: none}
+.opportunity-section, .opportunity-jobs {scroll-margin-top: 6.5rem; margin-top: 2.5rem}
+.opportunity-section h2, .opportunity-end h2, .opportunity-jobs h2 {font-size: clamp(1.65rem, 3.4vw, 2.7rem); line-height: 1.1; margin: 0 0 .55rem}
+.opportunity-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem}
+.opportunity-card {display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.15rem, 2.5vw, 1.8rem); border: 1px solid #c8c3b9; border-radius: 1rem; background: #fffdf9; color: #292923}
+.opportunity-card h3 {font-size: 1.5rem; line-height: 1.2; margin: .5rem 0}
+.opportunity-card p {margin: 0 0 .8rem; line-height: 1.55}
+.opportunity-card .opportunity-fit {color: #4b4a43}
+.opportunity-status {color: #39543b; font-size: .86rem; font-weight: 700}
+.opportunity-links a, .opportunity-end a {text-decoration: underline; text-underline-offset: .18em}
+.opportunity-card .opportunity-links {margin-top: auto; padding-top: .45rem}
+.opportunity-card .opportunity-links a:first-child {font-weight: 700}
+.opportunity-end {margin: 3rem 0; padding: 1.7rem; background: #ebeede; border-radius: 1rem; color: #292923}
+@media (max-width: 700px) {.opportunity-grid {grid-template-columns: 1fr}}
