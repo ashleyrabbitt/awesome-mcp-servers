@@ -1,11 +1,11 @@
 import {learningPicks} from './explore-data/learning.mjs';
 import {escapeHTML as e} from './catalog.mjs';
 export const learningRoutes=['/events','/learning-picks'];
-const growthFixCutoff = Date.parse('2026-12-03T11:30:00-05:00');
+const growthFixCutoff = Date.parse('2026-12-17T11:30:00-05:00');
 
 export function growthFixRegistration(now = new Date()) {
  if (Number(now) >= growthFixCutoff) return '';
- return `<section class="studio-action-band" aria-labelledby="growth-fix-workshop"><div><h2 id="growth-fix-workshop">Growth Fix Live Workshop</h2><p><time datetime="2026-12-03T12:00:00-05:00">Thursday, December 3, 2026</time> · Noon–1:30 p.m. Eastern · Live online · $97 USD</p><p>Bring a page or follow-up message that gets inquiries. Find one point where customers drop off, draft an improvement and decide how to measure it.</p></div><a class="button" href="https://agency.waymaker.cx/growth-sprint#workshop">Register for Growth Fix · $97 ↗</a></section>`;
+ return `<section class="studio-action-band" aria-labelledby="growth-fix-workshop"><div><h2 id="growth-fix-workshop">Growth Fix Live Workshop</h2><p><time datetime="2026-12-17T12:00:00-05:00">Thursday, December 17, 2026</time> · Noon–1:30 p.m. Eastern · Live online · $97 USD</p><p>Bring a page or follow-up message that gets inquiries. Find one point where customers drop off, draft an improvement and decide how to measure it.</p></div><a class="button" href="https://agency.waymaker.cx/growth-sprint#workshop">Register for Growth Fix · $97 ↗</a></section>`;
 }
 
 export const eventsChecked='2026-11-13';
