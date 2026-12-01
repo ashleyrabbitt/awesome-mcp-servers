@@ -15,3 +15,20 @@ test('analytics loads only on the custom production hosts with the correct measu
   }else assert.equal(scripts.length,0);
  }
 });
+
+test('submitted queries use a fixed vocabulary and result clicks contain an editorial ID',async()=>{
+ const code=await readFile(new URL('../public/analytics.js',import.meta.url),'utf8');
+ const window={},listeners={};
+ const location={hostname:'aisuperpower.cc',origin:'https://aisuperpower.cc',pathname:'/search',search:'?query=private%40example.com'};
+ const document={addEventListener:(name,fn)=>(listeners[name]??=[]).push(fn),createElement:()=>({}),head:{appendChild(){}}};
+ vm.runInNewContext(code,{window,location,document,URL,URLSearchParams});
+ for(const value of ['Shopify MCP','private@example.com']){
+   listeners.submit[0]({target:{id:'search-form',querySelector:()=>({value})}});
+ }
+ const result={href:'https://aisuperpower.cc/guides/shopify-ai-mcp-practical-guide'};
+ for(const fn of listeners.click)fn({target:{closest:selector=>selector==='main a[href]'?result:null}});
+ const commands=window.dataLayer.filter(command=>command[0]==='event');
+ assert.deepEqual(Array.from(commands,c=>c[2].search_term),['shopify mcp','other','other']);
+ assert.equal(commands[2][2].content_id,'shopify-ai-mcp-practical-guide');
+ assert.equal(JSON.stringify(window.dataLayer).includes('private'),false);
+});
