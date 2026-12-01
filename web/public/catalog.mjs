@@ -1,3 +1,4 @@
+import {builderTools} from './ai-builder-tools.mjs';
 import {novemberPricing} from './november-22-pricing.mjs';
 import {taskProducts} from './task-guides/products.mjs';
 import {catalogAdditions} from './explore-data/catalog-additions.mjs';
@@ -25,7 +26,7 @@ import {workflowTools} from './workflow-tools.mjs';
 import {spotlight} from './spotlight.mjs';
 const make=(id,name,publisher,type,category,roles,description,url,hosting,level,permissions,tag,mark,color)=>({id,name,publisher,type,category,roles,description,url,sourceUrl:url,hosting,level,permissions,tag,mark,color,status:'Documentation reviewed',date:'2026-10-06',pricing:'Check provider',tested:false});
 export const curated=[
-...taskProducts,...catalogAdditions,
+...taskProducts,...catalogAdditions,...builderTools,
 ...productHuntNovemberTwenty,
 ...creatorMarketingPicks,
 onCrew,
@@ -72,4 +73,5 @@ export function searchTools(items,{category='All',pricing='All',query='',type='A
 export const roles=['Designers','Marketers','Product managers','Developers','Salespeople','Entrepreneurs','Creators','Educators'];
 export const types=['AI apps','Workflow tools','MCP servers','Plugins','Connectors','Agents','Skills','Security tools'];
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 

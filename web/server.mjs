@@ -55,9 +55,10 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
  // Render filtered searches and dated calendars for direct visits as well as client navigation.
  const timedCalendar=url.pathname==='/events'||url.pathname==='/explore-ai/events-and-conferences';
  const guideSearch=url.searchParams.has('q')&&(exploreRoutes.includes(url.pathname)||url.pathname==='/ai-tasks');
+ const jobSearch=url.pathname==='/jobs'&&url.searchParams.size>0;
  const taskSearch=url.pathname==='/search'&&url.searchParams.has('query');
- if(status===200&&(timedCalendar||guideSearch||taskSearch)){
-   const body=taskSearch?renderRoute(url.pathname+url.search,await bundledCatalog()):url.pathname==='/events'?eventsPage():url.pathname==='/ai-tasks'?taskGuidePage(url.pathname,url.searchParams):explorePage(url.pathname,url.searchParams);
+ if(status===200&&(timedCalendar||guideSearch||taskSearch||jobSearch)){
+   const body=jobSearch?renderRoute(url.pathname+url.search,[]):taskSearch?renderRoute(url.pathname+url.search,await bundledCatalog()):url.pathname==='/events'?eventsPage():url.pathname==='/ai-tasks'?taskGuidePage(url.pathname,url.searchParams):explorePage(url.pathname,url.searchParams);
    const template=await readFile(filename,'utf8');
    const html=template.replace(/(<main id="main" tabindex="-1">)[\s\S]*?(<\/main>)/,(_,start,end)=>start+body+end);
    res.writeHead(200,{...security,'Content-Type':mime['.html'],'Cache-Control':'no-cache'});
@@ -67,6 +68,7 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
  }catch{res.writeHead(500,{...security,'Content-Type':'text/plain'});res.end('Something went wrong. Please try again.')}
 })}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const port=Number(process.env.PORT)||8080;const server=createServer();const stopDigest=process.env.SUPERPOWERS_BUSINESS_KEY?startDigestWorker():()=>{};server.listen(port,'0.0.0.0',()=>console.log(`Superpowers listening on port ${port}`));process.on('SIGTERM',()=>{stopDigest();server.close(()=>process.exit(0));})}
+
 
 
 

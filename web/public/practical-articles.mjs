@@ -1,3 +1,4 @@
+import {watchGuides} from './ai-watch-guides.mjs';
 import {fieldGuides} from './ai-field-guides.mjs';
 import {productOpeningGuide} from './product-opening-guide.mjs';
 import {partnerGuides} from './partner-guides.mjs';
@@ -15,7 +16,7 @@ import {usefulArticles} from './useful-articles.mjs';
 const table=(caption,headers,rows)=>`<div class="article-table" role="region" aria-label="${caption}" tabindex="0"><table><caption>${caption}</caption><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const prompt=text=>`<pre class="article-prompt"><code>${text}</code></pre>`;
 const dates={datePublished:'2026-10-16',dateModified:'2026-10-16'};
-export const practicalArticles=[...fieldGuides,productOpeningGuide,...partnerGuides,...novemberSeventeenGuides,...novemberPracticalGuides,...roleArticles,...agentStarterArticles,...aiBusinessArticles,...mercorArticles,...agentWorkflowArticles,...futureWorkKnowledgeArticles,...aiCreationArticles,...usefulArticles,
+export const practicalArticles=[...fieldGuides,...watchGuides,productOpeningGuide,...partnerGuides,...novemberSeventeenGuides,...novemberPracticalGuides,...roleArticles,...agentStarterArticles,...aiBusinessArticles,...mercorArticles,...agentWorkflowArticles,...futureWorkKnowledgeArticles,...aiCreationArticles,...usefulArticles,
  {
   ...dates,dateModified:'2026-10-29',id:'chatgpt-vs-claude-vs-gemini',category:'CHOOSING YOUR TOOLS',title:'ChatGPT vs Claude vs Gemini: how to choose for real work',
   intro:'Compare three AI assistants with the same task, a simple scorecard and a clear spending decision.',
@@ -126,6 +127,7 @@ SCOPE AND SOURCES: [insert]`)}`},
   next:'Need help scoping the pilot? Explore workflow setup and agree the requirements before implementation.'
  }
 ];
+
 
 
 

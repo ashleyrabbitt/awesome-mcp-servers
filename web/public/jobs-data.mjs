@@ -1,3 +1,4 @@
+import {expandedJobs} from './expanded-ai-jobs.mjs';
 import {careerPicks} from './explore-data/careers.mjs';
 // Curation date only. Do not treat checkedAt as the employer's posting date.
 export const jobsEdition = '2026-11-30';
@@ -5,6 +6,7 @@ export const jobsEdition = '2026-11-30';
 const checked = {checkedAt: '2026-11-30', status: 'Open when checked'};
 
 export const jobs = [
+  ...expandedJobs,
   ...careerPicks.filter(row=>row.kind==='opening').map(row=>({
     id:row.id,title:row.role,company:row.employer,category:row.category,workplace:row.workMode,
     location:row.location,locationNotes:row.locationNotes||row.location,employmentType:row.employmentType,
@@ -118,3 +120,4 @@ export const jobs = [
     applicationUrl: 'https://job-boards.greenhouse.io/securityscorecard/jobs/8324966'
   }
 ];
+

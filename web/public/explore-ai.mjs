@@ -40,8 +40,10 @@ const taskCards = tasks.map(t=>({group:'guides',title:t.title,description:t.desc
 const productCards = taskProducts.map(p=>({group:'work',title:p.name,description:p.description,tryThis:p.firstTry,url:p.url,sourceLabel:'Read the task guide',sourceUrl:taskBase+'/'+p.task,toolId:p.id,tags:[p.category,p.pricing_model],date:p.date}));
 const searchTaskCards=searchGuides.map(g=>({group:'guides',title:g.title,description:g.description,tryThis:g.sample,url:g.path,sourceLabel:g.products[0][0],sourceUrl:g.products[0][1],tags:[g.group,...g.keywords]}));
 const fieldResources = [
-  ['models','Who makes which AI models?',fieldLinks.companies,'OpenAI, Anthropic, Google DeepMind, Alibaba, Mistral and DeepSeek, with dated API prices.','Compare candidates on one task.', ['Companies','LLMs','GPT','Claude','Gemini','Qwen','Mistral','DeepSeek']],
-  ['follow','Five people shaping AI',fieldLinks.people,'Explore Fei-Fei Li, Demis Hassabis, Andrej Karpathy, Neha Goswami and Farzad Mesbahi.','Choose one question and open the primary source.', ['Leaders','People','Research']],
+  ['guides','Five AI startups behind familiar features',fieldLinks.startups,'Explore hosted compute, speech recognition and retrieval, with six directory profiles.','Try one voice clip or download the sample FAQ.', ['Startups','Voice','Search','Modal','AssemblyAI','Deepgram','LanceDB','turbopuffer']],
+  ['news','What to expect from AI in 2027, 2028 and beyond',fieldLinks.forecast,'A scenario watchlist for AI adoption, careers and computing capacity.','Choose a signal that would change your forecast.', ['AI outlook','Economy','Forecast','2027','2028','2030']],
+  ['models','Who makes which AI models?',fieldLinks.companies,'OpenAI, Anthropic, Google DeepMind, Alibaba, Mistral, DeepSeek, Cohere and IBM, with model examples and dated prices.','Compare candidates on one task.', ['Companies','LLMs','GPT','Claude','Gemini','Qwen','Mistral','DeepSeek']],
+  ['follow','Eleven people shaping AI',fieldLinks.people,'Meet educators, researchers, company builders and commentators through the work they publish.','Choose one question and open the primary source.', ['Leaders','People','Research']],
   ['follow','Farzad on the AI economy',fieldLinks.outlook,'Three recent videos on labor, ownership and Google’s computing infrastructure.','Compare one forecast with employment data.', ['Farzad','Jobs','Economy','Future of work']],
   ['guides','Design a better AI tutor response',fieldLinks.career,'A real design opening with a 45-minute independent portfolio exercise.','Correct a fictional tutor’s arithmetic and test the retry state.', ['Jobs','Portfolio','CodePath','Career']]
 ].map(([group,title,url,description,tryThis,tags])=>({group,title,url,description,tryThis,tags,date:'2026-11-30',sourceUrl:url,sourceLabel:'AI Superpower guide',actionLabel:'Read the guide'}));
@@ -109,3 +111,4 @@ export function explorePage(path,params=new URLSearchParams(),now=new Date()){
     `<div class="resource-summary"><p role="status">${count} ${count===1?'resource':'resources'}${query?' matching “'+e(query)+'”':''}</p>${query?`<a href="${path}">Clear search</a>`:''}${topic?`<a href="${topic.more[0]}">${e(topic.more[1])}</a>`:''}</div>${results||'<p>Try a broader search or browse all resource topics.</p>'}` }
     <p class="resource-edition">Edition reviewed ${edition}. Check the provider for current access, pricing and availability.</p></div>`;
 }
+
