@@ -53,12 +53,13 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
  let status=200;try{const info=await stat(filename);if(info.isDirectory())filename=path.join(filename,'index.html');await stat(filename)}catch{status=404;filename=path.join(root,'404/index.html')}
  if(status===200&&(decoded.endsWith('/index.html')||(decoded!=='/'&&decoded.endsWith('/')))){const canonicalPath=decoded.replace(/\/index\.html$/,'').replace(/\/$/,'')||'/';res.writeHead(308,{...security,Location:canonicalPath+url.search});res.end();return}
  // Render filtered searches and dated calendars for direct visits as well as client navigation.
- const timedCalendar=url.pathname==='/events'||url.pathname==='/explore-ai/events-and-conferences';
+ const timedWorkshops=url.pathname==='/workshops';
+ const timedCalendar=timedWorkshops||url.pathname==='/events'||url.pathname==='/explore-ai/events-and-conferences';
  const guideSearch=url.searchParams.has('q')&&(exploreRoutes.includes(url.pathname)||url.pathname==='/ai-tasks');
  const jobSearch=url.pathname==='/jobs'&&url.searchParams.size>0;
  const taskSearch=url.pathname==='/search'&&url.searchParams.has('query');
  if(status===200&&(timedCalendar||guideSearch||taskSearch||jobSearch)){
-   const body=jobSearch?renderRoute(url.pathname+url.search,[]):taskSearch?renderRoute(url.pathname+url.search,await bundledCatalog()):url.pathname==='/events'?eventsPage():url.pathname==='/ai-tasks'?taskGuidePage(url.pathname,url.searchParams):explorePage(url.pathname,url.searchParams);
+   const body=(timedWorkshops||jobSearch)?renderRoute(url.pathname+url.search,[]):taskSearch?renderRoute(url.pathname+url.search,await bundledCatalog()):url.pathname==='/events'?eventsPage():url.pathname==='/ai-tasks'?taskGuidePage(url.pathname,url.searchParams):explorePage(url.pathname,url.searchParams);
    const template=await readFile(filename,'utf8');
    const html=template.replace(/(<main id="main" tabindex="-1">)[\s\S]*?(<\/main>)/,(_,start,end)=>start+body+end);
    res.writeHead(200,{...security,'Content-Type':mime['.html'],'Cache-Control':'no-cache'});
