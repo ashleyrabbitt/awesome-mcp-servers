@@ -1,3 +1,4 @@
+import {december1News} from './december-1-news.mjs';
 import {november30News} from './november-30-news.mjs';
 import {readingPicks} from './explore-data/reading.mjs';
 import {novemberTwentyNews} from './november-20-news.mjs';
@@ -5,9 +6,10 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-11-30';
+export const newsEdition = '2026-12-01';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+  ...december1News,
   ...november30News,
 {
   id: 'product-hunt-november-29-voice-publishing-skill-checks',
