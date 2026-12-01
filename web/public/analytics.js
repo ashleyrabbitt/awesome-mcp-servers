@@ -12,6 +12,10 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[data-job-apply]');
+    if (link) window.gtag('event', 'job_employer_click', {job_id: link.dataset.jobApply, page_path: location.pathname});
+  });
   const script = document.createElement('script');
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=G-R9X4RKWE12';

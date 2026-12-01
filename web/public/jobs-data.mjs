@@ -1,8 +1,8 @@
 import {careerPicks} from './explore-data/careers.mjs';
 // Curation date only. Do not treat checkedAt as the employer's posting date.
-export const jobsEdition = '2026-11-21';
+export const jobsEdition = '2026-11-30';
 
-const checked = {checkedAt: '2026-11-20', status: 'Open when checked'};
+const checked = {checkedAt: '2026-11-30', status: 'Open when checked'};
 
 export const jobs = [
   ...careerPicks.filter(row=>row.kind==='opening').map(row=>({
@@ -20,16 +20,6 @@ export const jobs = [
     requirements: ['Miami candidates only; the role is in-office.', 'Experience deploying agents and integrating GTM tools.', 'Python or TypeScript, LLM APIs, SQL and cloud experience.'],
     sourceUrl: 'https://job-boards.greenhouse.io/safariai/jobs/5200856007',
     applicationUrl: 'https://job-boards.greenhouse.io/safariai/jobs/5200856007'
-  },
-  {
-    ...checked, id: 'unframe-regional-gm-florida-4861847101',
-    title: 'Regional GM — Florida', company: 'Unframe',
-    location: 'Florida; Miami and Tampa listed', workplace: 'Remote', employmentType: 'Not specified', category: 'Sales & leadership',
-    description: 'Lead enterprise sales and build a regional pipeline for AI applications, working with the company’s sales leadership and founders.',
-    whyItMatters: 'A Florida-focused opportunity for enterprise technology sellers who can translate AI capabilities into business outcomes.',
-    requirements: ['Remote role based in Florida.', '8+ years in enterprise software sales.', 'Experience closing $1M+ annual-contract-value deals and working with technical buyers.'],
-    sourceUrl: 'https://job-boards.greenhouse.io/unframe/jobs/4861847101',
-    applicationUrl: 'https://job-boards.greenhouse.io/unframe/jobs/4861847101'
   },
   {
     ...checked, id: 'unframe-full-stack-engineer-5010248101',
@@ -94,16 +84,6 @@ export const jobs = [
     salary: '$130,000–$160,000 USD; location and experience-dependent',
     sourceUrl: 'https://job-boards.greenhouse.io/honehealth/jobs/5209898008',
     applicationUrl: 'https://job-boards.greenhouse.io/honehealth/jobs/5209898008'
-  },
-  {
-    ...checked, id: 'triple-whale-senior-pmm-ai-5460035008',
-    title: 'Senior Product Marketing Manager, AI', company: 'Triple Whale',
-    location: 'United States', workplace: 'Remote', employmentType: 'Not specified', category: 'Marketing & growth',
-    description: 'Own positioning, messaging, content and competitive intelligence for Moby, Triple Whale’s AI product for commerce.',
-    whyItMatters: 'A role for marketers who can evaluate AI products hands-on and explain their practical value to ecommerce businesses.',
-    requirements: ['Remote within the U.S.', 'Direct experience marketing AI products or working at an AI company.', 'Technical fluency, writing, visual storytelling and demo creation.'],
-    sourceUrl: 'https://job-boards.greenhouse.io/triplewhale/jobs/5460035008',
-    applicationUrl: 'https://job-boards.greenhouse.io/triplewhale/jobs/5460035008'
   },
   {
     ...checked, id: 'prolific-senior-pmm-ai-5033481101',

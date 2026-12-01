@@ -1,3 +1,4 @@
+import {fieldLinks} from './ai-field-guides.mjs';
 import {searchGuides} from './task-guides/search-guides.mjs';
 import {taskProducts} from './task-guides/products.mjs';
 import {tasks,taskBase,reading} from './task-guides/tasks.mjs';
@@ -38,7 +39,13 @@ const prompts = practicePrompts.map(p=>({...p,group:'prompts',tags:['Prompt temp
 const taskCards = tasks.map(t=>({group:'guides',title:t.title,description:t.description,tryThis:t.steps[0],url:taskBase+'/'+t.id,sourceLabel:reading[t.id][0],sourceUrl:reading[t.id][1],tags:[t.group,...t.keywords.slice(0,2)]}));
 const productCards = taskProducts.map(p=>({group:'work',title:p.name,description:p.description,tryThis:p.firstTry,url:p.url,sourceLabel:'Read the task guide',sourceUrl:taskBase+'/'+p.task,toolId:p.id,tags:[p.category,p.pricing_model],date:p.date}));
 const searchTaskCards=searchGuides.map(g=>({group:'guides',title:g.title,description:g.description,tryThis:g.sample,url:g.path,sourceLabel:g.products[0][0],sourceUrl:g.products[0][1],tags:[g.group,...g.keywords]}));
-const allResources = [...taskCards,...searchTaskCards,...productCards,...toolPicks,...technologyPicks,...learningPicks,...readingPicks,...careerPicks,...prompts];
+const fieldResources = [
+  ['models','Who makes which AI models?',fieldLinks.companies,'OpenAI, Anthropic, Google DeepMind, Alibaba, Mistral and DeepSeek, with dated API prices.','Compare candidates on one task.', ['Companies','LLMs','GPT','Claude','Gemini','Qwen','Mistral','DeepSeek']],
+  ['follow','Five people shaping AI',fieldLinks.people,'Explore Fei-Fei Li, Demis Hassabis, Andrej Karpathy, Neha Goswami and Farzad Mesbahi.','Choose one question and open the primary source.', ['Leaders','People','Research']],
+  ['follow','Farzad on the AI economy',fieldLinks.outlook,'Three recent videos on labor, ownership and Google’s computing infrastructure.','Compare one forecast with employment data.', ['Farzad','Jobs','Economy','Future of work']],
+  ['guides','Design a better AI tutor response',fieldLinks.career,'A real design opening with a 45-minute independent portfolio exercise.','Correct a fictional tutor’s arithmetic and test the retry state.', ['Jobs','Portfolio','CodePath','Career']]
+].map(([group,title,url,description,tryThis,tags])=>({group,title,url,description,tryThis,tags,date:'2026-11-30',sourceUrl:url,sourceLabel:'AI Superpower guide',actionLabel:'Read the guide'}));
+const allResources = [...fieldResources,...taskCards,...searchTaskCards,...productCards,...toolPicks,...technologyPicks,...learningPicks,...readingPicks,...careerPicks,...prompts];
 const sampleTitles = {
   guides:'Practice briefs, product comparisons and result checks', popular:'ChatGPT, Gemini and Claude', work:'Design, development, creative work and fun', marketplaces:'Dated launch ranks and software deals',
   agents:'Notion Custom Agents and Copilot Studio', extensions:'Figma MCP, Theme Factory and Claude plugins', models:'Model IDs, inputs and benchmarks',
@@ -67,7 +74,7 @@ function card(row){
   const source = row.sourceUrl && row.sourceUrl!==target;
   const referral = row.group==='work' && affiliateFor(row.toolId);
   const primaryLink = referral?toolLink({id:row.toolId,name:row.title},'Open '+row.title,'resource-referral'):
-    `<a ${target.startsWith('/guides/')?'data-editorial-link ':''}href="${e(target)}">${row.kind==='job board'?'Browse open roles':actions[row.group]}</a>`;
+    `<a ${target.startsWith('/guides/')?'data-editorial-link ':''}href="${e(target)}">${row.kind==='job board'?'Browse open roles':e(row.actionLabel||actions[row.group])}</a>`;
   const tags = row.tags.join(' · ');
   return `<article class="resource-card"><div class="resource-card-meta">${e(tags)}</div><div class="resource-card-title">${logo?`<img src="${e(logo)}" width="36" height="36" loading="lazy" alt="">`:''}<h3>${e(row.title)}</h3></div>
     ${date?`<p class="resource-date">${date}</p>`:''}${row.group==='popular'?`<p><strong>Ranking evidence</strong> · ${e(row.sourceLabel)}. Measure: monthly visits to the full product website.</p>`:''}${row.toolId?`<p><strong>Why it’s featured</strong> · ${e(row.description)}</p><small>Editorial selection reviewed November 22, 2026</small>`:`<p>${e(row.description)}</p>`}

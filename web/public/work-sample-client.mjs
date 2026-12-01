@@ -4,6 +4,17 @@ const key='aisuperpower-work-sample-v1';
 export function workSampleMetric(action){return ['example','download_md','download_txt','copy'].includes(action)?{name:'work_sample_action',params:{action,page_path:'/work-sample-builder'}}:null;}
 export function installWorkSample(){
  let form=null;
+ const completionKey=key+'-exported';
+ let exported=false;
+ const resetExport=()=>{exported=false;try{localStorage.removeItem(completionKey);}catch{}};
+ const recordCompletedExport=sample=>{
+   if(exported || !sampleReady(sample) || ['output','personal','checks','result'].some(field=>sample[field]===sampleExample[field]))return;
+   if(!browserMeasurementAllowed(window) || typeof window.gtag!=='function')return;
+   try{if(localStorage.getItem(completionKey))return;}catch{}
+   window.gtag('event','work_sample_completed',{page_path:'/work-sample-builder'});
+   exported=true;
+   try{localStorage.setItem(completionKey,'1');}catch{}
+ };
  const measure=action=>{const metric=workSampleMetric(action);if(metric&&browserMeasurementAllowed(window)&&typeof window.gtag==='function')window.gtag('event',metric.name,metric.params);};
  const status=text=>{const n=document.querySelector('#sample-save-status');if(n)n.textContent=text;};
  const read=()=>cleanSample(Object.fromEntries(new FormData(form)));
@@ -16,13 +27,13 @@ export function installWorkSample(){
  document.addEventListener('change',ev=>{if(form?.contains(ev.target)){show();save();}});
  document.addEventListener('submit',ev=>{if(ev.target===form)ev.preventDefault();});
  document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b||!form)return;
-  if(b.hasAttribute('data-sample-example')){fill(cleanSample(sampleExample));save();measure('example');status('Fictional practice example loaded. Replace it with your own work before sharing.');}
-  if(b.hasAttribute('data-sample-clear')){fill(cleanSample());try{localStorage.removeItem(key);status('Draft cleared from this browser.');}catch{status('Fields cleared. Browser storage could not be updated.');}form.elements.namedItem('title').focus();}
+  if(b.hasAttribute('data-sample-example')){resetExport();fill(cleanSample(sampleExample));save();measure('example');status('Fictional practice example loaded. Replace it with your own work before sharing.');}
+  if(b.hasAttribute('data-sample-clear')){resetExport();fill(cleanSample());try{localStorage.removeItem(key);status('Draft cleared from this browser.');}catch{status('Fields cleared. Browser storage could not be updated.');}form.elements.namedItem('title').focus();}
   if(b.hasAttribute('data-sample-download')||b.hasAttribute('data-sample-copy')){
    if(!form.reportValidity())return;
-   const content=sampleMarkdown(read());
-   if(b.hasAttribute('data-sample-copy')){try{await navigator.clipboard.writeText(content);measure('copy');status('Case study copied. Review it before sharing.');}catch{status('Copy was unavailable. Use a download button instead.');}return;}
-   const ext=b.dataset.sampleDownload==='txt'?'txt':'md',blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-ai-work-sample.'+ext;a.click();measure('download_'+ext);setTimeout(()=>URL.revokeObjectURL(url),1000);status('Download prepared. Review the file before sharing it.');
+   const sample=read(),content=sampleMarkdown(sample);
+   if(b.hasAttribute('data-sample-copy')){try{await navigator.clipboard.writeText(content);measure('copy');recordCompletedExport(sample);status('Case study copied. Review it before sharing.');}catch{status('Copy was unavailable. Use a download button instead.');}return;}
+   const ext=b.dataset.sampleDownload==='txt'?'txt':'md',blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-ai-work-sample.'+ext;a.click();measure('download_'+ext);recordCompletedExport(sample);setTimeout(()=>URL.revokeObjectURL(url),1000);status('Download prepared. Review the file before sharing it.');
   }
  });
 }

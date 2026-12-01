@@ -30,7 +30,7 @@ test('a direct search renders the matching source without client JavaScript',asy
     const response=await fetch(root+'/explore-ai?q=Farzad');
     assert.equal(response.status,200);assert.match(response.headers.get('x-robots-tag'),/noindex/);
     const html=await response.text();
-    assert.match(html,/1 resource matching/);assert.match(html,/farzad.fm\/fznews\/optimus-goes-to-school-before-work/);
+    assert.match(html,/resources matching/);assert.match(html,/href="\/guides\/farzad-ai-economy-outlook"/);assert.match(html,/farzad.fm\/fznews\/optimus-goes-to-school-before-work/);
     const blank=await fetch(root+'/explore-ai?q=zzzz-no-match');
     assert.match(await blank.text(),/0 resources matching/);
   }finally{await new Promise(resolve=>server.close(resolve));}
