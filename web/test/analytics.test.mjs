@@ -23,7 +23,7 @@ test('submitted queries use a fixed vocabulary and result clicks contain an edit
  const document={addEventListener:(name,fn)=>(listeners[name]??=[]).push(fn),createElement:()=>({}),head:{appendChild(){}}};
  vm.runInNewContext(code,{window,location,document,URL,URLSearchParams});
  for(const value of ['Shopify MCP','private@example.com']){
-   listeners.submit[0]({target:{id:'search-form',querySelector:()=>({value})}});
+   listeners.submit[0]({target:{id:value==='Shopify MCP'?'task-search':'directory-search',querySelector:()=>({value})}});
  }
  const result={href:'https://aisuperpower.cc/guides/shopify-ai-mcp-practical-guide'};
  for(const fn of listeners.click)fn({target:{closest:selector=>selector==='main a[href]'?result:null}});

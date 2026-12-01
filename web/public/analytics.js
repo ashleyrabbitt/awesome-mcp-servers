@@ -29,7 +29,7 @@
   });
   document.addEventListener('submit', event => {
     const form = event.target;
-    if (!['search-form','directory-search'].includes(form.id)) return;
+    if (!['search-form','task-search','directory-search'].includes(form.id)) return;
     const term = searchTerm(form.querySelector('[name="q"],[name="query"]')?.value);
     if (term) window.gtag('event','search',{search_term:term,...safePage()});
   }, true);
