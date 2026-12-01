@@ -1,5 +1,26 @@
 export const december1News = [
   {
+    "id": "google-search-console-ai-clicks-query-groups",
+    "date": "2026-12-01",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "topic": "Industry",
+    "publisher": "Google",
+    "art": "data",
+    "title": "Google adds click reporting for AI Overviews and AI Mode",
+    "description": "Publishers can compare clicks with impressions from Google’s AI search features. Topic-level reporting is rolling out separately.",
+    "summary": "Google announced that Search Console is adding clicks and click-through rates for AI search appearances worldwide. It also described two ways to examine a topic: groups of related searches and the share of AI impressions a site receives for a group. Google says the groups will roll out over the coming weeks.",
+    "takeaway": "An AI answer can mention a page, a reader can follow the link, and that visitor can use the resource. Tracking those steps separately helps an editor decide whether to improve the answer, its title or the next action on the page.",
+    "action": "Choose a guide. Record its AI-search impressions and clicks for a fixed period where the report allows it. Separately record completed downloads or genuine inquiries on that landing page. Save the date you changed the guide so you can repeat the comparison.",
+    "caveat": "The announcement concerns Google Search. Other assistants have their own reporting. Landing-page totals alone cannot identify which visitors came from an AI answer. Availability of the new fields may vary during rollout.",
+    "sourceTitle": "Google Search · Build your audience and measure performance with new Search updates · December 1, 2026",
+    "sourceUrl": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+    "next": [
+      "/ai-tasks",
+      "Find a practical task to test"
+    ]
+  },
+  {
     id: 'openai-aws-bedrock-agents-cyber-credits',
     date: '2026-12-01',
     datePublished: '2026-12-01',
