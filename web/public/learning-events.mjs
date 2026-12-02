@@ -1,7 +1,6 @@
 import {learningPicks} from './explore-data/learning.mjs';
 import {escapeHTML as e} from './catalog.mjs';
 export const learningRoutes=['/events','/learning-picks'];
-const growthFixCutoff = Date.parse('2026-12-17T11:30:00-05:00');
 
 const businessWorkshopCloses = Date.parse('2026-12-08T08:25:00-05:00');
 
@@ -10,9 +9,8 @@ export function businessWorkshopRegistration(now = new Date()) {
  return `<section class="studio-action-band" aria-labelledby="business-workshop"><div><h2 id="business-workshop">AI for Your Business</h2><p><time datetime="2026-12-08T09:00:00-05:00">Tuesday, December 8, 2026</time> · 9 a.m.–1 p.m. Eastern · Royal Palm Beach or live on Zoom · $197 per seat</p><p>Bring a customer email with identifying details removed. Build a workflow that drafts your next reply, test it on your example, and decide what you need to review before sending.</p><p>Choose your attendance format at registration. Booking closes at 8:25 a.m. Eastern on December 8 or when the 20 seats fill.</p></div><a class="button" href="https://waymaker.cx/services/ai-game-plan/workshops/v2?utm_source=aisuperpower&amp;utm_medium=referral&amp;utm_campaign=ai_for_business_dec8#register">Register with Waymaker · $197 ↗</a></section>`;
 }
 
-export function growthFixRegistration(now = new Date()) {
- if (Number(now) >= growthFixCutoff) return '';
- return `<section class="studio-action-band" aria-labelledby="growth-fix-workshop"><div><h2 id="growth-fix-workshop">Growth Fix Live Workshop</h2><p><time datetime="2026-12-17T12:00:00-05:00">Thursday, December 17, 2026</time> · Noon–1:30 p.m. Eastern · Live online · $97 USD</p><p>Bring a page or follow-up message that gets inquiries. Find one point where customers drop off, draft an improvement and decide how to measure it.</p></div><a class="button" href="https://agency.waymaker.cx/growth-sprint#workshop">Register for Growth Fix · $97 ↗</a></section>`;
+export function growthFixRegistration() {
+ return `<section class="studio-action-band" aria-labelledby="growth-fix-workshop"><div><h2 id="growth-fix-workshop">Where do good inquiries stall?</h2><p>The group workshop is paused. With the $497 Growth Fix, Ashley helps you simplify one offer, its inquiry step and the first customer reply.</p></div><a href="https://agency.waymaker.cx/growth-sprint?utm_source=aisuperpower&amp;utm_medium=referral&amp;utm_campaign=growth_fix">Explore the implementation service →</a></section>`;
 }
 
 export const eventsChecked='2026-11-13';
