@@ -5,6 +5,25 @@ import {newsStories,newsEdition,newsTopics} from '../public/news-data.mjs';
 import {renderRoute} from '../public/views.mjs';
 import {pageSEO} from '../public/seo.mjs';
 
+test('December 2 briefs keep company claims, review boundaries and source dates explicit',()=>{
+  const ids=[
+    'chatgpt-dots-wider-rollout-plugin-approval-check',
+    'openai-frontier-intelligence-demand-workflow-measure',
+    'microsoft-school-ai-transparency-controls-family-check'
+  ];
+  assert.equal(newsEdition,'2026-12-02');
+  for(const id of ids){
+    const story=newsStories.find(s=>s.id===id);
+    assert.equal(story.date,'2026-12-02');
+    assert.equal(story.datePublished,'2026-12-02');
+    assert.equal(story.dateModified,'2026-12-02');
+    assert.ok(renderRoute('/news',[]).includes('/news/'+id));
+  }
+  assert.match(newsStories.find(s=>s.id===ids[0]).caveat,/has not tested/);
+  assert.match(newsStories.find(s=>s.id===ids[1]).caveat,/not an independent market study/);
+  assert.match(newsStories.find(s=>s.id===ids[2]).takeaway,/product default/);
+});
+
 test('November 18 sandbox brief separates MCP permissions and preserves earlier dates',()=>{
   const story=newsStories.find(s=>s.id==='codex-sandbox-mcp-permission-boundaries');
   assert.equal(story.date,'2026-11-18');
