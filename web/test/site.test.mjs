@@ -55,3 +55,15 @@ test('November 29 Product Hunt picks resolve to dated profiles and news', () => 
   assert.ok(news.includes('Curated by Ashley Kays'));
   assert.ok(news.includes('2026-11-29'));
 });
+
+test('December 2 Product Hunt picks resolve to profiles and a sourced brief', () => {
+  const page = renderRoute('/product-hunt-picks', items, {});
+  const news = renderRoute('/news/product-hunt-december-2-wellows-ergo-zaps-review-points', items, {});
+  for (const id of ['wellows-2', 'amazon-ergo', 'next-gen-zaps']) {
+    assert.ok(items.some(tool => tool.id === id), id);
+    assert.ok(page.includes('href="/tools/' + id + '"'), id);
+    assert.ok(renderRoute('/tools/' + id, items, {}).includes('Product Hunt'));
+  }
+  assert.ok(page.includes('id="december-2-picks"'));
+  assert.ok(news.includes('Product Hunt daily leaderboard, December 2, 2026'));
+});
