@@ -7,7 +7,7 @@ import {workflows,guides} from '../public/content.mjs';
 import {createServer} from '../server.mjs';
 const imported=JSON.parse(await readFile(new URL('../public/imported.json',import.meta.url),'utf8'));
 const items=[...curated,...imported];
-test('catalog records have unique IDs, sources, honest evidence labels and routable links',()=>{assert.equal(items.length,1069);assert.equal(new Set(items.map(t=>t.id  )).size,1069);for(const t of items){assert.match(t.id,/^[a-z0-9-]+$/);assert.equal(new URL(t.url).protocol,'https:');assert.equal(new URL(t.sourceUrl).protocol,'https:');assert.ok(t.description);assert.equal(t.tested,false);assert.ok(['Documentation reviewed','Publisher documentation reviewed','Community listing'].includes(t.status))}assert.equal(curated.length,583)});
+test('catalog records have unique IDs, sources, honest evidence labels and routable links',()=>{assert.equal(items.length,1072);assert.equal(new Set(items.map(t=>t.id  )).size,1072);for(const t of items){assert.match(t.id,/^[a-z0-9-]+$/);assert.equal(new URL(t.url).protocol,'https:');assert.equal(new URL(t.sourceUrl).protocol,'https:');assert.ok(t.description);assert.equal(t.tested,false);assert.ok(['Documentation reviewed','Publisher documentation reviewed','Community listing'].includes(t.status))}assert.equal(curated.length,586)});
 test('search, role, type and review filters intersect and reset correctly',()=>{assert.ok(searchTools(items,{query:'figma',role:'Designers',reviewed:true}).some(t=>t.id==='figma'));assert.equal(searchTools(items,{type:'Plugins',reviewed:true}).length,10);assert.equal(searchTools(items,{query:'no-match-zzzz'}).length,0);assert.equal(searchTools(items,{savedOnly:true,saved:['figma','notion']}).length,2);assert.ok(searchTools(items,{role:'Developers'}).every(t=>t.roles.includes('Developers')));assert.equal(searchTools(items,{reviewed:true}).length,579)});
 test('every workflow resolves its tools and contains an actionable review step',()=>{assert.equal(workflows.length,12);assert.equal(guides.length,50);for(const w of workflows){assert.ok(w.tools.every(id=>curated.some(t=>t.id===id)));assert.equal(w.steps.length,3);assert.ok(w.prompt&&w.review&&w.output)}});
 test('untrusted query and catalog strings are escaped in rendered HTML',()=>{const attack='<img src=x onerror=alert(1)>';assert.ok(!renderRoute('/directory?role='+encodeURIComponent(attack),items).includes(attack));assert.ok(!renderRoute('/contact?topic='+encodeURIComponent(attack),items).includes(attack));const evil={...curated[0],id:'malicious',name:attack,description:attack,publisher:attack};const html=renderRoute('/tools/malicious',[evil]);assert.ok(!html.includes(attack));assert.ok(html.includes('&lt;img'))});
@@ -46,7 +46,7 @@ test('November Product Hunt ranks resolve to fifty distinct searchable catalog e
 test('November 29 Product Hunt picks resolve to dated profiles and news', () => {
   const page = renderRoute('/product-hunt-picks', items, {});
   const news = renderRoute('/news/product-hunt-november-29-voice-publishing-skill-checks', items, {});
-  for (const id of ['voice-cursor', 'nashra', 'skillland']) {
+  for (const id of ['wellows-2', 'amazon-ergo', 'next-gen-zaps', 'voice-cursor', 'nashra', 'skillland']) {
     assert.ok(items.some(tool => tool.id === id), id);
     assert.ok(page.includes('href="/tools/' + id + '"'), id);
   }
