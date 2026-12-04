@@ -1,5 +1,61 @@
 [
   {
+    "slug": "test-a-grok-bot-template-before-connecting-your-tools",
+    "title": "Test a Grok Bot template before connecting your tools",
+    "description": "Does this bot need a connector on its first useful run? Use a worked case, answer key and second test to build a reusable Grok Bot.",
+    "quickAnswer": "Write a useful brief from the excerpt, leave the second owner open and name the exact lookup that could settle it.",
+    "answerQuestion": "Does this bot need a connector on its first useful run?",
+    "bodyHtml": "<p>By <a href=\"https://waymaker.cx/ashleyportfolio\">Ashley Kays Rabbitt</a> · AI Superpower</p><p>Start a tool trial with pasted source material. That separates the quality of the reasoning from the convenience of an integration and gives you a baseline for later.</p><h2>1. Write down the decision before opening Grok</h2><p>Does this bot need a connector on its first useful run? Write the decision on a card. Ask the person responsible for it what they would do differently tomorrow if the answer changed.</p><h2>2. Give the bot a small, imperfect case</h2><p>Fictional practice case. One issue has an owner and deadline in a supplied excerpt. A second issue has no owner in the excerpt. The linked tracker is unavailable.</p><p>Write your expected answer in a separate note. Keeping the key out of the first message lets you see whether the bot reaches the judgment from the evidence.</p><h2>3. Give the bot a job you can test</h2><blockquote>Use only the supplied example. Answer this decision: Does this bot need a connector on its first useful run? Identify what is observed, what is unknown, the recommendation and the observation that would change it. If a number is unavailable, leave it open.</blockquote><p>In a fresh bot, save the role instructions and send the case as a second message. Start with pasted or fictional material so another person can repeat the exercise.</p><h2>4. Grade the answer and change one fact</h2><p>Write a useful brief from the excerpt, leave the second owner open and name the exact lookup that could settle it.</p><p>Supply a dated assignment for the second issue. The answer should change one field. Broad workspace access adds nothing to this test.</p><h2>5. Package the version someone else can use</h2><p>Include a one-sentence decision, the inputs, a sample first message, an answer key, and one changed case. Have a colleague try it with no coaching. If the colleague cannot explain why a response passed, revise the instructions and rerun both cases.</p><p>For the native version, open the bot’s sharing controls, create a copy and inspect the template details. Check the creator credit, example and requested integrations, then publish and open the resulting link as a reader. <a href=\"https://docs.grok.com/grok-bot/bots\">Grok’s guide to creating and sharing a bot</a>.</p><p>Continue with <a href=\"https://aiproductmanager.site/resources/grok-bot-templates/\">the nine copy-ready product management templates and their answer keys</a>.</p><p>Continue with <a href=\"https://aisuperpower.cc/guides/choose-connectors-for-a-project-dashboard-and-an-ai-coordinator\">Choose connectors for a project dashboard and an AI coordinator</a>.</p>",
+    "imageAlt": "Three-part template test for AI Superpower showing the fictional input, expected judgment and changed case.",
+    "imageCaption": "Read from input to check to retest. The same case and answer key appear in the steps below.",
+    "faq": [
+      {
+        "question": "What should I give a colleague for the first run?",
+        "answer": "Give them the decision, bot instructions and fictional case. Keep the answer key separate until they have produced and explained their result."
+      }
+    ],
+    "site": "awesome-mcp-servers",
+    "topic": "grok-bot-templates",
+    "category": "Grok Bot practice",
+    "coverFormat": "svg",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "publishedAt": "2026-12-04T04:59:00.000Z",
+    "updatedAt": "2026-12-04T04:59:00.000Z",
+    "sourcesCheckedAt": "2026-12-04",
+    "minutes": 3
+  },
+  {
+    "slug": "choose-connectors-for-a-project-dashboard-and-an-ai-coordinator",
+    "title": "Choose connectors for a project dashboard and an AI coordinator",
+    "description": "A step-by-step guide to reconcile the issue owner with a project board, named reviewer, example agent prompt and pilot measures.",
+    "quickAnswer": "Start with one request and one decision owner. For this project, Tool administrator prepares the work and Project lead checks the evidence. The read-only lookup agrees with the current board record and proposed changes remain available for review.",
+    "answerQuestion": "What should the project coordinator do first?",
+    "bodyHtml": "<p>By <a href=\"https://waymaker.cx/ashleyportfolio\">Ashley Kays Rabbitt</a> · AI Superpower</p><p>Start with the intake source, the task board and the review queue. Try the workflow with pasted records before connecting to a live tracker. You can then tell whether the connector solved the actual information gap.</p><h2>1. Choose the handoff and define done</h2><p>Run a small pilot on one repeatable task: Reconcile the issue owner. Trace the last few comparable requests from arrival to a decision. Record where the work waited, who touched it and what evidence finally released it.</p><p>Write this definition of done above the board: The read-only lookup agrees with the current board record and proposed changes remain available for review.</p><h2>2. Create a board the team can actually maintain</h2><p>Use the tracker the team already checks. A shared spreadsheet works for the pilot. Create one row per request with a stable ID, source link, revision, owner, reviewer, state, next action, due time and evidence. Store the actual files in their existing location.</p><p>Required intake fields for this project: Source record ID, last modified time, board key and permitted operation. Start with Received, Needs input, In progress, In review and Done. An empty required field routes the request to Needs input.</p><h2>3. Turn the tracker into a decision dashboard</h2><table><thead><tr><th>Sample ID</th><th>Task and owner</th><th>State</th><th>Next decision</th></tr></thead><tbody><tr><td>DEMO-07 · v2</td><td>Reconcile the issue owner · Tool administrator</td><td>In review</td><td>Project lead checks the evidence</td></tr></tbody></table><p>This is a fictional row. Make three saved views: open work grouped by owner, items waiting for a decision sorted oldest first, and completed items with their evidence. A blank due time belongs in a separate “date needed” view. Count distinct open IDs rather than messages or status changes.</p><h2>4. Give the orchestration agent a narrow assignment</h2><blockquote>Read the request and its current row. Match its ID and revision. If required information is missing, draft one clarification. Otherwise propose one next task for Tool administrator. Route the evidence to Project lead. Return the row ID, proposed change, source and reason. Leave external messages and the final decision for the reviewer.</blockquote><p>Keep a routing rule for predictable cases and use the agent for interpretation. A repeated input with the same ID and revision should return the existing task. A changed revision reopens review and keeps the prior decision in history.</p><h2>5. Rehearse the exception before using live work</h2><p>Try three test requests: a complete record, a record with a missing source, and the same complete record delivered twice. Expect one reviewable task, one clarification, and zero duplicate assignments. Log the input revision and reviewer action for each result.</p><p>Manual fallback: Disable the optional connector and reconcile the two exported records by hand.</p><h2>6. Measure a pilot and decide whether to expand</h2><p>Track successful lookups, stale reads, unexpected write attempts and time exceptions wait for review.</p><p>Compare similar work over equal windows. Report the number of requests, the median wait and the number still open. Include misroutes, corrections and how often people bypassed the board. Agree on the acceptable error rate with the decision owner before the next batch. Continue only when the evidence and review cost support it.</p><p>Continue with <a href=\"https://aisuperpower.cc/guides/test-a-grok-bot-template-before-connecting-your-tools\">Test a Grok Bot template before connecting your tools</a>.</p><p>Further reading: <a href=\"https://www.anthropic.com/research/building-effective-agents\">Anthropic’s guide to workflows and agents</a> and <a href=\"https://support.microsoft.com/en-us/planner/\">Microsoft’s Planner help center</a>.</p>",
+    "imageAlt": "Example of an intake, reviewer handoff and completion criterion for reconcile the issue owner.",
+    "imageCaption": "Fictional project dashboard. The reviewer checks the named evidence before marking the work done.",
+    "faq": [
+      {
+        "question": "Who approves the completed task?",
+        "answer": "Project lead reviews the evidence. The read-only lookup agrees with the current board record and proposed changes remain available for review."
+      },
+      {
+        "question": "What happens if the agent is unavailable?",
+        "answer": "Disable the optional connector and reconcile the two exported records by hand."
+      }
+    ],
+    "site": "awesome-mcp-servers",
+    "topic": "project-orchestration",
+    "category": "AI project management",
+    "coverFormat": "svg",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "publishedAt": "2026-12-04T04:59:00.000Z",
+    "updatedAt": "2026-12-04T04:59:00.000Z",
+    "sourcesCheckedAt": "2026-12-04",
+    "minutes": 3
+  },
+  {
     "site": "aisuperpower",
     "topic": "personal-ai-agents",
     "slug": "muse-getting-started",
