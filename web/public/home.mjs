@@ -16,7 +16,7 @@ const startingPoints=[
  ['Workshops','Learn with Ashley','/workshops']
 ];
 export function refreshedHome(items,state,card){
- const picks=['pageindex','onepin','ferndesk','trusty-csv'].map(id=>items.find(t=>t.id===id)).filter(Boolean);
+ const picks=['otari-mozilla-ai','soduwork','finerd-split','pageindex'].map(id=>items.find(t=>t.id===id)).filter(Boolean);
  for(const t of items){if(picks.length===4)break;if(!picks.includes(t))picks.push(t);}
  const lead=newsStories[0];
  return `<div class="home-refresh studio-home">

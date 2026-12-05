@@ -1,3 +1,4 @@
+import {december5News} from './december-5-news.mjs';
 import {december4News} from './december-4-news.mjs';
 import {december3News} from './december-3-news.mjs';
 import {december2News} from './december-2-news.mjs';
@@ -9,9 +10,10 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-12-04';
+export const newsEdition = '2026-12-05';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+  ...december5News,
   ...december4News,
   ...december3News,
   ...december2News,
