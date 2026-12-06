@@ -10,9 +10,72 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-12-05';
+export const newsEdition = '2026-12-06';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+{
+  "date": "2026-12-04",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "id": "opencode-mcp-reconnect-check",
+  "topic": "Agents",
+  "publisher": "OpenCode",
+  "art": "agents",
+  "title": "OpenCode keeps MCP tools listed after a connection drops",
+  "description": "OpenCode 2.4.5 changes how MCP tools recover after disconnects. Verify the result of the next call before relying on it.",
+  "summary": "OpenCode’s 2.4.5 release notes say tools from a disconnected MCP server remain listed and reconnect on the next call. New sessions can start with the saved tool list while a server connects.",
+  "takeaway": "A visible tool name tells you what the client knows about. A returned result tells you what the server actually did.",
+  "action": "Use a read-only lookup on a test server you control. Interrupt the connection, restore it, repeat the lookup and check the returned record against the source. Review interrupted write requests separately before repeating them.",
+  "caveat": "OpenCode says missing local commands and server URLs returning 404 or 410 are dropped. The release notes describe recovery behavior. We have not measured it on a production workflow.",
+  "sourceTitle": "OpenCode v2.4.5 release notes",
+  "sourceUrl": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+  "next": [
+    "/tool-trial",
+    "Log a controlled tool trial"
+  ]
+},
+{
+  "date": "2026-12-04",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "id": "qwen4-local-model-memory-before-rollout",
+  "topic": "Design & tech",
+  "publisher": "Hugging Face and Qwen",
+  "art": "data",
+  "title": "Qwen4 is available in several local runtimes. Check the actual memory footprint",
+  "description": "Qwen4-35B-A3B adds a local multimodal option. Compare checkpoint size, peak memory and a real task on the hardware you already have.",
+  "summary": "Hugging Face and the Qwen team announced support for Qwen4-35B-A3B across runtimes including llama.cpp, MLX and Transformers. The release supports text, image and video input with text output. The announcement lists full-precision and quantized checkpoints.",
+  "takeaway": "Active parameters describe part of the model’s computation. Checkpoint size, loaded weights and context length all matter when deciding what fits your machine.",
+  "action": "Choose one public document and a representative image. Record the checkpoint, runtime, peak memory, time to first output and whether the answer preserved details you can verify.",
+  "caveat": "Publisher specifications and benchmarks do not establish throughput or quality on your hardware. Verify modality support in your exact runtime and checkpoint before switching.",
+  "sourceTitle": "Hugging Face: Welcome Qwen 4",
+  "sourceUrl": "https://huggingface.co/blog/qwen4",
+  "next": [
+    "/tool-trial",
+    "Set up a local model comparison"
+  ]
+},
+{
+  "date": "2026-12-04",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "id": "sierra-codex-internal-platform-permission-check",
+  "topic": "Industry",
+  "publisher": "OpenAI and Sierra",
+  "art": "review",
+  "title": "Sierra’s Codex case study offers a useful permissions checklist",
+  "description": "A vendor case study describes Sierra’s internal AI platform. Start with who can see each answer and who approves changes.",
+  "summary": "OpenAI’s customer story describes how Sierra used Codex to plan and build a role-based access overhaul for Pinecone, its internal platform. Sierra’s engineer says the work took two days and credits an approved plan and parallel pull requests.",
+  "takeaway": "The useful example is the review process. An internal assistant needs named owners for the underlying access rules as soon as teams share it.",
+  "action": "List three sample requests and specify which roles may see the answer and source. Include a request where the appropriate response is to direct the person to an owner for access.",
+  "caveat": "The timing comes from one vendor-published customer story. The comparison with a three-month estimate was not a controlled benchmark.",
+  "sourceTitle": "OpenAI customer story: Sierra’s internal AI platform",
+  "sourceUrl": "https://openai.com/business/customer-stories/sierra-internal-ai-codex/",
+  "next": [
+    "/services/project-briefs",
+    "Write an AI project brief with a human review step"
+  ]
+},
   ...december5News,
   ...december4News,
   ...december3News,
