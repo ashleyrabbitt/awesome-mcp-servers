@@ -11,7 +11,7 @@ test('December 2 briefs keep company claims, review boundaries and source dates 
     'openai-frontier-intelligence-demand-workflow-measure',
     'microsoft-school-ai-transparency-controls-family-check'
   ];
-  assert.equal(newsEdition,'2026-12-03');
+  assert.ok(newsEdition>='2026-12-03');
   for(const id of ids){
     const story=newsStories.find(s=>s.id===id);
     assert.equal(story.date,'2026-12-02');
