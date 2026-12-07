@@ -1,4 +1,4 @@
-// Direct employer postings reviewed November 30, 2026. The review date is not the posting date.
+// Direct employer postings reviewed December 7, 2026. The review date is not the posting date.
 const listings = [
   {
     "id": "voloridgeinvestmentmanagement-4419326009",
@@ -59,11 +59,18 @@ const listings = [
     "title": "Technical Writer Intern, Developer Experience (Summer 2027)",
     "company": "Together AI",
     "location": "San Francisco",
-    "workplace": "See employer for work arrangement",
+    "workplace": "On-site / employer confirmation advised",
     "category": "AI adoption & learning",
-    "description": "Turn inference, fine-tuning and GPU cluster features into tutorials a developer can follow. Work with engineers to check that the instructions match the product.",
+    "description": "Write, test and ship documentation for inference, fine-tuning and GPU clusters. The role uses Git and Mintlify and asks for one or two writing samples.",
     "applicationUrl": "https://job-boards.greenhouse.io/togetherai/jobs/5271149007",
-    "employmentType": "Internship"
+    "employmentType": "Internship",
+    "salary": "$41 per hour estimated U.S. hourly rate; housing stipend and benefits also listed",
+    "locationNotes": "San Francisco. The posting does not advertise a remote option. Confirm the work arrangement with Together AI.",
+    "requirements": [
+      "Currently enrolled in a bachelor's or master's program in computer science, technical communication or a related field.",
+      "Expected graduation in December 2027 or later.",
+      "Writing samples, Git and working knowledge of a programming language; Python or TypeScript preferred."
+    ]
   },
   {
     "id": "scaleai-4735665005",
@@ -640,16 +647,6 @@ const listings = [
     "applicationUrl": "https://job-boards.greenhouse.io/arizeai/jobs/6231745004"
   },
   {
-    "id": "safariai-5186521007",
-    "title": "Backend Developer",
-    "company": "Safari AI",
-    "location": "North America/Remote",
-    "workplace": "Remote option",
-    "category": "Engineering",
-    "description": "Develop the streaming analytics platform behind Safari AI’s computer-vision product. Work on real-time data processing in Python or Rust.",
-    "applicationUrl": "https://job-boards.greenhouse.io/safariai/jobs/5186521007"
-  },
-  {
     "id": "safariai-5024708007",
     "title": "Head of Partnerships",
     "company": "Safari AI",
@@ -903,16 +900,6 @@ const listings = [
     "applicationUrl": "https://www.databricks.com/company/careers/education--training/customer-enablement-architect-capability-engineering--ai-adoption-8792853002?gh_jid=8792853002"
   },
   {
-    "id": "databricks-8859666002",
-    "title": "Data+AI Workforce Transformation Practitioner — Customer Delivery",
-    "company": "Databricks",
-    "location": "United States",
-    "workplace": "See employer for work arrangement",
-    "category": "AI adoption & learning",
-    "description": "Assess a customer’s current workforce skills, map what must change and deliver an adoption program. Work with enterprises moving beyond an AI pilot.",
-    "applicationUrl": "https://www.databricks.com/company/careers/education--training/dataai-workforce-transformation-practitioner--customer-delivery-8859666002?gh_jid=8859666002"
-  },
-  {
     "id": "databricks-7011263002",
     "title": "PhD GenAI Research Scientist Intern",
     "company": "Databricks",
@@ -1040,5 +1027,6 @@ const listings = [
 ];
 
 export const expandedJobs = listings.map(job => ({
-  ...job, sourceUrl: job.applicationUrl, checkedAt: "2026-11-30", status: "Open when checked"
+  ...job, sourceUrl: job.applicationUrl, checkedAt: "2026-12-07", status: "Open when checked"
 }));
+

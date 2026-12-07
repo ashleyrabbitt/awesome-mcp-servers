@@ -28,3 +28,18 @@ test('everyday additions are discoverable with distinct publisher destinations a
  assert.equal(new Set(newUrls).size,everydayPicks.length);
  for(const url of newUrls)assert.ok(destinations.has(url));
 });
+test('December 7 career exercise stays linked while the previous exercise remains available',async()=>{
+ const [home,jobs,newsletter,exercise,previous]=await Promise.all([
+  read('index.html'),read('jobs/index.html'),read('newsletter/index.html'),
+  read('guides/test-an-ai-api-quickstart/index.html'),
+  read('guides/first-ai-job-portfolio-exercise/index.html')
+ ]);
+ for(const html of [home,jobs,newsletter])assert.ok(html.includes('/guides/test-an-ai-api-quickstart'));
+ assert.ok(exercise.includes('Ten-point rubric'));
+ assert.ok(exercise.includes('Minutes 55–60'));
+ assert.ok(exercise.includes('Technical Writer Intern'));
+ assert.ok(previous.includes('Senior Product Designer at CodePath'));
+ assert.ok(!jobs.includes('Backend Developer'));
+ assert.ok(!jobs.includes('Data+AI Workforce Transformation Practitioner'));
+});
+

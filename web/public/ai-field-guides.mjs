@@ -2,7 +2,8 @@ import {watchLinks} from './ai-watch-guides.mjs';
 const root = '/guides/';
 export const fieldLinks = {
   ...watchLinks,
-  career: root + 'first-ai-job-portfolio-exercise',
+  career: root + 'test-an-ai-api-quickstart',
+  careerPrevious: root + 'first-ai-job-portfolio-exercise',
   companies: root + 'who-makes-ai-models',
   people: root + 'ai-leaders-to-follow',
   outlook: root + 'farzad-ai-economy-outlook'
@@ -128,3 +129,4 @@ const career = {...base,id:'first-ai-job-portfolio-exercise',category:'JOB OF TH
   reviewNote:'Employer posting reviewed November 30, 2026. The tutor dialogue, sample inputs, time boxes and rubric are original practice material. CodePath has not commissioned this exercise.',
   nextTitle:'Turn your exercise into a work sample.',next:'Bring the evidence you actually produced. Draft, review and export a one-page case study.',nextHref:'/work-sample-builder',nextLabel:'Open the Work Sample Builder',nextNote:'Your draft stays in this browser.'};
 export const fieldGuides = [career,companies,people,outlook];
+

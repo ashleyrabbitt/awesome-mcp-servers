@@ -1,9 +1,9 @@
 import {expandedJobs} from './expanded-ai-jobs.mjs';
 import {careerPicks} from './explore-data/careers.mjs';
 // Curation date only. Do not treat checkedAt as the employer's posting date.
-export const jobsEdition = '2026-11-30';
+export const jobsEdition = '2026-12-07';
 
-const checked = {checkedAt: '2026-11-30', status: 'Open when checked'};
+const checked = {checkedAt: '2026-12-07', status: 'Open when checked'};
 
 export const jobs = [
   ...expandedJobs,
@@ -120,4 +120,5 @@ export const jobs = [
     applicationUrl: 'https://job-boards.greenhouse.io/securityscorecard/jobs/8324966'
   }
 ];
+
 
