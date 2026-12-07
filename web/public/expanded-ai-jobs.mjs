@@ -59,7 +59,7 @@ const listings = [
     "title": "Technical Writer Intern, Developer Experience (Summer 2027)",
     "company": "Together AI",
     "location": "San Francisco",
-    "workplace": "On-site / employer confirmation advised",
+    "workplace": "See employer for work arrangement",
     "category": "AI adoption & learning",
     "description": "Write, test and ship documentation for inference, fine-tuning and GPU clusters. The role uses Git and Mintlify and asks for one or two writing samples.",
     "applicationUrl": "https://job-boards.greenhouse.io/togetherai/jobs/5271149007",
