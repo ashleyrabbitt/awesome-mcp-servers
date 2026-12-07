@@ -21,7 +21,7 @@ export const december5News = [
     id: 'anthropic-openai-cryptography-post-quantum-inventory',
     date: '2026-12-05',
     datePublished: '2026-12-05',
-    dateModified: '2026-12-05',
+    dateModified: '2026-12-07',
     topic: 'Safety',
     publisher: 'Anthropic and OpenAI',
     art: 'security',
@@ -29,10 +29,10 @@ export const december5News = [
     description: 'The companies say unreleased models found weaknesses in some internet cryptography and recommend inventorying systems that still depend on older algorithms.',
     summary: 'Anthropic and OpenAI published a joint statement saying each company separately found mathematical weaknesses in some internet cryptography while testing unreleased models. They say the findings do not create an immediate public threat and do not affect NIST post-quantum standards.',
     takeaway: 'Our take: the statement supports a practical inventory step. A team can identify where certificates, libraries, devices and vendor contracts depend on older cryptography without attempting to reproduce sensitive research.',
-    action: 'Ask the security owner for the current cryptographic inventory, migration plan and vendor dependencies. Record unknown systems and the next verification owner. Use qualified security guidance for any implementation change.',
+    action: 'Ask the security owner for the current cryptographic inventory, migration plan and vendor owner for each critical system. Record unknown systems and the next review date. Use official NIST guidance and qualified security support for implementation changes.',
     caveat: 'The technical findings are company claims in a coordinated disclosure statement. The companies withheld details and describe the affected cryptography as distinct from NIST post-quantum standards. AI Superpower has not independently validated the mathematics.',
-    sourceTitle: 'Anthropic and OpenAI: Joint statement on advances in cryptography — December 5, 2026',
-    sourceUrl: 'https://openai.com/index/joint-statement-on-advances-in-cryptography/',
+    sourceTitle: 'OpenAI and Anthropic: Joint statement on recent advances in cryptography — December 5, 2026',
+    sourceUrl: 'https://openai.com/index/joint-statement-recent-advances-cryptography/',
     next: ['/security', 'Turn one unknown dependency into an assigned check']
   },
   {
