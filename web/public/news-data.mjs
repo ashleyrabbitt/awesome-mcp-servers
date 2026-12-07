@@ -14,27 +14,6 @@ export const newsEdition = '2026-12-07';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
 {
-  "date": "2026-12-05",
-  "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "id": "openai-anthropic-cryptography-migration-inventory",
-  "topic": "Safety",
-  "publisher": "OpenAI and Anthropic",
-  "art": "safety",
-  "title": "OpenAI and Anthropic urge a faster post-quantum migration. Start with an inventory",
-  "description": "The labs reported mathematical weaknesses found with unreleased models. Ask who owns your cryptography inventory before changing systems.",
-  "summary": "OpenAI and Anthropic jointly said their researchers separately found weaknesses in some underlying cryptographic mathematics while testing unreleased models. They said the findings do not affect NIST post-quantum standards and are not an immediate public threat.",
-  "takeaway": "The practical business task is ownership. Teams need a dated list of systems, vendors and certificates before they can plan a standards-based migration.",
-  "action": "Ask the person responsible for security or IT for the current cryptography inventory, the vendor owner for each critical system and the review date. Record unknowns and use official NIST guidance when planning changes.",
-  "caveat": "The joint statement does not publish the technical weaknesses and says they are not an immediate public threat. Do not replace cryptographic components from a news summary or an AI-generated recommendation.",
-  "sourceTitle": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-  "sourceUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
-  "next": [
-    "/guides/business-ai-risk-review",
-    "Open the business AI risk review"
-  ]
-},
-{
   "date": "2026-12-04",
   "datePublished": "2026-12-06",
   "dateModified": "2026-12-06",
