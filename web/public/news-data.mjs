@@ -10,9 +10,63 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-12-07';
+export const newsEdition = '2026-12-09';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+{
+  id: 'openai-codex-vulnerability-response-check',
+  date: '2026-12-08',
+  datePublished: '2026-12-09',
+  dateModified: '2026-12-09',
+  topic: 'Safety',
+  publisher: 'OpenAI',
+  art: 'review',
+  title: 'OpenAI describes a Codex-assisted vulnerability response. Check the vendor patch first',
+  description: 'A coordinated investigation used AI to compare affected products and test mitigations. System owners still need the official update and an inventory of exposed versions.',
+  summary: 'OpenAI says it worked with Searchlight Cyber and Microsoft to investigate a .NET vulnerability affecting Exchange and SharePoint configurations. The team used Codex in controlled systems it owned to compare binaries and test temporary protections while Microsoft prepared an update.',
+  takeaway: 'The useful operating lesson is the handoff from an AI-assisted finding to a named vendor update, system inventory and accountable patch owner.',
+  action: 'Ask the authorized system owner to list affected .NET Framework installations, open Microsoft’s linked security guidance and record the update status for each system. Keep any unverified AI suggestion out of production.',
+  caveat: 'This brief summarizes OpenAI’s account of one coordinated investigation. It is not a vulnerability scan, security assessment or substitute for Microsoft’s current guidance. AI Superpower did not test the vulnerability or mitigation.',
+  sourceTitle: 'OpenAI: Scaling a coordinated response to critical vulnerabilities — December 8, 2026',
+  sourceUrl: 'https://openai.com/index/vulnerability-response-with-ai/',
+  next: ['/security', 'Review the evidence and permission boundaries']
+},
+{
+  id: 'google-nano-banana-3-editable-image-trial',
+  date: '2026-12-08',
+  datePublished: '2026-12-09',
+  dateModified: '2026-12-09',
+  topic: 'Design & tech',
+  publisher: 'Google',
+  art: 'design',
+  title: 'Nano Banana 3 adds targeted edits, layers and transparent outputs. Test one revision chain',
+  description: 'Google says its image model can isolate objects, retain subjects and return editable SVGs in supported products. Use one approved asset and inspect every export.',
+  summary: 'Google announced Nano Banana 3 with targeted object edits, transparent backgrounds, multi-turn and subject consistency, text controls and editable SVG output in the API or Flow. Product availability and exact features vary across Gemini, Google products, partner tools and paid API access.',
+  takeaway: 'A useful comparison is whether repeated revisions preserve the approved subject, copy and brand details while reducing manual correction time.',
+  action: 'Use an owned, non-sensitive image. Request one background removal, one exact color change and one text revision. Record which pixels changed, whether the text stayed editable, export format, correction minutes and plan cost.',
+  caveat: 'Capabilities and maximum resolution vary by product and plan. Google says generated and edited images carry SynthID and C2PA credentials. Publisher demonstrations and partner comments are not an independent quality benchmark.',
+  sourceTitle: 'Google: Nano Banana 3 brings precise creative control to your images — December 8, 2026',
+  sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/',
+  next: ['/tool-trial', 'Record the same image-editing trial']
+},
+{
+  id: 'google-analytics-ask-advisor-source-check',
+  date: '2026-12-08',
+  datePublished: '2026-12-09',
+  dateModified: '2026-12-09',
+  topic: 'Productivity',
+  publisher: 'Google',
+  art: 'data',
+  title: 'Google Analytics adds Ask Advisor in beta. Open the supporting report before acting',
+  description: 'The conversational analyst can answer questions from one Analytics property. Treat its explanation as a path to evidence, then inspect the underlying report.',
+  summary: 'Google announced Ask Advisor, a Gemini-powered conversational experience inside Google Analytics. Google says it can answer property questions, produce visualizations and link to relevant reports. The beta is available for properties using English, when the account is eligible.',
+  takeaway: 'A generated explanation can help find a change worth investigating. The decision record still needs the date range, filters, metric definition and source report.',
+  action: 'Ask one narrow question such as which landing page changed most in the last complete month. Open the linked report, confirm the property and comparison window, and record one competing explanation before changing a campaign.',
+  caveat: 'Ask Advisor uses information available inside the selected Analytics property. Eligibility and access can vary. A plausible explanation is not causal evidence, and this brief does not claim a hands-on account test.',
+  sourceTitle: 'Google: See what worked in 2026 with Ask Advisor in Google Analytics — December 8, 2026',
+  sourceUrl: 'https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/',
+  next: ['/tool-trial', 'Plan a source-linked analytics check']
+},
 {
   "date": "2026-12-04",
   "datePublished": "2026-12-06",
