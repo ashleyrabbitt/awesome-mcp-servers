@@ -10,9 +10,45 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-12-09';
+export const newsEdition = '2026-12-10';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+{
+  id: 'google-gemini-agent-minis-permission-check',
+  date: '2026-12-09',
+  datePublished: '2026-12-10',
+  dateModified: '2026-12-10',
+  topic: 'Agents',
+  publisher: 'Google Workspace',
+  art: 'agents',
+  title: 'Gemini agent and minis are entering Workspace. Check permissions before the first handoff',
+  description: 'Google is rolling out multi-step agent work and reusable minis across eligible Workspace plans. Start with one reversible task and an explicit access review.',
+  summary: 'Google announced a gradual rollout of the Gemini agent in Workspace apps and the standalone experience, plus personal and team minis for repeatable work. Google says administrators can govern agent access from a unified console, while plan and feature availability vary.',
+  takeaway: 'A reusable agent should begin with the smallest set of data and actions needed for one named task, with an owner who can inspect the result and revoke access.',
+  action: 'Choose one reversible workflow such as drafting a reply from an approved document. Record which files, messages and external systems the agent can read or change, then require a human to approve the first completed handoff.',
+  caveat: 'Google describes a gradual rollout across eligible plans. Preview features, connected systems and administrator controls can differ. This brief does not claim a hands-on Workspace test or an independent productivity result.',
+  sourceTitle: 'Google Workspace: Introducing the Gemini agent and minis in Google Workspace — December 9, 2026',
+  sourceUrl: 'https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace',
+  next: ['/services/project-briefs', 'Define the task, permissions and reviewer']
+},
+{
+  id: 'openai-ai-energy-water-methodology-check',
+  date: '2026-12-09',
+  datePublished: '2026-12-10',
+  dateModified: '2026-12-10',
+  topic: 'Industry',
+  publisher: 'OpenAI',
+  art: 'data',
+  title: 'OpenAI publishes AI energy and water estimates. Read the method before comparing tools',
+  description: 'New estimates cover ChatGPT and Codex query impacts. Keep model, workload, data-center boundary and uncertainty beside any number you reuse.',
+  summary: 'OpenAI published research estimating energy, water and emissions for ChatGPT and Codex queries. The company presents a methodology and limitations for interpreting the results rather than one universal impact for every AI task.',
+  takeaway: 'Environmental estimates become more decision-ready when the workload, system boundary, location, time period and uncertainty travel with the headline number.',
+  action: 'Before using an estimate in a procurement or sustainability note, record the exact workload, model or product, measurement boundary, geography, date and uncertainty. Compare alternatives only when those fields are aligned.',
+  caveat: 'These are publisher-reported estimates, and the impact of a particular query or workflow can vary. AI Superpower did not reproduce the study or measure a portfolio workload.',
+  sourceTitle: 'OpenAI: How much water and electricity does AI use? — December 9, 2026',
+  sourceUrl: 'https://openai.com/index/ai-energy-and-water-use/',
+  next: ['/tool-trial', 'Keep the measurement boundary with the result']
+},
 {
   id: 'openai-codex-vulnerability-response-check',
   date: '2026-12-08',
