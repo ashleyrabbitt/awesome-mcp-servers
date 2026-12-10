@@ -46,7 +46,7 @@ export const newsStories = [
   action: 'Before using an estimate in a procurement or sustainability note, record the exact workload, model or product, measurement boundary, geography, date and uncertainty. Compare alternatives only when those fields are aligned.',
   caveat: 'These are publisher-reported estimates, and the impact of a particular query or workflow can vary. AI Superpower did not reproduce the study or measure a portfolio workload.',
   sourceTitle: 'OpenAI: How much water and electricity does AI use? — December 9, 2026',
-  sourceUrl: 'https://openai.com/index/ai-energy-and-water-use/',
+  sourceUrl: 'https://openai.com/index/how-much-water-and-electricity-does-ai-use/',
   next: ['/tool-trial', 'Keep the measurement boundary with the result']
 },
 {
