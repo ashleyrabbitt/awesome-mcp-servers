@@ -1,0 +1,30 @@
+{
+  "site": "aisuperpower",
+  "topic": "check-an-ai-clip-before-publishing",
+  "slug": "check-an-ai-clip-before-publishing",
+  "title": "Did your AI video clip change what the speaker meant?",
+  "description": "Review an AI-edited video before publishing. Use a worked example and a copyable approval card to check the original claim, captions and vertical crop.",
+  "category": "Creator workflows",
+  "author": "Ashley Kays Rabbitt",
+  "quickAnswer": "Before publishing a short clip, play it for someone who hasn’t seen the recording. Ask them to finish this sentence: “The speaker says I can ___ if ___.” Compare their answer with the original passage. If a condition disappears, extend the cut or choose another moment. Perfect captions can repeat a misleading edit word for word.",
+  "answerQuestion": "How do I check whether an AI-edited clip preserves the original claim?",
+  "bodyHtml": "<h2>The two words a cut can lose</h2>\n<p>Imagine you’re turning a software training webinar into a vertical clip for customers. Here’s a fictional passage you can use to practice.</p>\n<div class=\"card\"><p><strong>Trainer:</strong> “In the sandbox, you can approve the invoice yourself. In the live account, a second approver has to sign off.”</p></div>\n<p>Start the clip at “you can approve” and end at “yourself.” Every spoken word is authentic. Yet a customer could reasonably leave thinking they can approve their own live invoice. Starting two words earlier, at “the sandbox,” still sounds abrupt. Start at “In the sandbox” and keep the second sentence. A title such as <em>Who approves a live invoice?</em> now gives viewers a question the clip actually answers.</p>\n<p>If those two sentences won’t fit the brief, pick another passage. A caption editor can fix “sand box.” It can’t supply a condition that viewers never hear.</p>\n<h2>Review the exported file in three passes</h2>\n<ol>\n<li><strong>Listen without watching.</strong> Start one sentence before the proposed cut in the original recording and continue one sentence past its end. Write down who can do what, under which condition. Listen to the export with the screen turned away and write the same sentence again. Circle any difference that could change a viewer’s decision.</li>\n<li><strong>Watch on mute.</strong> Check proper names, numbers, units and negatives against the audio. In the example, a caption reading “a second approver <em>can</em> sign off” turns a requirement into an option. Correct the word, then check that the caption appears while the live-account example is visible. W3C’s caption guidance also covers meaningful sounds and speaker identification where they help viewers follow the content.</li>\n<li><strong>Watch at phone size.</strong> If a screenshot identifies the sandbox with a small label at the edge, a vertical crop can hide that evidence. Reframe that scene, add a plain on-screen label, or choose a shot where the distinction is clear. OpusClip documents both whole-clip and scene-level layout changes. Inspect the exported frame after the adjustment.</li>\n</ol>\n<h2>A copyable clip approval card</h2>\n<div class=\"card\"><p><strong>Recording and permitted channel:</strong> ___</p><p><strong>Source time range and original claim:</strong> ___</p><p><strong>Condition that must survive the cut:</strong> ___</p><p><strong>What a fresh viewer understood:</strong> ___</p><p><strong>Caption or crop correction:</strong> ___</p><p><strong>Decision, reviewer and export version:</strong> Approve / revise / choose another passage · ___</p></div>\n<p>For the invoice example, a reviewer could write: “Revise v1. The viewer thought self-approval worked in production. Restore both sentences, show the sandbox label and replay v2 on mute.” Keep the card with the export so the next editor knows why those extra seconds matter. Use recordings you have permission to edit and distribute on the intended channel.</p>\n<p>When two cuts both preserve the claim, you can <a href=\"/guides/test-two-product-video-openings\">test which opening holds attention</a>. If you’re editing for a paid campaign, enter your review and re-export minutes in the <a href=\"/guides/paid-clipping-campaign-break-even\">free clipping break-even worksheet</a> before accepting another brief.</p>\n<p>For more practical AI workflows, <a href=\"/newsletter\">join the AI Superpower newsletter</a>.</p>",
+  "sources": [
+    {
+      "label": "W3C Web Accessibility Initiative · Captions/Subtitles",
+      "url": "https://www.w3.org/WAI/media/av/captions/"
+    },
+    {
+      "label": "OpusClip Help Center · Adjust Layout",
+      "url": "https://help.opus.pro/docs/article/apply-the-layouts"
+    }
+  ],
+  "sourcesCheckedAt": "2026-12-01",
+  "minutes": 3,
+  "imageWidth": 1200,
+  "imageHeight": 800,
+  "imageAlt": "An editor lines up a short strip of interview frames beneath the longer sequence, with a yellow tab marking the cut.",
+  "imageCaption": "Editorial illustration of a short cut beside its source sequence.",
+  "coverFormat": "png",
+  "faq": []
+}
