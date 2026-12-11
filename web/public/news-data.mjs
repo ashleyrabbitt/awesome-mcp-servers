@@ -10,9 +10,63 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-12-10';
+export const newsEdition = '2026-12-11';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+{
+  id: 'openai-gpt-6-3-astra-rollout-permission-check',
+  date: '2026-12-11',
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
+  topic: 'Agents',
+  publisher: 'OpenAI',
+  art: 'agents',
+  title: 'GPT-6.3 Astra adds persistent work and native audio-video understanding. Set the review boundary first',
+  description: 'OpenAI is rolling out its new flagship model across ChatGPT, Codex and the API. Give the first long-running task a named owner, stop rule and evidence check.',
+  summary: 'OpenAI announced GPT-6.3 Astra with native audio and video understanding, broader professional and engineering capabilities, and a persistent mode for Codex and the Responses API. The company says persistent mode can work on one request for hours and sometimes longer than a day.',
+  takeaway: 'A longer-running agent task needs an explicit stopping condition, allowed systems and an accountable reviewer before the model begins making repeated attempts.',
+  action: 'Choose one reversible, owned task. Write the expected artifact, allowed files and tools, maximum time or spend, evidence the reviewer must inspect, and the condition that stops the run.',
+  caveat: 'OpenAI describes a rollout beginning December 11 for Plus, Pro, Business, Edu and Enterprise users and the API. Feature availability can vary. The benchmark and early-tester results are publisher-reported, and AI Superpower has not independently tested GPT-6.3 Astra.',
+  sourceTitle: 'OpenAI: Introducing GPT-6.3 Astra — December 11, 2026',
+  sourceUrl: 'https://openai.com/index/introducing-gpt-6-3-astra/',
+  next: ['/services/project-briefs', 'Define the task, stop rule and reviewer']
+},
+{
+  id: 'openai-cryoanalysisbench-expert-review-check',
+  date: '2026-12-10',
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
+  topic: 'Design & tech',
+  publisher: 'OpenAI and Ligo Biosciences',
+  art: 'data',
+  title: 'CryoAnalysisBench tests AI on molecular reconstruction. Keep an expert at the acceptance step',
+  description: 'The 100-task benchmark covers cryo-EM map reconstruction and atomic models. A matching score still needs scientific validation before a result is reused.',
+  summary: 'OpenAI and Ligo Biosciences introduced CryoAnalysisBench, a 100-task benchmark spanning density-map reconstruction, atomic-model building and related cryo-electron microscopy work. OpenAI reports that GPT-6.2 Astra approached or matched expert outputs on some tasks in isolated containers.',
+  takeaway: 'A benchmark can show where an agent may reduce analysis time. Reuse in research still requires the raw data, intermediate outputs, validation criteria and a domain expert who can reject the result.',
+  action: 'For any scientific-agent pilot, keep one representative dataset and acceptance checklist. Record the model and tools, intermediate artifacts, runtime, expert corrections and the reason each output was accepted or rejected.',
+  caveat: 'The results come from OpenAI and its research partner. Performance varies by molecular complex and task. This brief does not claim clinical utility, independent replication or a hands-on portfolio test.',
+  sourceTitle: 'OpenAI: Reconstructing molecular structures with AI — December 10, 2026',
+  sourceUrl: 'https://openai.com/index/reconstructing-molecular-structures-with-ai/',
+  next: ['/tool-trial', 'Record an expert-reviewed agent trial']
+},
+{
+  id: 'anthropic-december-risk-updates-review',
+  date: '2026-12-10',
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
+  topic: 'Safety',
+  publisher: 'Anthropic',
+  art: 'review',
+  title: 'Anthropic updates its alignment and automated research risk assessments. Read the changed assumptions',
+  description: 'Anthropic now calls its automated AI R&D risk uncertain and says alignment risk has increased. Review the underlying updates before turning a label into policy.',
+  summary: 'Anthropic published two December 10 updates to its August 2026 Risk Report. It continues to rate catastrophic misalignment risk as low with less confidence, and changed its assessment of catastrophic risk from automated AI R&D from low to uncertain.',
+  takeaway: 'A changed risk label should trigger a review of the evidence, assumptions, unfinished controls and the decision owner whose policy may need to change.',
+  action: 'Open the two linked risk updates. Record what changed, which Frontier Safety Roadmap goal remains incomplete, and whether an existing model-access or security review depends on the earlier assessment.',
+  caveat: 'These are Anthropic’s own assessments under its voluntary Responsible Scaling Policy. The company says uncertain does not mean medium or high. AI Superpower has not independently evaluated the underlying models or controls.',
+  sourceTitle: 'Anthropic: Responsible Scaling Policy risk-report updates — December 10, 2026',
+  sourceUrl: 'https://www.anthropic.com/responsible-scaling-policy',
+  next: ['/security', 'Review the evidence and control owner']
+},
 {
   id: 'google-gemini-agent-minis-permission-check',
   date: '2026-12-09',
