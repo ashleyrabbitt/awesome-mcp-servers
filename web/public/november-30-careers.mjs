@@ -1,4 +1,4 @@
-const checkedAt = '2026-11-30';
+const checkedAt = '2026-12-14';
 function opening(id, employer, role, category, location, workMode, employmentType, url, description, requirements, tryThis) {
   return {id, employer, role, title: role + ' · ' + employer, group: 'jobs', kind: 'opening',
     category, location, workMode, employmentType, url, sourceUrl: url, sourceLabel: employer + ' careers',
@@ -31,29 +31,18 @@ export const newOpenings = [
     'Help customer-facing teams get workplace learning programs into customers’ hands. The role connects education with account planning, adoption and measurement.',
     ['Experience working with customer or account teams on adoption.', 'Ability to translate learning programs into a repeatable plan for a customer.'],
     'Write a one-page launch plan for a customer workshop. Define who should attend and what observable behavior would show the learning stuck.'),
-  opening('elevenlabs-agents-marketing', 'ElevenLabs', 'Product Marketing – Agents', 'Marketing & growth', 'Global remote', 'Remote', 'Not specified',
-    'https://elevenlabs.io/careers/945abd50-09e6-4adb-b59b-0f0d17b9d507/product-marketing-agents',
-    'Help buyers understand how the voice-agent platform fits their work. Translate technical capabilities into positioning, launches and evidence a sales team can use.',
-    ['Experience explaining technical products to buyers.', 'Employer describes the role as globally remote.'],
-    'Build a short buyer brief for a fictional service business, including one call the agent should hand to a person.'),
+
   opening('elevenlabs-devex', 'ElevenLabs', 'Developer Experience Engineer', 'Engineering', 'Global remote', 'Remote', 'Not specified',
     'https://elevenlabs.io/careers/d16a7ad6-ffbd-4655-8716-4872263f99ce/developer-experience-engineer',
     'Improve the path from an API developer’s first visit to a working integration. Look for friction in examples, documentation and developer tooling.',
     ['Hands-on development and the ability to communicate technical details.', 'Employer describes the role as globally remote.'],
     'Walk through a public quickstart, record the first point of confusion, and write a clearer example with the expected output.'),
-  opening('elevenlabs-developer-advocate', 'ElevenLabs', 'Developer Advocate', 'AI adoption & learning', 'Global remote', 'Remote', 'Not specified',
-    'https://elevenlabs.io/careers/969bbf7d-037c-4965-812e-442105ce58c1/developer-advocate',
-    'Teach developers by building and explaining voice AI applications. Bring work people can try and examples of responding to developer questions.',
-    ['Hands-on developer skills and public technical communication.', 'Employer describes the role as globally remote.'],
-    'Record a 90-second demo with a small, reproducible outcome. Include a transcript and setup notes.'),
-  opening('elevenlabs-growth-pm', 'ElevenLabs', 'Growth PM', 'Product management', 'Global remote', 'Remote', 'Not specified',
-    'https://elevenlabs.io/careers/14d0ad09-fa26-4aa5-9bb3-f22a7f5917b9/growth-pm',
-    'Run product growth experiments from a hypothesis through analysis. The employer asks for evidence of measurable revenue impact.',
-    ['A track record running experiments end to end.', 'Ability to connect product changes to measurable business results.'],
-    'Sketch an activation experiment. Name the eligible users, the success metric and one sign that the experience got worse.'),
+
+
   opening('elevenlabs-technical-support', 'ElevenLabs', 'Technical Customer Support Specialist', 'Customer success', 'Remote; confirm geographic eligibility with the employer', 'Remote', 'Contract',
     'https://elevenlabs.io/careers/f2bf078d-d104-4a7b-96fd-5187a550f4a0/technical-customer-support-specialist',
     'Troubleshoot voice-agent integrations and explain the resolution to customers. Recurring tickets can become documentation improvements or product feedback.',
     ['Two to three years in technical support, including B2B or enterprise experience.', 'Comfort with APIs, Python or JavaScript, and English-language support.'],
     'Write a sample ticket response for a voice agent that drops a call. Separate what the logs establish from what needs a follow-up question.')
 ];
+

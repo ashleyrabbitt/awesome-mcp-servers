@@ -1,9 +1,9 @@
 import {expandedJobs} from './expanded-ai-jobs.mjs';
 import {careerPicks} from './explore-data/careers.mjs';
 // Curation date only. Do not treat checkedAt as the employer's posting date.
-export const jobsEdition = '2026-12-07';
+export const jobsEdition = '2026-12-14';
 
-const checked = {checkedAt: '2026-12-07', status: 'Open when checked'};
+const checked = {checkedAt: '2026-12-14', status: 'Open when checked'};
 
 export const jobs = [
   ...expandedJobs,
@@ -11,7 +11,7 @@ export const jobs = [
     id:row.id,title:row.role,company:row.employer,category:row.category,workplace:row.workMode,
     location:row.location,locationNotes:row.locationNotes||row.location,employmentType:row.employmentType,
     description:row.description,preparation:true,whyItMatters:row.tryThis,requirements:row.requirements,
-    checkedAt:row.date,status:'Open when checked',sourceUrl:row.sourceUrl,applicationUrl:row.url
+    salary:row.salary,checkedAt:row.date,status:'Open when checked',sourceUrl:row.sourceUrl,applicationUrl:row.url
   })),
   {
     ...checked, id: 'safari-ai-gtm-engineering-lead-5200856007',
@@ -22,16 +22,6 @@ export const jobs = [
     requirements: ['Miami candidates only; the role is in-office.', 'Experience deploying agents and integrating GTM tools.', 'Python or TypeScript, LLM APIs, SQL and cloud experience.'],
     sourceUrl: 'https://job-boards.greenhouse.io/safariai/jobs/5200856007',
     applicationUrl: 'https://job-boards.greenhouse.io/safariai/jobs/5200856007'
-  },
-  {
-    ...checked, id: 'unframe-full-stack-engineer-5010248101',
-    title: 'Full Stack Software Engineer', company: 'Unframe',
-    location: 'U.S. East Coast; Miami and Tampa among listed locations', workplace: 'Remote', employmentType: 'Not specified', category: 'Engineering',
-    description: 'Build and ship AI applications across the stack, adapting workflows and interfaces with product teams and enterprise customers.',
-    whyItMatters: 'A remote East Coast engineering role explicitly listing Florida locations and emphasizing usable, delivered products.',
-    requirements: ['Remote on the East Coast; not advertised as worldwide remote.', '5+ years of software engineering experience.', 'JavaScript, Node.js, Vue or React, and PostgreSQL.'],
-    sourceUrl: 'https://job-boards.greenhouse.io/unframe/jobs/5010248101',
-    applicationUrl: 'https://job-boards.greenhouse.io/unframe/jobs/5010248101'
   },
   {
     ...checked, id: 'warp-product-designer-6237969004',
@@ -120,5 +110,6 @@ export const jobs = [
     applicationUrl: 'https://job-boards.greenhouse.io/securityscorecard/jobs/8324966'
   }
 ];
+
 
 

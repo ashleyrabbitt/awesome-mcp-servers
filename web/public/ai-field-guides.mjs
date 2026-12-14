@@ -2,7 +2,8 @@ import {watchLinks} from './ai-watch-guides.mjs';
 const root = '/guides/';
 export const fieldLinks = {
   ...watchLinks,
-  career: root + 'test-an-ai-api-quickstart',
+  career: root + 'design-an-ai-evaluation-loop',
+  careerDecember7: root + 'test-an-ai-api-quickstart',
   careerPrevious: root + 'first-ai-job-portfolio-exercise',
   companies: root + 'who-makes-ai-models',
   people: root + 'ai-leaders-to-follow',
@@ -29,7 +30,7 @@ const profiles = [
     'Run a short set of support questions through two Claude models. Count how often you need to correct a policy detail before sending the answer.',
     'https://platform.claude.com/docs/en/models/overview'),
   company('google','Google DeepMind · Gemini','Gemini is the model family. Google AI Studio gives developers a place to try prompts, and the Gemini API lets applications send requests. Check which model a product or saved workflow actually uses.',
-    'For Gemini 4 Carbon, Google lists standard paid API input/output at $2/$10 per million tokens through November 30 and $4/$20 from December 1, 2026. The free API tier excludes Carbon. Thinking tokens count toward output.',
+    'For Gemini 4 Carbon, Google lists standard global paid API input/output at $4/$20 per million tokens from December 1, 2026. The free API tier excludes Carbon. Thinking tokens count toward output.',
     'Give it a diagram and its caption. Ask for three claims supported by the image and a fourth detail it cannot determine. Inspect the original diagram beside its answer.',
     'https://aistudio.google.com/docs/pricing'),
   company('alibaba','Alibaba · Qwen','The Qwen collection includes generative models and specialist models. Qwen3-Embedding-0.6B turns text into numerical representations for finding related passages. It is useful when someone phrases a question differently from the help article.',
@@ -54,7 +55,7 @@ const profiles = [
     'https://huggingface.co/ibm-granite/granite-4.0-h-small')
 ];
 
-const companies = {...base,id:'who-makes-ai-models',category:'COMPANIES & MODELS',title:'Who makes the AI model you’re using?',
+const companies = {...base,dateModified:'2026-12-14',id:'who-makes-ai-models',category:'COMPANIES & MODELS',title:'Who makes the AI model you’re using?',
   intro:'Meet eight model developers, compare dated API prices, and see where cloud, chips and robotics fit.',
   description:'A field guide to OpenAI, Anthropic, Google DeepMind, Alibaba, Mistral, DeepSeek, Cohere and IBM, with model examples, prices, a shared trial, and three infrastructure profiles.',
   answer:'Start with the task. A writing assistant generates text, an embedding model finds related material, and a cloud platform can sell access to another company’s model. Those choices lead to different tests and different bills.',
@@ -62,11 +63,11 @@ const companies = {...base,id:'who-makes-ai-models',category:'COMPANIES & MODELS
     section('infrastructure','Three companies behind the technology',`<h3>NVIDIA · computing hardware and software</h3><p>NVIDIA supplies accelerated computing systems used to train and serve models. For a team renting capacity, the practical question is how much useful work the system completes per billed hour. Ask for the workload, latency target and hardware configuration behind a speed claim. <a href="https://www.nvidia.com/en-us/data-center/">Explore NVIDIA’s data-center products ↗</a></p>
     <h3>Amazon Web Services · cloud and model access</h3><p>Amazon Bedrock gives builders access to multiple model providers through AWS. Record both the model developer and the hosting service when you compare price, regions and data handling. <a href="https://aws.amazon.com/bedrock/">Explore Amazon Bedrock ↗</a></p>
     <h3>Tesla · physical AI and robotics</h3><p>Tesla develops systems that act in the physical world, including its Optimus program. A useful robot demonstration names the task, number of attempts, resets and human interventions. Those details matter when estimating the cost of a completed job. <a href="https://www.tesla.com/SI">See Tesla’s robotics program ↗</a></p><p><a href="${fieldLinks.startups}">Meet five startups that supply speech recognition, retrieval and compute.</a></p>`),
-    section('price-check','Our pricing check · What would 1,000 tutor replies cost?',`<p>We checked whether a buyer could budget the same text-generation job from six providers’ public documentation on November 30. Our sample workload is 1,000 requests, each with 1,000 uncached input tokens and 250 billed output tokens. That totals one million input tokens and a quarter-million output tokens. We used the published API rates above. This is a pricing test; the estimates exclude tool calls, retries, review time and taxes.</p>
+    section('price-check','Our pricing check · What would 1,000 tutor replies cost?',`<p>We checked whether a buyer could budget the same text-generation job from six providers’ public documentation on December 14. Our sample workload is 1,000 requests, each with 1,000 uncached input tokens and 250 billed output tokens. That totals one million input tokens and a quarter-million output tokens. We used the published API rates above. This is a pricing test. The estimates exclude tool calls, retries, review time and taxes.</p>
     <div class="article-table" role="region" aria-label="Estimated API usage charges" tabindex="0"><table><caption>US dollars for the full 1,000-request example</caption><thead><tr><th scope="col">Model or resource</th><th scope="col">Result</th><th scope="col">What changes the comparison?</th></tr></thead><tbody>
     <tr><td>OpenAI GPT-6.2 Sol</td><td>$4.50</td><td>Standard, short-context text. Cached and long-context requests have different rates.</td></tr>
     <tr><td>Anthropic Claude Sonnet 5.5</td><td>$4.50</td><td>The same token price leaves answer quality and correction time as open questions.</td></tr>
-    <tr><td>Google Gemini 4 Carbon</td><td>$4.50 on Nov 30; $9.00 from Dec 1</td><td>The scheduled increase doubles this example’s cost. Additional thinking tokens increase the output bill.</td></tr>
+    <tr><td>Google Gemini 4 Carbon</td><td>$9.00</td><td>Uses the standard global rates effective December 1. Non-global endpoints and additional thinking tokens cost more.</td></tr>
     <tr><td>Mistral Small 4</td><td>$0.30</td><td>Hosted API. Running your own infrastructure requires a separate estimate.</td></tr>
     <tr><td>DeepSeek Flash</td><td>$0.30 off-peak; $0.60 at peak</td><td>Both estimates use cache misses. Use your actual request times for a blended estimate.</td></tr>
     <tr><td>Alibaba Qwen3-Embedding-0.6B</td><td>Different task</td><td>This model retrieves relevant material by similarity. A tutor still needs a generator to write a reply. Price retrieval and generation separately.</td></tr>
@@ -74,8 +75,8 @@ const companies = {...base,id:'who-makes-ai-models',category:'COMPANIES & MODELS
     section('same-task','Give two models the same learner’s question',`<blockquote>A learner says a function should add every number in a list. Their loop stops before the final item. For [2, 5, 8] it returns 7. Give one hint in 35 words or fewer. Show one test input and its expected sum. Leave the finished solution to the learner.</blockquote><p>Score one point each for identifying the omitted last item, giving a correct test, respecting the word limit on the hint, and leaving the implementation for the learner. Save the exact model ID, output and your correction. A useful comparison reports what happened on this input.</p><p><strong>A worked cost example.</strong> At $2 per million input and $10 per million output tokens, 1,000 uncached input tokens and 250 output tokens cost $0.0045. One thousand requests of that size cost $4.50 before tools, retries and review time. Those are arithmetic examples at the stated rates.</p>
     <p><strong>A test you can inspect.</strong> In our <a href="/tool-tests/research-synthesis">two-paper research test</a>, an Exa-assisted workflow passed nine checks after a second retrieval and a TinyFish workflow passed seven. Both outputs and the scoring key are available. The score belongs to those workflows and inputs. Use that same evidence standard for a model comparison.</p>`)],
   faq:[['How were companies chosen?','This guide covers eight developers with public model documentation and three companies with distinct roles in infrastructure or deployment. Premium placement, valuations and overall performance rankings were outside the selection criteria.'],['What does a million tokens buy?','Tokens are units of input and output. The tokenizer, response length, cache, tools and processing tier all affect the bill. Use the usage fields from an actual request to price your own workload.']],
-  sources:[['Cohere Command A model card','https://huggingface.co/CohereLabs/c4ai-command-a-03-2025'],['IBM Granite model card','https://huggingface.co/ibm-granite/granite-4.0-h-small'],['OpenAI model catalog','https://developers.openai.com/api/docs/models'],['Anthropic model catalog','https://platform.claude.com/docs/en/models/overview'],['Google Gemini pricing','https://aistudio.google.com/docs/pricing'],['Alibaba Qwen model card','https://huggingface.co/Qwen/Qwen3-Embedding-0.6B'],['Mistral Small 4','https://docs.mistral.ai/models/mistral-small-4-0-26-03'],['DeepSeek model prices','https://api-docs.deepseek.com/quick_start/pricing/']],
-  reviewNote:'Provider documentation and dated prices reviewed November 30, 2026. All quoted API rates are in US dollars. The exercises are suggested trials. The linked research test includes its actual results.',
+  sources:[['Cohere Command A model card','https://huggingface.co/CohereLabs/c4ai-command-a-03-2025'],['IBM Granite model card','https://huggingface.co/ibm-granite/granite-4.0-h-small'],['OpenAI model catalog','https://developers.openai.com/api/docs/models'],['Anthropic model catalog','https://platform.claude.com/docs/en/models/overview'],['Google Gemini pricing','https://cloud.google.com/model-garden/pricing'],['Alibaba Qwen model card','https://huggingface.co/Qwen/Qwen3-Embedding-0.6B'],['Mistral Small 4','https://docs.mistral.ai/models/mistral-small-4-0-26-03'],['DeepSeek model prices','https://api-docs.deepseek.com/quick_start/pricing/']],
+  reviewNote:'Provider documentation and dated prices reviewed December 14, 2026. All quoted API rates are in US dollars. The exercises are suggested trials. The linked research test includes its actual results.',
   nextTitle:'Meet the people behind the ideas.',next:'Choose a researcher, builder or commentator by the question you want answered.',nextHref:fieldLinks.people,nextLabel:'Meet the AI leaders',nextNote:'Includes primary sources and ways to evaluate their work.'};
 
 const outlook = {...base,id:'farzad-ai-economy-outlook',category:'WHAT TO EXPECT FROM AI',title:'If AI makes work cheaper, who buys what it produces?',
@@ -129,4 +130,5 @@ const career = {...base,id:'first-ai-job-portfolio-exercise',category:'JOB OF TH
   reviewNote:'Employer posting reviewed November 30, 2026. The tutor dialogue, sample inputs, time boxes and rubric are original practice material. CodePath has not commissioned this exercise.',
   nextTitle:'Turn your exercise into a work sample.',next:'Bring the evidence you actually produced. Draft, review and export a one-page case study.',nextHref:'/work-sample-builder',nextLabel:'Open the Work Sample Builder',nextNote:'Your draft stays in this browser.'};
 export const fieldGuides = [career,companies,people,outlook];
+
 

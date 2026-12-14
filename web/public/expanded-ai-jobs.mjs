@@ -1,4 +1,4 @@
-// Direct employer postings reviewed December 7, 2026. The review date is not the posting date.
+// Direct employer postings reviewed December 14, 2026. The review date is not the posting date.
 const listings = [
   {
     "id": "voloridgeinvestmentmanagement-4419326009",
@@ -42,17 +42,6 @@ const listings = [
     "description": "Develop enterprise accounts in South Florida for Glean’s workplace search and AI products. The territory matters even though the job is remote.",
     "applicationUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4746809005",
     "locationNotes": "Must live in the South Florida sales territory."
-  },
-  {
-    "id": "togetherai-5270409007",
-    "title": "Growth Marketing Intern (Summer 2027)",
-    "company": "Together AI",
-    "location": "San Francisco",
-    "workplace": "See employer for work arrangement",
-    "category": "Marketing & growth",
-    "description": "Experiment with campaigns that help developers discover Together’s AI cloud. The summer internship sits with the demand generation and growth team.",
-    "applicationUrl": "https://job-boards.greenhouse.io/togetherai/jobs/5270409007",
-    "employmentType": "Internship"
   },
   {
     "id": "togetherai-5271149007",
@@ -259,16 +248,6 @@ const listings = [
     "applicationUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4717716005"
   },
   {
-    "id": "gleanwork-4735026005",
-    "title": "Designated Technical Support Engineer - Central/East",
-    "company": "Glean",
-    "location": "Remote - US",
-    "workplace": "Remote option",
-    "category": "Customer success",
-    "description": "Troubleshoot Glean deployments for assigned customers in the Central or Eastern territory. The role pairs technical investigation with clear customer communication.",
-    "applicationUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4735026005"
-  },
-  {
     "id": "gleanwork-4755120005",
     "title": "Field Marketing Manager, Central",
     "company": "Glean",
@@ -310,16 +289,6 @@ const listings = [
     "category": "Policy & strategy",
     "description": "Work on AI policy at Scale alongside its government relations team. Bring technical and policy audiences into the same discussion about how systems are evaluated and used.",
     "applicationUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4752554005"
-  },
-  {
-    "id": "scaleai-4609736005",
-    "title": "AI Product Manager (Coding/Multimodal)",
-    "company": "Scale AI",
-    "location": "San Francisco, CA",
-    "workplace": "See employer for work arrangement",
-    "category": "Product management",
-    "description": "Shape data products for coding and multimodal AI. Work with technical teams to translate the needs of model developers into product requirements.",
-    "applicationUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4609736005"
   },
   {
     "id": "scaleai-4750929005",
@@ -424,16 +393,6 @@ const listings = [
     "applicationUrl": "https://job-boards.greenhouse.io/togetherai/jobs/5138540007"
   },
   {
-    "id": "togetherai-5123203007",
-    "title": "Customer Success Engineer (CSE), GPU Cluster",
-    "company": "Together AI",
-    "location": "San Francisco",
-    "workplace": "See employer for work arrangement",
-    "category": "Customer success",
-    "description": "Be the named technical owner for a customer running a GPU cluster. Coordinate across infrastructure teams when performance or reliability falls short.",
-    "applicationUrl": "https://job-boards.greenhouse.io/togetherai/jobs/5123203007"
-  },
-  {
     "id": "togetherai-5302781007",
     "title": "Forward Deployed Engineer, Applied AI",
     "company": "Together AI",
@@ -492,16 +451,6 @@ const listings = [
     "category": "Engineering",
     "description": "Build services developers use to adapt open foundation models to their own tasks. The role sits on Together’s Model Shaping team.",
     "applicationUrl": "https://job-boards.greenhouse.io/togetherai/jobs/4790243007"
-  },
-  {
-    "id": "togetherai-5239199007",
-    "title": "Product Marketing Manager, Partners",
-    "company": "Together AI",
-    "location": "San Francisco",
-    "workplace": "See employer for work arrangement",
-    "category": "Marketing & growth",
-    "description": "Work with partners on how Together’s AI cloud is positioned and brought to market. Translate technical capabilities into a story a joint customer can use.",
-    "applicationUrl": "https://job-boards.greenhouse.io/togetherai/jobs/5239199007"
   },
   {
     "id": "togetherai-5199554007",
@@ -617,16 +566,6 @@ const listings = [
     "locationNotes": "San Francisco Bay Area residency required for events. Office attendance is optional."
   },
   {
-    "id": "arizeai-5778086004",
-    "title": "Senior Open Source Design Engineer",
-    "company": "Arize AI",
-    "location": "Remote (United States)",
-    "workplace": "Remote option",
-    "category": "Design & UX",
-    "description": "Prototype and ship interfaces for AI evaluation and troubleshooting. The position combines interaction design and production engineering on open development tools.",
-    "applicationUrl": "https://job-boards.greenhouse.io/arizeai/jobs/5778086004"
-  },
-  {
     "id": "arizeai-6231664004",
     "title": "Head of Growth Marketing",
     "company": "Arize AI",
@@ -635,16 +574,6 @@ const listings = [
     "category": "Marketing & growth",
     "description": "Lead enterprise demand generation, field programs and product-led acquisition for Arize. Match the channel to how AI engineering teams discover and adopt tools.",
     "applicationUrl": "https://job-boards.greenhouse.io/arizeai/jobs/6231664004"
-  },
-  {
-    "id": "arizeai-6231745004",
-    "title": "Principal of Technical Content & Editorial",
-    "company": "Arize AI",
-    "location": "San Francisco, CA",
-    "workplace": "See employer for work arrangement",
-    "category": "AI adoption & learning",
-    "description": "Lead technical publishing for an audience of AI engineers. Decide which questions deserve an explanation and how to make the answer credible to practitioners.",
-    "applicationUrl": "https://job-boards.greenhouse.io/arizeai/jobs/6231745004"
   },
   {
     "id": "safariai-5024708007",
@@ -708,16 +637,6 @@ const listings = [
     "category": "Engineering",
     "description": "Integrate AssemblyAI speech models into partner platforms for voice agents and telephony. Work where a new model becomes available inside another developer’s tools.",
     "applicationUrl": "https://job-boards.greenhouse.io/assemblyai/jobs/4755192005"
-  },
-  {
-    "id": "assemblyai-4747365005",
-    "title": "Forward Deployed Engineer, Triage",
-    "company": "AssemblyAI",
-    "location": "New York City",
-    "workplace": "See employer for work arrangement",
-    "category": "Customer success",
-    "description": "Investigate technical problems across AssemblyAI’s customer base. Improve the systems that route and resolve recurring issues.",
-    "applicationUrl": "https://job-boards.greenhouse.io/assemblyai/jobs/4747365005"
   },
   {
     "id": "assemblyai-4751916005",
@@ -890,14 +809,15 @@ const listings = [
     "applicationUrl": "https://www.databricks.com/company/careers/field-engineering---fe-direct-regulated/applied-ai-architect-8933544002?gh_jid=8933544002"
   },
   {
-    "id": "databricks-8792853002",
-    "title": "Customer Enablement Architect (Capability Engineering & AI Adoption)",
+    "id": "databricks-8593373002",
+    "title": "Customer Enablement Architect",
     "company": "Databricks",
-    "location": "Sydney, Australia",
+    "location": "United States",
     "workplace": "See employer for work arrangement",
     "category": "AI adoption & learning",
-    "description": "Design programs that help customers across Australia and New Zealand build data and AI skills. Coordinate training with sales and engineering teams.",
-    "applicationUrl": "https://www.databricks.com/company/careers/education--training/customer-enablement-architect-capability-engineering--ai-adoption-8792853002?gh_jid=8792853002"
+    "description": "Own enterprise learning and enablement programs across the Americas, connecting training with adoption, renewal and measurable business outcomes.",
+    "salary": "$115,000–$197,550 USD, depending on pay zone; bonus, equity and benefits may be additional",
+    "applicationUrl": "https://www.databricks.com/company/careers/education--training/customer-enablement-architect-8593373002"
   },
   {
     "id": "databricks-7011263002",
@@ -986,7 +906,7 @@ const listings = [
     "id": "anthropic-5486780008",
     "title": "Applied AI Architect, Beneficial Deployment",
     "company": "Anthropic",
-    "location": "Sydney, Australia",
+    "location": "United States",
     "workplace": "Hybrid",
     "category": "AI adoption & learning",
     "description": "Work with partner organizations on beneficial uses of AI in the Asia-Pacific region. Run technical workshops and help partners move prototypes into use.",
@@ -1027,6 +947,7 @@ const listings = [
 ];
 
 export const expandedJobs = listings.map(job => ({
-  ...job, sourceUrl: job.applicationUrl, checkedAt: "2026-12-07", status: "Open when checked"
+  ...job, sourceUrl: job.applicationUrl, checkedAt: "2026-12-14", status: "Open when checked"
 }));
+
 
