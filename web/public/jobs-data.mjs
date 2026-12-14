@@ -1,3 +1,4 @@
+import {december14Jobs} from './december-14-ai-jobs.mjs';
 import {expandedJobs} from './expanded-ai-jobs.mjs';
 import {careerPicks} from './explore-data/careers.mjs';
 // Curation date only. Do not treat checkedAt as the employer's posting date.
@@ -6,6 +7,7 @@ export const jobsEdition = '2026-12-14';
 const checked = {checkedAt: '2026-12-14', status: 'Open when checked'};
 
 export const jobs = [
+  ...december14Jobs,
   ...expandedJobs,
   ...careerPicks.filter(row=>row.kind==='opening').map(row=>({
     id:row.id,title:row.role,company:row.employer,category:row.category,workplace:row.workMode,

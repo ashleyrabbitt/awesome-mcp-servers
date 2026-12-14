@@ -5,6 +5,32 @@ const reviewed = {
 };
 export const builderTools = [
   {
+    id:'weaviate-hybrid-search', name:'Weaviate Hybrid Search', publisher:'Weaviate', mark:'We', category:'Knowledge',
+    date:'2026-12-14', directory_updated_at:'2026-12-14', pricing_checked_at:'2026-12-14',
+    description:'Combine exact keyword matches with vector similarity to search a collection of documents.',
+    best_for:'Product teams serving both exact identifiers and natural-language questions.',
+    firstTry:'Index three fictional catalog entries. Search once with a part number and once with a description of the part.',
+    checkpoint:'Compare the first result from keyword, vector and hybrid search against the expected item ID.',
+    permissions:'Use a local instance or a cloud account and index material you have permission to use.',
+    limitations:'Ranking depends on the records, embeddings and weighting. A small test measures these queries only.',
+    url:'https://docs.weaviate.io/weaviate/concepts/search/hybrid-search', pricing_model:'Freemium',
+    pricing:'Free and paid cloud plans are available. Estimate storage and query costs for the collection you expect to run.',
+    pricing_source:'https://weaviate.io/pricing', hosting:'Local or hosted'
+  },
+  {
+    id:'qdrant-hybrid-search', name:'Qdrant Hybrid Queries', publisher:'Qdrant', mark:'Qd', category:'Knowledge',
+    date:'2026-12-14', directory_updated_at:'2026-12-14', pricing_checked_at:'2026-12-14',
+    description:'Retrieve candidate documents in multiple ways and combine their rankings in Qdrant.',
+    best_for:'Developers comparing search quality on exact terms, paraphrases and ambiguous queries.',
+    firstTry:'Use the same three FAQ records for dense and sparse retrieval. Record both lists before combining them.',
+    checkpoint:'Verify that the correct policy ranks first after fusion. Keep any query where combining lists hurts the result.',
+    permissions:'Use a local collection or a cloud project and select an embedding method for the records.',
+    limitations:'The database returns candidate documents. Check whether they actually support the answer your application gives.',
+    url:'https://qdrant.tech/documentation/search/hybrid-queries/', pricing_model:'Freemium',
+    pricing:'Local operation uses your own compute. Cloud plans depend on the resources allocated to the cluster.',
+    pricing_source:'https://qdrant.tech/pricing/', hosting:'Local or hosted'
+  },
+  {
     id:'modal-sandboxes', name:'Modal Sandboxes', publisher:'Modal', mark:'Mo', category:'Development',
     description:'Create an isolated environment on demand for a coding task, run commands and inspect the results.',
     best_for:'Developers who need a fresh, disposable environment for each agent task.',
