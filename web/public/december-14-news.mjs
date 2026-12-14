@@ -1,5 +1,47 @@
 export const december14News = [
   {
+    "id": "copilot-decision-models-support-ticket-routing",
+    "date": "2026-12-12",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "topic": "Agents",
+    "publisher": "GitHub",
+    "art": "agents",
+    "title": "Copilot adds a decision call for routing work",
+    "description": "A preview in the CLI and SDK can classify work into a fixed set of answers. Try it on labeled examples before connecting it to a queue.",
+    "summary": "GitHub added a programmatic way to give Copilot a bounded question, such as which team should receive a ticket. The response can include a probability for each possible answer. The SDK can group up to 32 questions that refer to the same input.",
+    "takeaway": "For a support lead, a routing decision is easier to review when the available choices are explicit. A confidence score still needs to be checked against decisions made by the people who handle the tickets.",
+    "action": "Write three fictional tickets: a duplicate charge, a broken link and a request that mentions both. Label them billing, technical or needs review before running them through the preview. Record which answers disagree before anyone changes the live queue.",
+    "caveat": "GitHub lists this as a public preview for programmatic and headless use across Copilot plans. The interactive model picker does not offer these models.",
+    "sourceTitle": "GitHub Changelog, December 12",
+    "sourceUrl": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+    "next": [
+      "/guides/design-an-ai-evaluation-loop",
+      "Build a small evaluation set"
+    ]
+  },
+  {
+    "id": "copilot-code-review-reporting-count-change",
+    "date": "2026-12-11",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "topic": "Productivity",
+    "publisher": "GitHub",
+    "art": "data",
+    "title": "A drop in Copilot review counts may come from a reporting fix",
+    "description": "GitHub changed two counters. Mark December 10 on a usage chart before interpreting a drop in code reviews or cloud-agent work.",
+    "summary": "GitHub corrected an overlap that assigned code review activity to its cloud agent. It also changed review-session counting so that a review contributes once. GitHub says the corrections apply starting with reports for December 10.",
+    "takeaway": "A team comparing weeks across the change could mistake a counting correction for a change in how developers work. Mark the boundary before using those figures in an adoption report.",
+    "action": "Put the December 9 and December 10 exports side by side. Keep the original totals, label the counting change, and use a later pair of days if the question is whether usage rose under the same definition.",
+    "caveat": "These changes concern the affected usage metrics. The size of a drop will depend on the team’s activity. The announcement does not quantify a correction for an individual organization.",
+    "sourceTitle": "GitHub Changelog, December 11",
+    "sourceUrl": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+    "next": [
+      "/news",
+      "Read more AI product updates"
+    ]
+  },
+  {
     id: 'ibm-aws-agents-enterprise-pilot',
     date: '2026-12-09', datePublished: '2026-12-14', dateModified: '2026-12-14',
     topic: 'Industry', publisher: 'IBM and AWS', art: 'agents',
