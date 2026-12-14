@@ -57,9 +57,10 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
  const timedCalendar=timedWorkshops||url.pathname==='/events'||url.pathname==='/explore-ai/events-and-conferences';
  const guideSearch=url.searchParams.has('q')&&(exploreRoutes.includes(url.pathname)||url.pathname==='/ai-tasks');
  const jobSearch=url.pathname==='/jobs'&&url.searchParams.size>0;
+ const offerPage=['/work-with-us','/advertise'].includes(url.pathname)&&url.searchParams.has('offer');
  const taskSearch=url.pathname==='/search'&&url.searchParams.has('query');
- if(status===200&&(timedCalendar||guideSearch||taskSearch||jobSearch)){
-   const body=(timedWorkshops||jobSearch)?renderRoute(url.pathname+url.search,[]):taskSearch?renderRoute(url.pathname+url.search,await bundledCatalog()):url.pathname==='/events'?eventsPage():url.pathname==='/ai-tasks'?taskGuidePage(url.pathname,url.searchParams):explorePage(url.pathname,url.searchParams);
+ if(status===200&&(timedCalendar||guideSearch||taskSearch||jobSearch||offerPage)){
+   const body=(timedWorkshops||jobSearch||offerPage)?renderRoute(url.pathname+url.search,[]):taskSearch?renderRoute(url.pathname+url.search,await bundledCatalog()):url.pathname==='/events'?eventsPage():url.pathname==='/ai-tasks'?taskGuidePage(url.pathname,url.searchParams):explorePage(url.pathname,url.searchParams);
    const template=await readFile(filename,'utf8');
    const html=template.replace(/(<main id="main" tabindex="-1">)[\s\S]*?(<\/main>)/,(_,start,end)=>start+body+end);
    res.writeHead(200,{...security,'Content-Type':mime['.html'],'Cache-Control':'no-cache'});

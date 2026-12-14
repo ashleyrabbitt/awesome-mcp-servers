@@ -67,3 +67,20 @@ test('December 2 Product Hunt picks resolve to profiles and a sourced brief', ()
   assert.ok(page.includes('id="december-2-picks"'));
   assert.ok(news.includes('Product Hunt daily leaderboard, December 2, 2026'));
 });
+
+test('direct offer links select the requested service in the initial HTML', async t => {
+  const server = createServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  for (const [path, offer] of [
+    ['/work-with-us?offer=training', 'training'],
+    ['/work-with-us?offer=launch-kit', 'launch-kit'],
+    ['/advertise?offer=featured', 'featured'],
+    ['/work-with-us?offer=unknown', 'working-session']
+  ]) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, 200);
+    assert.ok((await response.text()).includes('<option value="' + offer + '" selected>'), path);
+  }
+});
