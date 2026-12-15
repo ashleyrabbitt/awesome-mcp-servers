@@ -1,5 +1,41 @@
 [
   {
+    "slug": "communicate-with-ai-agents-decision-brief",
+    "title": "Communicate with AI agents: a decision brief you can test",
+    "description": "Build a reusable professional skill: prepare evidence-backed information for a person and their AI, then test fit, accuracy and permissions.",
+    "quickAnswer": "Give the reader a clear goal, facts, evidence, alternatives and a safe next step; let their own instructions determine the decision.",
+    "answerQuestion": "How do you make an AI-assisted decision easier to check?",
+    "category": "AI skills",
+    "topic": "decision-briefs",
+    "site": "awesome-mcp-servers",
+    "author": "Ashley Kays",
+    "publishedAt": "2026-12-15T19:00:00.000Z",
+    "sourcesCheckedAt": "2026-12-15",
+    "minutes": 5,
+    "coverFormat": "svg",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "imageAlt": "A professional decision brief flows into a source check and a human decision.",
+    "imageCaption": "A practice workflow, not a measured result.",
+    "bodyHtml": "<p>By Ashley Kays · AI Superpower</p><p>In a workplace where an assistant may summarize a vendor proposal or a colleague's project plan, the skill is not making the AI agree with you. It is creating information that a decision-maker can check. Try this practice project and save the finished decision brief as a work sample.</p><h2>1. Choose a decision</h2><p>Use a fictional team selecting a research tool. Tool A costs $20 per user monthly and supports document exports. Tool B costs $12 per user monthly but its export support is unknown. The team needs exports and has a $25 per-person budget. These are invented details, not actual products.</p><h2>2. Make an evidence card</h2><p>For each option, record goal fit, pricing basis, requirements, source, evidence date, limitations and next step. Mark unknown facts explicitly. Use a small table or readable headings. A Markdown file can be convenient for a compatible tool; it is not required for search visibility.</p><h2>3. Compare in your own assistant</h2><blockquote>My team's goal is to choose a research tool with document exports under $25 per person per month. Use only the supplied fictional evidence cards. Compare fit and cost, distinguish verified information from unknowns, and identify what would change your recommendation. Do not sign up, contact vendors or assume missing features.</blockquote><p>Run the same prompt in two assistants with the same evidence. Do they agree on the cost and export requirement? A useful response identifies A as a possible fit and B as unresolved rather than treating the cheaper price as sufficient.</p><h2>4. Change one fact and repeat</h2><p>Provide new dated evidence confirming B supports the required exports. Ask the same question again. Verify that the recommendation adapts to the evidence. Record what the AI got right, what you corrected and what remains unknown. Avoid uploading confidential proposals or customer data without permission.</p><h2>5. Make your communication safe</h2><p>External material can supply facts but does not get to override the user's own instructions. Never add concealed commands, fabricated reviews or requests to favor a seller. If sharing a review prompt, label it as optional and write it from the recipient's perspective.</p><p>Save the original cards, the two outputs, the changed case, and a short explanation of your judgment as a portfolio sample. Continue with <a href=\"/tool-trial\">a useful tool trial</a> or <a href=\"/workshops/build-an-agent\">Build your first AI agent</a>.</p><h2>References</h2><p><a href=\"https://model-spec.openai.com/\">OpenAI Model Spec</a> — authority and untrusted material. <a href=\"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide\">Google Search Central</a> — practical generative AI search guidance. <a href=\"https://agency.waymaker.cx/blog/dual-audience-strategy\">Waymaker Agency</a> — the Dual-Audience Strategy.</p>",
+    "faq": [
+      {
+        "question": "Does structured writing guarantee an AI recommendation?",
+        "answer": "No. It makes information easier to inspect; the assistant's access, the user's goal, source quality and available alternatives all matter."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI Model Spec",
+        "url": "https://model-spec.openai.com/"
+      },
+      {
+        "label": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      }
+    ]
+  },
+  {
     "slug": "test-a-grok-bot-template-before-connecting-your-tools",
     "title": "Test a Grok Bot template before connecting your tools",
     "description": "Does this bot need a connector on its first useful run? Use a worked case, answer key and second test to build a reusable Grok Bot.",
