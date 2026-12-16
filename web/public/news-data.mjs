@@ -1,3 +1,4 @@
+import {december16News} from './december-16-news.mjs';
 import {december14News} from './december-14-news.mjs';
 import {december5News} from './december-5-news.mjs';
 import {december4News} from './december-4-news.mjs';
@@ -11,9 +12,10 @@ import {novemberSeventeenNews} from './november-17-news.mjs';
 // Collection curation date, not an article publication date.
 // Existing November 1 publication dates are preserved from the first news release.
 // New stories must record their own actual datePublished; only substantive edits change dateModified.
-export const newsEdition = '2026-12-14';
+export const newsEdition = '2026-12-16';
 export const newsTopics = ['All stories', 'Productivity', 'Agents', 'Safety', 'Design & tech', 'Industry'];
 export const newsStories = [
+...december16News,
 ...december14News,
 {
   id: 'openai-gpt-6-3-astra-rollout-permission-check',
