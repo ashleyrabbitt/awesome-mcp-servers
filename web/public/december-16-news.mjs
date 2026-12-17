@@ -1,5 +1,173 @@
 export const december16News = [
   {
+    "id": "google-vids-january-video-offer",
+    "date": "2026-12-16",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "topic": "Design & tech",
+    "publisher": "Google",
+    "art": "design",
+    "title": "Google Vids offers up to 25 free AI videos through January 31",
+    "description": "A temporary increase gives creators room to test different openings for a campaign before spending money on production.",
+    "summary": "Google raised the usual allowance of four monthly video generations to a promotional offer of up to 25 AI videos at no charge. The offer covers personal Google accounts and Google Workspace accounts through January 31, 2027.",
+    "takeaway": "A short product demo can answer the same customer question in several ways. Changing just the first shot makes it easier to tell which opening earns attention.",
+    "action": "Make two cuts of a 15-second demo. Open one with the finished result and the other with the problem. Keep the voiceover and call to action identical. Ask five viewers what they would do next.",
+    "caveat": "This is a limited offer. Check the remaining allowance in your account before planning a series, and review captions and product details before publishing.",
+    "sourceTitle": "Generate up to 25 free AI videos in Google Vids — December 16, 2026",
+    "sourceUrl": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+    "next": [
+      "/kits/campaign",
+      "Plan a small campaign test"
+    ]
+  },
+  {
+    "id": "amazon-connect-order-status-authentication",
+    "date": "2026-12-16",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "topic": "Agents",
+    "publisher": "Amazon Web Services",
+    "art": "agents",
+    "title": "Amazon Connect simplifies sign-in for customer service data requests",
+    "description": "A support agent can reuse a connection to look up business records. An order status request is a useful first test.",
+    "summary": "Amazon Connect Customer can now manage OAuth 2.0 authentication for external data requests in its customer experience designer. Requests with the same configuration can reuse a temporary access token instead of arranging a separate sign-in for each lookup.",
+    "takeaway": "A support team can map the exact fields each answer needs. An order tracking question often needs a shipping status and delivery estimate, with no reason to display a complete customer profile.",
+    "action": "Use a test account with two sample orders. Check the answer for a valid order, an unknown order and an order belonging to someone else. In the last case the agent should reveal no order details.",
+    "caveat": "AWS lists nine regions at launch. A successful service connection still leaves the team responsible for checking which records each customer may see.",
+    "sourceTitle": "Amazon Connect Customer makes it easier to authenticate data requests in agentic CX designer — December 16, 2026",
+    "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-agentic-cx-oauth/",
+    "next": [
+      "/security",
+      "Review permissions before connecting data"
+    ]
+  },
+  {
+    "id": "google-student-search-controls",
+    "date": "2026-12-16",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "topic": "Safety",
+    "publisher": "Google",
+    "art": "review",
+    "title": "Google plans a Search option without AI summaries for schools and families",
+    "description": "K–12 administrators and parents will be able to choose a search experience that keeps web and media results while removing several AI features.",
+    "summary": "Google announced plans for a Search setting that leaves out AI Overviews, AI Mode and Lens. Schools will be able to choose settings by student group. Families will have a corresponding option for their children’s accounts through Family Link.",
+    "takeaway": "A research assignment can ask students to find and compare original sources even when their home and school accounts show different results.",
+    "action": "Pick one homework question and preview it on an approved student account. Write instructions that name the source students need to locate and how to cite it, so the exercise also works at home.",
+    "caveat": "Google expects the controls to arrive over the coming months. Its separate Guided Learning feature in Search is a pilot. Confirm local settings before promising a particular experience.",
+    "sourceTitle": "Providing schools and parents controls for AI products — December 16, 2026",
+    "sourceUrl": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+    "next": [
+      "/learn",
+      "Explore more ways to teach AI skills"
+    ]
+  },
+  {
+    "id": "gemini-live-duplex-pitch-rehearsal",
+    "date": "2026-12-16",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "topic": "Productivity",
+    "publisher": "Google DeepMind",
+    "art": "slides",
+    "title": "Gemini Live Duplex 1 can interrupt a practice pitch with questions",
+    "description": "Google’s new voice model can listen while it speaks, giving presenters a way to rehearse interruptions and objections.",
+    "summary": "Google introduced two models in AI Studio. Gemini Live 1 handles multilingual voice tasks and is rolling out in the Gemini mobile app. Gemini Live Duplex 1 can follow visual and spoken information while talking, so it can respond mid-presentation.",
+    "takeaway": "A skeptical listener can expose a weak claim before a prospect asks about it. A useful rehearsal should leave you with a clearer explanation of the claim and the evidence behind it.",
+    "action": "Show one public slide in AI Studio. Ask Duplex to interrupt at the first unsupported promise. Deliver the pitch twice and check whether the second version answers the objection without adding time.",
+    "caveat": "Google says Duplex is optimized primarily for English. The mobile Gemini Live update uses Live 1. Check which model you are using and keep customer details off screen.",
+    "sourceTitle": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 — December 16, 2026",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "next": [
+      "/tool-trial",
+      "Compare two rehearsal runs"
+    ]
+  },
+  {
+    "id": "gemini-notebook-immersive-audio-lessons",
+    "date": "2026-12-16",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "topic": "Design & tech",
+    "publisher": "Google",
+    "art": "skills",
+    "title": "Gemini Notebook adds music and multiple speakers to Audio Overviews",
+    "description": "A new beta lets adult learners turn the same notes into a short briefing or a more elaborate audio lesson.",
+    "summary": "Google introduced Immersive Audio Overviews in Gemini Notebook. Users can choose voices, accents, languages, music and sound effects. Notebook can also suggest a format based on the source material. The existing Brief and Deep Dive options remain available.",
+    "takeaway": "A dialogue can make it easier to hear how two people would use a new skill. Extra voices or sound effects can also make a key instruction harder to remember.",
+    "action": "Use a public how-to guide to make a Brief and an immersive lesson. Ask listeners to write down the steps from memory. Check the order and any missing warnings against the guide.",
+    "caveat": "Google says the beta will roll out over the coming weeks on mobile and web to eligible consumer, Workspace and Education accounts for people aged 18 or older.",
+    "sourceTitle": "Gemini Notebook adds immersive audio overviews — December 16, 2026",
+    "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/",
+    "next": [
+      "/training",
+      "Find a topic for a practice lesson"
+    ]
+  },
+  {
+    "id": "openai-enterprise-ai-use-gap",
+    "date": "2026-12-15",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "topic": "Industry",
+    "publisher": "OpenAI",
+    "art": "data",
+    "title": "OpenAI reports a widening gap in how much AI companies use",
+    "description": "The most active companies generated 8.1 times as much AI output per active user as typical firms in November, according to OpenAI.",
+    "summary": "OpenAI compared the top tenth of companies in its analysis with the group closest to the median. The ratio of output per active user grew from 4.9 in May to 8.1 in November. OpenAI also found more frequent use of agents that operate software among the highest-usage firms.",
+    "takeaway": "A manager deciding which tasks to automate needs a measure of work completed. A longer draft can increase usage while adding to the time a colleague spends editing.",
+    "action": "Choose ten similar support requests. Compare handling time, corrections and reopened cases with and without AI assistance. Count a request as resolved only when the customer’s question has been answered.",
+    "caveat": "OpenAI ranked eligible companies by generated tokens per active user. This measure alone cannot establish a gain in productivity or revenue, and its sample describes OpenAI customers.",
+    "sourceTitle": "AI use is accelerating. So is the gap between companies. — December 15, 2026",
+    "sourceUrl": "https://openai.com/index/enterprise-ai-in-2027/",
+    "next": [
+      "/time-savings",
+      "Estimate the time a workflow actually saves"
+    ]
+  },
+  {
+    "id": "george-mason-ai-fluency-course-pilot",
+    "date": "2026-12-15",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "topic": "Industry",
+    "publisher": "George Mason University",
+    "art": "skills",
+    "title": "George Mason plans to recognize AI skills in existing courses",
+    "description": "A spring 2027 pilot asks undergraduate programs to show how students evaluate AI work in their own field.",
+    "summary": "George Mason University invited programs to nominate existing courses for an AI Fluency Designation. One track examines how AI fits into a discipline. The other asks students to direct and assess AI work using that profession’s standards. Courses may cover both.",
+    "takeaway": "Teachers and workplace trainers can borrow the structure. Learners can explain when a tool belongs in the assignment, then demonstrate how they would catch an error in its output.",
+    "action": "Give learners an AI-written campaign brief with one unsupported audience claim. Ask them to locate the underlying evidence, correct the claim and explain whether they would approve the revised brief.",
+    "caveat": "The January 25, 2027 proposal deadline applies to participating George Mason programs. The pilot is an internal university initiative and offers no public enrollment through this announcement.",
+    "sourceTitle": "Invitation to Participate in the AI Fluency Designation Pilot — December 15, 2026",
+    "sourceUrl": "https://qep.gmu.edu/news/2026-12/invitation-participate-ai-fluency-designation-pilot",
+    "next": [
+      "/work-sample-builder",
+      "Create a sample that shows your review process"
+    ]
+  },
+  {
+    "id": "openai-skydive-mac-desktop",
+    "date": "2026-12-14",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "topic": "Agents",
+    "publisher": "OpenAI",
+    "art": "agents",
+    "title": "Skydive brings live computer control to ChatGPT on Mac",
+    "description": "OpenAI’s new desktop feature can click and type across apps while you watch, speak or steer it with the mouse.",
+    "summary": "OpenAI introduced Skydive in the ChatGPT app for macOS. It takes voice or typed instructions, operates visible applications and lets the user take back control by moving the mouse. OpenAI says it pauses briefly before some consequential actions, including sending a message.",
+    "takeaway": "A live demonstration can reveal where a familiar task depends on judgment. Watch which window the agent chooses and when you need to step in.",
+    "action": "Close private windows and open a copy of a sample slide deck. Ask Skydive to align three headings and stop before export. Take control once, then compare the edited slides with the original.",
+    "caveat": "At launch, OpenAI lists Business Premium globally and Pro outside the EEA, UK and Switzerland. Listening and actions draw on usage limits. Stay present during the task.",
+    "sourceTitle": "Meet Skydive — December 14, 2026",
+    "sourceUrl": "https://openai.com/index/meet-skydive/",
+    "next": [
+      "/agents",
+      "Explore other tasks to delegate"
+    ]
+  },
+  {
     id: 'chatgpt-dot-email-permission-check',
     date: '2026-12-15',
     datePublished: '2026-12-16',

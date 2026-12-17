@@ -162,6 +162,198 @@ export const learningPicks = [
     expires: "2027-03-05T05:00:00+00:00"
   },
   {
+    "group": "learning",
+    "title": "AI Foundations with ChatGPT",
+    "description": "OpenAI Academy’s free, self-paced introduction takes about 60–75 minutes. Sign in with a ChatGPT account to practice giving instructions, adding context and checking the result.",
+    "tryThis": "Give ChatGPT fictional meeting notes. Ask it to list owners and deadlines, then underline every detail you can trace to the notes. Rewrite the prompt to flag anything missing.",
+    "url": "https://academy.openai.com/public/courses/ai-foundations-dnq5w",
+    "sourceLabel": "OpenAI Academy course guide",
+    "sourceUrl": "https://help.openai.com/en/articles/20001270-openai-academy-courses",
+    "tags": [
+      "Free",
+      "Beginner",
+      "Self-paced",
+      "Productivity"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "AI Agents from Make Academy",
+    "description": "Two short lessons explain what an agent does and how its parts work together. This free introduction takes about 20–30 minutes and assumes no experience with Make.",
+    "tryThis": "Sketch an agent that sorts incoming requests. Give it two categories, a rule for ambiguous messages and a person to ask when it gets stuck.",
+    "url": "https://academy.make.com/courses/ai-agents-foundationC04",
+    "sourceLabel": "Make Academy",
+    "sourceUrl": "https://academy.make.com/courses/ai-agents-foundationC04",
+    "tags": [
+      "Free",
+      "Agents",
+      "Beginner",
+      "20–30 minutes"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "Generative AI for Educators with Gemini",
+    "description": "Google’s free, self-paced course helps middle and high school teachers adapt activities for different learners and draft classroom communications. No technical background is required.",
+    "tryThis": "Give Gemini a public reading passage and one learning objective. Create two versions of the same assignment with different levels of support. Check that both assess the same skill.",
+    "url": "https://grow.google/ai-for-educators",
+    "sourceLabel": "Grow with Google",
+    "sourceUrl": "https://grow.google/ai-for-educators",
+    "tags": [
+      "Free",
+      "Education",
+      "Beginner",
+      "Self-paced"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "AI for Marketing",
+    "description": "HubSpot Academy’s six lessons cover writing prompts, tailoring campaigns and interpreting results. Set aside just under three hours and sign up for a free Academy account.",
+    "tryThis": "Draft two versions of a welcome email for different customer needs. Highlight what changed and pick one action you would track to see which version helped.",
+    "url": "https://academy.hubspot.com/courses/AI-for-Marketers",
+    "sourceLabel": "HubSpot Academy",
+    "sourceUrl": "https://academy.hubspot.com/courses/AI-for-Marketers",
+    "tags": [
+      "Free",
+      "Marketing",
+      "Small business",
+      "Self-paced"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "Transform your business with AI",
+    "description": "Microsoft Learn offers four free modules for business owners and managers who know basic IT concepts. Learn how to pick a project, assign responsibility and measure its value.",
+    "tryThis": "Plan a pilot for unanswered inquiries. Write down today’s response time, a target, who reviews replies and the condition that would make you stop the pilot.",
+    "url": "https://learn.microsoft.com/en-us/training/paths/transform-your-business-with-microsoft-ai/",
+    "sourceLabel": "Microsoft Learn",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/transform-your-business-with-microsoft-ai/",
+    "tags": [
+      "Free",
+      "Leadership",
+      "Beginner",
+      "AI adoption"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "People + AI Guidebook workshop",
+    "description": "Google’s free workshop slides give designers and product teams five scenarios to explore together. Use the facilitator notes to examine errors, user controls and trust in an AI feature.",
+    "tryThis": "Open the errors audit on slide 63. Sketch how a customer could spot a wrong recommendation, correct it and get back to the original task.",
+    "url": "https://pair.withgoogle.com/guidebook-v2/workshop/Guidebook-Workshop-Slides.pdf",
+    "sourceLabel": "Google PAIR",
+    "sourceUrl": "https://pair.withgoogle.com/guidebook-v2/workshop/Guidebook-Workshop-Slides.pdf",
+    "tags": [
+      "Free",
+      "UX design",
+      "Team workshop",
+      "PDF"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "Your first workflows with n8n",
+    "description": "In n8n Academy’s N8N101, beginners practice connecting triggers and transforming data in two to four hours. Exercises require an accessible n8n instance. Cloud offers a trial, or you can use a self-hosted instance.",
+    "tryThis": "Use practice data to turn an incoming request into a task with a name and due date. Remove the date and rerun it. Check that the workflow flags the gap.",
+    "url": "https://learn.n8n.io/courses/course-v1%3An8n%2BN8N101%2B2026H2/about",
+    "sourceLabel": "n8n Academy",
+    "sourceUrl": "https://learn.n8n.io/courses/course-v1%3An8n%2BN8N101%2B2026H2/about",
+    "tags": [
+      "Automation",
+      "Beginner",
+      "Hands-on",
+      "Tool access required"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "Build a service agent in Agentforce",
+    "description": "Salesforce Trailhead’s free, 40-minute exercise walks you through creating an agent for bookings and recommendations. Start when you have time to finish because the practice environment expires.",
+    "tryThis": "In the practice environment, ask for a recommendation, then request a booking without a date. Record which details the agent asks for before it continues.",
+    "url": "https://trailhead.salesforce.com/content/learn/modules/quick-start-assemble-a-service-agent-with-agentforce-builder",
+    "sourceLabel": "Salesforce Trailhead",
+    "sourceUrl": "https://trailhead.salesforce.com/content/learn/modules/quick-start-assemble-a-service-agent-with-agentforce-builder",
+    "tags": [
+      "Free",
+      "Agents",
+      "Customer service",
+      "Hands-on"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "Create agents in Microsoft Copilot Studio",
+    "description": "This intermediate Microsoft Learn path covers instructions, tools, workflows and evaluation in five free modules. Labs require Copilot Studio, Copilot Credits, Microsoft 365 with Outlook and Teams, and appropriate permissions.",
+    "tryThis": "Use a sample return policy to test an agent. Ask about one covered item and one exception the policy never mentions. Save both answers and mark where a human should step in.",
+    "url": "https://learn.microsoft.com/en-us/training/paths/create-agents-github-copilot-harness-copilot-studio/",
+    "sourceLabel": "Microsoft Learn",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/create-agents-github-copilot-harness-copilot-studio/",
+    "tags": [
+      "Agents",
+      "Intermediate",
+      "Automation",
+      "Tool access required"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "Model Context Protocol course",
+    "description": "Hugging Face’s free course shows developers how AI applications connect to tools and data. You’ll need a free account, familiarity with APIs and some coding experience. Examples use Python or TypeScript.",
+    "tryThis": "Connect a read-only lookup tool to a small set of fictional products. Try a real product code from the set and an invented one. Check that the second call reports no match.",
+    "url": "https://huggingface.co/learn/mcp-course/unit0/introduction",
+    "sourceLabel": "Hugging Face",
+    "sourceUrl": "https://huggingface.co/learn/mcp-course/unit0/introduction",
+    "tags": [
+      "Free",
+      "Agents",
+      "Development",
+      "MCP"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "Machine Learning Crash Course",
+    "description": "Google’s public lessons combine interactive diagrams and browser exercises on prediction, classification and model evaluation. Review algebra, statistics, Python, NumPy and pandas before tackling the coding exercises.",
+    "tryThis": "In the classification lesson, move the decision threshold. Count how many useful messages a spam filter would block and how much spam it would let through at each setting.",
+    "url": "https://developers.google.com/machine-learning/crash-course",
+    "sourceLabel": "Prerequisites and prework",
+    "sourceUrl": "https://developers.google.com/machine-learning/crash-course/prereqs-and-prework",
+    "tags": [
+      "Machine learning",
+      "Python",
+      "Self-paced",
+      "Data science"
+    ],
+    "date": "2026-12-16"
+  },
+  {
+    "group": "learning",
+    "title": "CS50’s Introduction to Artificial Intelligence with Python",
+    "description": "Harvard offers seven weeks of free course material on search, optimization, machine learning and language. Start after CS50x or a year of Python. Submitting projects for feedback requires an edX account.",
+    "tryThis": "Draw a small map with two routes to the same destination. After the search lecture, trace each algorithm by hand and compare how many stops it explores.",
+    "url": "https://cs50.harvard.edu/ai/",
+    "sourceLabel": "Harvard CS50",
+    "sourceUrl": "https://cs50.harvard.edu/ai/",
+    "tags": [
+      "Free",
+      "Python",
+      "Development",
+      "Project-based"
+    ],
+    "date": "2026-12-16"
+  },
+  {
     group: "learning",
     title: "Elements of AI",
     description: "A free, self-paced online course from the University of Helsinki and MinnaLearn. Its introductory lessons pair everyday examples with exercises about what makes a problem suitable for AI.",

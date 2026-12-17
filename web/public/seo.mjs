@@ -44,7 +44,7 @@ const summaries={
 
 '/journeys':'Complete free self-paced AI courses and guided journeys for campaign creation, customer feedback and weekly reporting. Use practice inputs, prompts and review checks, then save or download your work.',
 '/comparison-challenge':'Compare AI reporting tools with the same synthetic dataset, transparent answer key and evaluation criteria. Record your own results in the Tool Trial Lab.',
-'/product-hunt-picks':'Explore selected Product Hunt daily leaders from November 17–19, 2026, plus earlier November picks. Find practical first tasks, dated ranking sources and directory listings.',
+'/product-hunt-picks':'Explore 100 Product Hunt launches from December 6–16, 2026 by task. Find a first exercise for each product, links to launch pages and earlier collections.',
 '/working-session':'A $350 AI Working Session with Ashley Kays Rabbitt. Work through one practical marketing, design, product or automation task with human guidance. Inquire about availability.',
 '/workshops/campaign':'Practice AI-assisted campaign creation in a guided workshop. Build a brief, explore message directions and review a draft. Dates and pricing confirmed by inquiry.',
 '/kits':'Free practical AI kits for campaigns, customer research and careful automation. Mini lessons, editable prompts, worksheets and human review checklists.',

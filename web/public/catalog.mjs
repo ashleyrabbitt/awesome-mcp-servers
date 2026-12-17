@@ -1,3 +1,4 @@
+import {decemberLaunches} from './december-16-collection.mjs';
 import {builderTools} from './ai-builder-tools.mjs';
 import {novemberPricing} from './november-22-pricing.mjs';
 import {taskProducts} from './task-guides/products.mjs';
@@ -52,7 +53,7 @@ make('langgraph','LangGraph','LangChain','Agents','Agent frameworks',['Developer
 make('gitleaks','Gitleaks','Gitleaks contributors','Security tools','Secret scanning',['Developers'],'Scan for potential secrets in code and repositories. Treat findings as a starting point for investigation and credential rotation.','https://github.com/gitleaks/gitleaks','Local / CI','Technical setup','Reads files and git history in the scope you provide. A scan does not certify that a repository is secure.','A useful safety step','Gl','lavender'),
 make('notion-clipper','Notion Web Clipper','Notion','Plugins','Browser extensions',['Designers','Marketers','Product managers'],'Save reference pages to Notion while you browse. A simple companion for a more intentional research routine.','https://www.notion.com/help/web-clipper','Browser extension','Guided setup','The extension accesses pages you clip and writes to the Notion destination you choose.','Keep the good finds','N↗','butter'),
 make('skills','Agent Skills collection','Anthropic','Skills','Reusable instructions',['Developers','Designers','Marketers','Product managers'],'Explore examples of reusable agent instructions. Read the skill and any scripts before adding it to your own workflow.','https://github.com/anthropics/skills','Compatible agent required','Guided setup','Skills may include executable scripts. Review each skill’s license, instructions and requested access.','Make good work repeatable','✳','peach')
-,...agentEraPicks,...publishedPicks,...spotlight,...workflowTools,...newPicks,...practicalPicks,...huntPicks,...everydayPicks];
+,...agentEraPicks,...publishedPicks,...spotlight,...workflowTools,...newPicks,...practicalPicks,...huntPicks,...everydayPicks,...decemberLaunches];
 for(const tool of curated)if(['beautiful-ai','chatbase'].includes(tool.id))tool.trial_available=true;
 for(const tool of curated)if(pricingReviews[tool.id])Object.assign(tool,pricingReviews[tool.id]);
 for(const tool of curated)if(novemberToolRefreshes[tool.id])Object.assign(tool,novemberToolRefreshes[tool.id]);
