@@ -2590,7 +2590,7 @@ export const decemberLaunches = [
   },
   {
     "id": "morrow-company-brain-company-os",
-    "name": "Morrow - Company Brain / Company OS",
+    "name": "Morrow",
     "publisher": "Morrow",
     "type": "Agents",
     "category": "Agents",
