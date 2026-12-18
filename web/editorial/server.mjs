@@ -55,7 +55,8 @@ export async function serveEditorial(req,res){
  * Native status and security headers are preserved. Streamed HTML and HEAD are supported.
  */
 export function attachEditorialDiscovery(req,res){
- const path=localPath(req.url);if(req.method!=='GET'||!path)return;
+ const path=localPath(req.url);if(!path||!['HEAD','GET'].includes(req.method))return;
+ if(req.method==='HEAD'&&path!=='/sitemap.xml'&&path!=='/robots.txt')return;
  const normalized=path.replace(/\/$/,'')||'/';
  const listing=config.discoveryPaths.includes(normalized),sitemap=path==='/sitemap.xml',robots=path==='/robots.txt';
  if(!listing&&!sitemap&&!robots)return;

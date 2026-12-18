@@ -1,3 +1,5 @@
+import {availableKits} from './founder-offers.mjs';
+import {hasContentQuery} from './public/seo.mjs';
 import {serveMcp} from './mcp-http.mjs';
 import {discoveryTools} from './discovery-mcp.mjs';
 import {renderRoute} from './public/views.mjs';
@@ -32,6 +34,14 @@ const materialSite = {id:'aisuperpower', name:'AI Superpower', accent:'#116849',
 }};
 const mime={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.csv':'text/csv; charset=utf-8','.pdf':'application/pdf','.xml':'application/xml; charset=utf-8','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.txt':'text/plain; charset=utf-8'};
 export function createServer({saveSubmission,materialCall}={}){const allowSubmission=createLimiter();return http.createServer(async(req,res)=>{
+  // Consolidate the public www alias only. Keep private links, API calls, signed URLs and downloads intact.
+  if(req.headers.host?.toLowerCase()==='www.aisuperpower.cc'&&['GET','HEAD'].includes(req.method)){
+    const page=new URL(req.url,'https://aisuperpower.cc');
+    if(/^\/(?:$|(?:launch-lab|founder-launch-studio|guides|learn|directory|submit|advertise|comparisons|tools|news|ai-practice|agent-launch-planner|startup-opportunities|workflows|ai-tasks)(?:\/|$)|(?:robots\.txt|sitemap(?:-tools)?\.xml|index\.html)$)/.test(page.pathname)){
+      const target='https://aisuperpower.cc'+page.pathname+page.search;
+      res.writeHead(308,{'Location':target,'Cache-Control':'public, max-age=300'});res.end();return;
+    }
+  }
   if(req.url?.split('?')[0].replace(/\/$/,'')==='/api/mcp')return serveMcp(req,res,{name:'ai-superpower-discovery',version:'1.0.0'},discoveryTools,['https://aisuperpower.cc','https://www.aisuperpower.cc']);
   if(await handleMaterial(req,res,materialSite,materialCall))return;
   if(await serveEditorial(req,res))return;
@@ -40,7 +50,12 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
  if(/^\/api\/(maker\/|stripe\/webhook|promotions|digest\/unsubscribe)/.test(req.url)){const r=await businessRequest(req);res.writeHead(r.status,{...security,'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex',...r.headers});res.end(req.method==='HEAD'?'':JSON.stringify(r.body));return}
  if(req.method==='POST'&&req.url==='/api/submissions'){try{const result=await submissionRequest(req,{save:saveSubmission,allow:allowSubmission});res.writeHead(result.status,{...security,'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex'});res.end(JSON.stringify(result.body));}catch{res.writeHead(400,{...security,'Content-Type':'application/json'});res.end(JSON.stringify({error:'Unable to read the form. Please retry.'}));}return}
  if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405,{...security,Allow:'GET, HEAD'});res.end('Method not allowed');return}
- try{const url=new URL(req.url,'http://localhost');if(url.search||url.pathname.startsWith('/api/'))security['X-Robots-Tag']='noindex, follow';if(url.pathname==='/health'){res.writeHead(200,{...security,'Content-Type':'application/json'});res.end(req.method==='HEAD'?'':JSON.stringify({status:'ok',service:'superpowers'}));return}
+ try{const url=new URL(req.url,'http://localhost');if(hasContentQuery(url)||url.pathname.startsWith('/api/'))security['X-Robots-Tag']='noindex, follow';if(url.pathname==='/health'){res.writeHead(200,{...security,'Content-Type':'application/json'});res.end(req.method==='HEAD'?'':JSON.stringify({status:'ok',service:'superpowers'}));return}
+ if(url.pathname==='/api/founder-offers'){
+   const kits=await availableKits();
+   res.writeHead(200,{...security,'Content-Type':'application/json','Cache-Control':'public, max-age=60'});
+   res.end(req.method==='HEAD'?'':JSON.stringify({kits}));return;
+ }
  if(url.pathname==='/api/services'){try{const rows=await catalogRequest('superpowers_services?select=id,name,website,description,category,audience,location,pricing,reviewed_at&order=name.asc&limit=500');res.writeHead(200,{...security,'Content-Type':'application/json','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':JSON.stringify(publishedServices(rows)));}catch{res.writeHead(503,{...security,'Content-Type':'application/json'});res.end(JSON.stringify({error:'Service listings are temporarily unavailable'}));}return}
  if(url.pathname==='/api/catalog'||url.pathname==='/api/search'){try{const data=url.pathname==='/api/search'?await catalogRequest((url.searchParams.has('pricing')||url.searchParams.get('sort')==='recent')?'rpc/superpowers_search_v2':'rpc/superpowers_search',searchParameters(url.searchParams)):(await allPublishedTools('id,data,editorial_order')).sort((a,b)=>a.editorial_order-b.editorial_order||a.id.localeCompare(b.id));const result=url.pathname==='/api/catalog'?data.map(x=>x.data):data;res.writeHead(200,{...security,'Content-Type':'application/json','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':JSON.stringify(result));}catch{res.writeHead(503,{...security,'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({error:'Catalog search temporarily unavailable'}));}return}
  if(process.env.SUPERPOWERS_SUPABASE_URL&&(['/requests','/deals','/tool-changes'].includes(url.pathname)||/^\/community-kits\/[a-f0-9-]{36}$/.test(url.pathname))){const r=await dynamicDiscovery(url.pathname);res.writeHead(r.status,{...security,'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':r.body);return}
@@ -66,7 +81,10 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
    res.writeHead(200,{...security,'Content-Type':mime['.html'],'Cache-Control':'no-cache'});
    res.end(req.method==='HEAD'?'':html);return;
  }
- const info=await stat(filename);if(status===404)security['X-Robots-Tag']='noindex, follow';res.writeHead(status,{...security,'Content-Type':mime[path.extname(filename)]||'application/octet-stream','Content-Length':info.size,'Cache-Control':/\.(html|css|mjs|json)$/.test(filename)?'no-cache':'public, max-age=3600'});if(req.method==='HEAD')res.end();else{const stream=createReadStream(filename);stream.on('error',()=>res.destroy());stream.pipe(res)}
+ const info=await stat(filename);if(status===404)security['X-Robots-Tag']='noindex, follow';res.writeHead(status,{...security,'Content-Type':mime[path.extname(filename)]||'application/octet-stream','Content-Length':info.size,'Cache-Control':/\.(html|css|mjs|json)$/.test(filename)?'no-cache':'public, max-age=3600'});if(req.method==='HEAD'){
+   if(status===200&&['/robots.txt','/sitemap.xml'].includes(url.pathname))res.end(await readFile(filename));
+   else res.end();
+ }else{const stream=createReadStream(filename);stream.on('error',()=>res.destroy());stream.pipe(res)}
  }catch{res.writeHead(500,{...security,'Content-Type':'text/plain'});res.end('Something went wrong. Please try again.')}
 })}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const port=Number(process.env.PORT)||8080;const server=createServer();const stopDigest=process.env.SUPERPOWERS_BUSINESS_KEY?startDigestWorker():()=>{};server.listen(port,'0.0.0.0',()=>console.log(`Superpowers listening on port ${port}`));process.on('SIGTERM',()=>{stopDigest();server.close(()=>process.exit(0));})}

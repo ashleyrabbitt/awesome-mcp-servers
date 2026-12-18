@@ -25,6 +25,7 @@ const summaries={
 '/ai-for-your-work':'Make AI your superpower as a designer, developer, product manager, marketer, salesperson or entrepreneur. Free practical guides, agent tutorials and live workshops.',
 '/playbooks':'Five free AI task guides for meeting actions, campaigns, client intake, source-backed research and owned recordings. Choose by task, try a fictional sample, review the result and ask about optional human help.',
 '/watch-and-build':'Free AI starter lesson with an agent brief exercise, a fair tool comparison and a quote follow-up review. Includes workbook, transcript and optional narrated video.',
+'/founder-launch-studio':'Write a free 60-second product demo script, rehearse five timed shots and download a launch email. No signup required. Optional templates and founder services.',
 '/launch-lab':'Free Waymaker tools and public pilots for quote follow-up, lead-path monitoring and agent planning, with optional implementation help.',
 '/agent-launch-planner':'Create a private agent pilot brief with approval boundaries, budget limits and five acceptance tests. Download your plan for free.',
 '/search':'Describe your task and find a shortlist of AI tools with fit explanations, limitations to check and practical next steps.',
@@ -72,6 +73,8 @@ const summaries={
 '/newsletter':'Power Notes from AI Superpower by Waymaker: new tools, practical workflows and news about training and workshops. Subscribe through MailerLite and confirm your email to join.'
 };
 export const plain=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+// Campaign labels do not change the document. Keep filter, search and private variants out of the index.
+export const hasContentQuery=url=>[...url.searchParams.keys()].some(key=>!/^utm_[a-z0-9_]+$/i.test(key));
 export function pageSEO(url,items,content,origin=siteOrigin){
  const u=new URL(url,origin),route=u.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'')||'/';
  const lv=lovableMeta(route);
@@ -83,11 +86,11 @@ export function pageSEO(url,items,content,origin=siteOrigin){
  const prompt=kind==='prompts'&&promptTemplates.find(p=>p.id===id);
  const howto=kind==='how-to'&&howTos.find(h=>h.id===id),resource=kind==='resources'&&resourceKits.find(r=>r.id===id);
  const heading=plain(content.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1])||'Page not found';
- const title=lv?.title||(route==='/'?'AI news, tools & practical know-how — AI Superpower':heading+(prompt?' · Prompt template':mission?kind==='stacks'?' · Guided stack':' · Tool mission':'')+' — AI Superpower by Waymaker');
+ const title=route==='/founder-launch-studio'?'Free 60-Second Product Demo Script Builder | Founder Launch Studio':lv?.title||(route==='/'?'AI news, tools & practical know-how — AI Superpower':heading+(prompt?' · Prompt template':mission?kind==='stacks'?' · Guided stack':' · Tool mission':'')+' — AI Superpower by Waymaker');
  const intro=plain(content.match(/<div class="page-head"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/)?.[1]||content.match(/<p class="(?:description|lead|intro)"[^>]*>([\s\S]*?)<\/p>/)?.[1]);
  const specific=prompt?`Customize a ${prompt.role.toLowerCase()} prompt to ${prompt.title.toLowerCase()}. Add source material and constraints, then copy or download your draft for review.`:mission?kind==='stacks'?`Follow a guided stack to ${mission.title.toLowerCase()}. Use suggested tools, practical steps and a reusable prompt to produce ${mission.output.toLowerCase()}.`:`Explore tool starting points to ${mission.title.toLowerCase()}. ${mission.output||mission.intro} Review sources and choose a small first task.`:howto?.intro||resource?.description;
  const description=(lv?.description||news?.description||tool?.description||article?.description||answer?.answer||specific||summaries[route]||intro||`${heading}. Explore practical guidance, related tools and next steps with AI Superpower by Waymaker.`).slice(0,300);
- const noindex=(route.startsWith(lovableBase+'/')&&!lv)||(kind==='news'&&Boolean(id)&&!news)||route.startsWith('/community-kits/')||privatePaths.has(route)||tool?.status==='Community listing'||u.search.length>0||/Page not found|lost your way/i.test(heading);
+ const noindex=(route.startsWith(lovableBase+'/')&&!lv)||(kind==='news'&&Boolean(id)&&!news)||route.startsWith('/community-kits/')||privatePaths.has(route)||tool?.status==='Community listing'||hasContentQuery(u)||/Page not found|lost your way/i.test(heading);
  const canonical=origin+(route==='/support'?'/coaching':route),image=origin+(lv?'/assets/lovable/hero.webp':'/assets/hero-everyday.webp');
  const website={'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'AI Superpower by Waymaker',publisher:{'@id':origin+'/#organization'}};
  const organization={'@type':'Organization','@id':origin+'/#organization',name:'Waymaker AI INC',url:'https://waymaker.cx',brand:{'@type':'Brand',name:'AI Superpower'}};
