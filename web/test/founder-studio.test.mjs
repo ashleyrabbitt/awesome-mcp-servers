@@ -1,3 +1,4 @@
+import {keepStudioDraft} from '../public/founder-client.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -74,4 +75,14 @@ test('public routes have one canonical, clean sitemap entries and matching GET/H
  assert.equal(alias.statusCode,308);
  assert.equal(alias.headers.location,'https://aisuperpower.cc/launch-lab?utm_source=x');
  assert.match((await fetch(base+'/directory?utm_source=y&query=private')).headers.get('x-robots-tag'),/noindex/);
+});
+
+test('Studio anchors preserve an existing draft without suppressing navigation to or from other pages',()=>{
+ const studio={querySelector:q=>q==='#founder-studio'},other={querySelector:()=>null};
+ for(const hash of ['#fls-script','#templates','#toolkit','']){
+   const url=new URL(route+hash,'https://aisuperpower.cc');
+   assert.equal(keepStudioDraft(url.pathname,studio),true);
+   assert.equal(keepStudioDraft(url.pathname,other),false);
+ }
+ assert.equal(keepStudioDraft('/advertise',studio),false);
 });

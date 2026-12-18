@@ -37,6 +37,9 @@ async function showKits(root){
    item.replaceWith(link);
  }
 }
+export function keepStudioDraft(pathname,main){
+ return pathname==='/founder-launch-studio'&&Boolean(main.querySelector('#founder-studio'));
+}
 function mount(root){
  showKits(root);
  const el=id=>root.querySelector('#fls-'+id);

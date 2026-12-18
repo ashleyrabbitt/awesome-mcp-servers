@@ -1,4 +1,4 @@
-import {installFounder} from './founder-client.mjs';
+import {installFounder,keepStudioDraft} from './founder-client.mjs';
 import {studioReceipt} from './founder-studio.mjs';
 installFounder();
 import {guideTrial} from './task-guides/views.mjs';
@@ -97,7 +97,13 @@ document.addEventListener('click',async event=>{
 });
 document.addEventListener('change',event=>{const t=event.target;if(t.dataset.compare){const id=t.dataset.compare;if(t.checked&&!state.compare.includes(id)){if(state.compare.length>=3){t.checked=false;toast('Compare up to three tools. Remove one to add another.');return}state.compare.push(id)}else state.compare=state.compare.filter(x=>x!==id);persist();sync()}if(t.dataset.filter)setFilter(t.dataset.filter,t.type==='checkbox'?t.checked:t.value)});
 document.addEventListener('submit',event=>{const form=event.target;if(form.id==='search-form'||form.id==='directory-search'){event.preventDefault();const fd=new FormData(form);const q=String(fd.get('q')||fd.get('query')||'').trim();if(form.id==='directory-search')setFilter('query',q);else navigate('/search'+(q?'?query='+encodeURIComponent(q):''))}if(form.id==='inquiry-form'){event.preventDefault();const fd=new FormData(form);const subject=(form.dataset.submission==='true'?'AI Superpower tool suggestion: ':'AI Superpower inquiry: ')+fd.get('topic');const body=`Name: ${fd.get('name')}\n${fd.has('url')?'Tool URL: '+fd.get('url')+'\n':''}\n${fd.get('message')}\n\nSent from the AI Superpower inquiry form.`;const a=document.createElement('a');a.href='mailto:info@waymaker.cx?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);a.click();toast('Email draft prepared. Review and send it in your email app.')}});
-window.addEventListener('popstate',()=>{state.limit=12;render({focus:true})});
+window.addEventListener('popstate',()=>{
+ // Fragment jumps inside the same Studio document use native scrolling.
+ // Replacing the document here would erase the user's unsaved draft.
+ if(keepStudioDraft(location.pathname,main))return;
+ state.limit=12;
+ render({focus:true});
+});
 window.addEventListener('storage',event=>{if(event.key===storageKey){readState();render()}});
 document.querySelector('#quick-view').addEventListener('click',event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.currentTarget.close()}});
 
