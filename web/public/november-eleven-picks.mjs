@@ -13,11 +13,11 @@ export const novemberElevenPicks=[
  {
   id:'whacka',name:'Whacka',publisher:'Whacka',type:'AI apps',category:'Development',roles:['Entrepreneurs','Product managers','Developers'],mark:'Wh',color:'butter',
   url:'https://whacka.app/',sourceUrl:'https://whacka.app/',
-  affiliateUrl:'https://via.whacka.app/ashley-kays',affiliateDisclosure:'AI Superpower may earn a commission if you subscribe through this Whacka link.',
-  description:'Describe an app and build its interface, database, sign-in and hosting in one place. Create a customer portal or internal tool, then add team access, bookings or payments as the workflow grows.',
-  best_for:'Turning a focused business process into an app that customers or teammates can use.',firstTry:'Build a project-request tracker with sample records, a status field and separate user accounts.',checkpoint:'Sign in as two test users and verify that each sees only the records they should.',
-  limitations:'Publishing, credits and app capabilities depend on the plan. Team accounts are user permissions, not an autonomous team operating your business.',permissions:'App prompts and data are processed by the platform. Review member roles and payment settings before launch.',
-  pricing_model:'Freemium',pricing:'Free starting option with paid plans for additional capacity and features. Check current publishing and usage limits.',pricing_source:'https://whacka.app/pricing'
+  availability:'discontinued',availability_note:'Whacka’s publisher says the service shut down on December 16, 2026. Signups and payments are closed, and hosted apps, files and data were deleted after the shutdown.',
+  description:'Whacka was an AI app builder for interfaces, databases, sign-in and hosting. The publisher says the service shut down on December 16, 2026, after ending new building on December 6.',
+  best_for:'Historical reference only. The service is offline and unavailable for new projects.',firstTry:'Do not start a new Whacka project. If you used it previously, check your own retained exports and records rather than expecting the hosted app or files to remain available.',checkpoint:'Confirm any replacement against your original requirements, access rules and test cases.',
+  limitations:'The publisher says Whacka is offline and hosted apps, files and data were deleted after December 16, 2026.',permissions:'The former service is offline. Review any retained local exports before placing them in another platform.',
+  pricing_model:'Discontinued',pricing:'Offline since December 16, 2026; no active plan.',pricing_source:'https://whacka.app/',directory_updated_at:'2026-12-18',pricing_checked_at:'2026-12-18'
  },
  {
   affiliateUrl:'https://www.chatplayground.ai/?ref=ashley8r',affiliateDisclosure:'We may earn a commission if you purchase through our ChatPlayground partner link.',id:'chatplayground-ai',name:'ChatPlayground AI',publisher:'ChatPlayground',type:'AI apps',category:'Productivity',roles:['Marketers','Product managers','Developers','Entrepreneurs'],mark:'CP',color:'sage',
