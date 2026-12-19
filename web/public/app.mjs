@@ -1,6 +1,6 @@
 import {directoryResults} from './directory-pages.mjs';
 import {installFounder,keepStudioDraft} from './founder-client.mjs';
-import {studioReceipt} from './founder-studio.mjs';
+import {listingReceipt,watchReceipt} from './receipt-offers.mjs';
 installFounder();
 import {guideTrial} from './task-guides/views.mjs';
 import {installLovable} from './lovable-client.mjs';
@@ -165,7 +165,7 @@ document.addEventListener('submit',async event=>{
  const data=Object.fromEntries(new FormData(form));data.consent=data.consent==='on';const status=form.querySelector('#submission-status'),button=form.querySelector('button[type="submit"]');
  const {errors}=validateSubmission(data);if(errors.length){status.textContent=errors.join(' ');status.focus();return;}
  form.dataset.requestId ||= crypto.randomUUID();data.request_id=form.dataset.requestId;form.dataset.sending='true';button.disabled=true;status.textContent='Sending your submission…';
- try{const response=await fetch('/api/submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(30000)});const result=await response.json();if(!response.ok)throw new Error(result.error||'Submission could not be confirmed. Please retry.');status.innerHTML='<h2>Received. Your superpower is in the review queue.</h2><p>This is not a published listing yet. Your contact email stays private, and you have not been subscribed to marketing emails.</p><p>Save this receipt reference: <strong>'+e(result.reference)+'</strong></p><p>'+(result.email_sent?'A receipt was emailed.':'Email delivery is pending; keep this reference.')+' <a href="/maker">Track it in Maker Desk</a>.</p><p><a href="/submit">Submit another tool</a> · <a href="/advertise?offer=listing-help#request">Get support</a> · <a href="/services">Explore services</a></p><p>Review stays free. <a href="/advertise#launch-options">See optional copy and demo services</a>. Paid placement requires an approved listing.</p>'+(data.kind==='tool'?studioReceipt():'');form.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);button.textContent='Submitted for review ✓';status.focus();}
+ try{const response=await fetch('/api/submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(30000)});const result=await response.json();if(!response.ok)throw new Error(result.error||'Submission could not be confirmed. Please retry.');status.innerHTML=listingReceipt(data.kind,result);form.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);button.textContent='Submitted for review ✓';status.focus({preventScroll:true});status.scrollIntoView({block:'start'});watchReceipt(status);}
  catch(error){status.textContent=error.name==='TimeoutError'?'Receipt could not be confirmed. Your entries are still here; retrying will use the same reference.':error.message;button.disabled=false;form.dataset.sending='false';status.focus();}
 });
 

@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="/connector-report.css">
+<section id="connector-report">
+<h2>Did your click-through rate actually improve?</h2>
+<p>The fictional shop below had 10 clicks in the first period and 14 in the second. Both periods had 1,000 impressions. Its click-through rate (CTR) rose from 1% to 1.4%, a gain of <strong>0.4 percentage points</strong>.</p>
+<div class="cr-panel">
+  <p class="ai-kicker">Two periods · Two days each</p>
+  <div class="cr-interactive" hidden>
+    <p>Try changing the later Tuesday to 1,900 impressions. Keep the clicks the same and watch the conclusion change. The numbers you enter stay in your browser.</p>
+    <div class="cr-pair">
+      <fieldset><legend>Earlier period</legend>
+        <div class="cr-row" aria-hidden="true"><span>Day</span><span>Impressions</span><span>Clicks</span></div>
+        <div class="cr-row"><span>Mon</span><input type="text" inputmode="numeric" maxlength="15" aria-label="Earlier Monday impressions" value="200"><input type="text" inputmode="numeric" maxlength="15" aria-label="Earlier Monday clicks" value="4"></div>
+        <div class="cr-row"><span>Tue</span><input type="text" inputmode="numeric" maxlength="15" aria-label="Earlier Tuesday impressions" value="800"><input type="text" inputmode="numeric" maxlength="15" aria-label="Earlier Tuesday clicks" value="6"></div>
+        <p class="cr-total"></p>
+      </fieldset>
+      <fieldset><legend>Later period</legend>
+        <div class="cr-row" aria-hidden="true"><span>Day</span><span>Impressions</span><span>Clicks</span></div>
+        <div class="cr-row"><span>Mon</span><input type="text" inputmode="numeric" maxlength="15" aria-label="Later Monday impressions" value="100"><input type="text" inputmode="numeric" maxlength="15" aria-label="Later Monday clicks" value="5"></div>
+        <div class="cr-row"><span>Tue</span><input type="text" inputmode="numeric" maxlength="15" aria-label="Later Tuesday impressions" value="900"><input type="text" inputmode="numeric" maxlength="15" aria-label="Later Tuesday clicks" value="9"></div>
+        <p class="cr-total"></p>
+      </fieldset>
+    </div>
+    <p class="cr-outcome" role="status"></p>
+    <button type="button" class="cr-reset">Restore example</button>
+  </div>
+  <p><strong>Try the same calculation in a spreadsheet.</strong> Open the four fictional rows. Format <code>=SUM(D2:D3)/SUM(C2:C3)</code> as a percentage for the earlier period. For the later one, use rows 4 and 5. Leave a period unrated if impressions total zero.</p>
+  <a class="cr-button" data-report-action="sample" href="/free-material?file=%2Fdownloads%2Fconnector-report.csv">Get the sample CSV ↓</a>
+  <small>Free with email access. Newsletter signup is optional.</small>
+</div>
+<h3>Which setup fits your report?</h3>
+<p>Use the sample to test your math. For the connection itself, pick two completed periods in your own <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console performance report</a>. Select Web search, keep the same property and filters, and group by day. Start with the export if you only need this once.</p>
+<ul>
+  <li><a href="https://windsor.ai/documentation/connectors/searchconsole/">Windsor.ai</a> is worth checking if Search Console sits alongside ad spend in a recurring dashboard. Select Search Analytics and confirm the account and available dates before adding a second source.</li>
+  <li><a href="https://docs.supermetrics.com/docs/google-search-console-report-building-guide">Supermetrics</a> is worth checking if your team already builds reports in a spreadsheet or dashboard. Request clicks and impressions by date, filter to Web and confirm that a refresh works under your plan.</li>
+  <li>For a question in an AI chat, compare the <a href="/tools/askgsc">AskGSC listing</a> with <a href="https://askgsc.app/connect-google-search-console-chatgpt">its setup guide</a>. Ask for the daily rows behind the answer before accepting a summary.</li>
+</ul>
+<p>These are suggested checks based on publisher documentation. Compare the time you spend correcting each report and the cost of keeping it current. If neither saves you work, keep the export.</p>
+<h3>When the numbers disagree</h3>
+<ul>
+  <li><strong>One day is missing.</strong> Look at the earliest and latest returned dates. Check the plan’s history limit and make sure both reports cover complete days. Treat a missing row as unknown.</li>
+  <li><strong>Clicks match but impressions differ.</strong> Confirm the property, search type, page filter and grouping. Remove extra dimensions and compare one day at a time.</li>
+  <li><strong>Both counts match but CTR differs.</strong> Divide total clicks by total impressions. Round only the final result.</li>
+</ul>
+<aside class="cr-offer" aria-label="Optional Waymaker reporting help">
+  <p class="ai-kicker">Hands-on help from Waymaker</p>
+  <h3>Still rebuilding this report every Monday?</h3>
+  <p>Bring one anonymized export and the report you wish you had. For $500 one time, Ashley helps you set up one agreed workflow in a tool you already use, then shows you how to check the next run.</p>
+  <a class="cr-button" data-report-action="starter" href="https://agency.waymaker.cx/agent-workflows/starter?utm_source=aisuperpower&amp;utm_medium=referral&amp;utm_campaign=connector_guide&amp;utm_content=weekly_reporting">Check if my report fits the $500 starter →</a>
+  <small>Ashley confirms your tool, scope and delivery date in writing before payment.</small>
+</aside>
+</section>
+<script type="module" src="/connector-report.mjs"></script>

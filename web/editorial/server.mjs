@@ -8,8 +8,18 @@ const posts=JSON.parse(readFileSync(new URL('./posts.json',import.meta.url),'utf
 for(const post of posts){
  const guidance=searchGuides.find(g=>g.path==='/guides/'+post.slug);
  if(!guidance)continue;
- post.bodyHtml=searchGuideEvidence(guidance)+post.bodyHtml;
- post.modifiedAt='2026-11-22T17:00:00Z';
+ const connector=guidance.id==='marketing-data-connectors';
+ if(connector){
+   const worksheet=readFileSync(new URL('./connector-report.html',import.meta.url),'utf8');
+   post.title='Windsor.ai vs Supermetrics for Google Search Console';
+   post.description='Compare the Windsor.ai and Supermetrics connectors with a free CSV and a click-through rate calculator. Check two reports before you switch tools.';
+   post.quickAnswer='Open a completed week in Search Console. Ask each connector for daily Web clicks and impressions with the same filters. Compare the counts first. Two very different totals can produce the same click-through rate.';
+   post.minutes=7;
+   post.bodyHtml=worksheet+post.bodyHtml;
+ }
+ const jump=connector?'<p><a href="#connector-report">Try the CTR calculator and get the sample CSV ↓</a></p>':'';
+ post.bodyHtml=jump+searchGuideEvidence(guidance)+post.bodyHtml;
+ post.modifiedAt=connector?'2026-12-19':'2026-11-22T17:00:00Z';
  if(guidance.id==='real-task-tool-reviews'){
    post.title='AI tool reviews on real tasks: inputs, outputs and mistakes';
    post.description='Compare actual results from marketing connectors, invoice extraction and research synthesis. Inspect the source files, scoring decisions and mistakes before choosing a tool.';
@@ -102,4 +112,3 @@ export function attachEditorialDiscovery(req,res){
  };
 }
 export {config,posts};
-

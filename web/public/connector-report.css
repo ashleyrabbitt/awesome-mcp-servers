@@ -1,0 +1,22 @@
+#connector-report {scroll-margin-top:6rem}
+#connector-report .cr-panel,#connector-report .cr-offer {background:var(--ai-paper,#eaf0d9);border-radius:20px;padding:clamp(16px,4vw,30px);margin:1.4em 0;font-size:17px;line-height:1.55}
+#connector-report .cr-interactive[hidden] {display:none}
+#connector-report .cr-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px;margin:14px 0}
+#connector-report fieldset {min-width:0;border:1px solid #91a783;padding:12px;background:#fcfaf6;border-radius:13px;margin:0}
+#connector-report legend {font-size:17px;font-weight:700;padding:0 6px;background:#fcfaf6;border:1px solid #91a783;border-radius:6px}
+#connector-report .cr-row {display:grid;grid-template-columns:35px minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:7px;margin:6px 0;font-size:14px}
+#connector-report .cr-row input {border:1px solid #5c766a;background:white;border-radius:7px;font-size:16px;line-height:1.45;color:#192d27;text-align:right;padding:9px 7px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+#connector-report input[aria-invalid="true"] {border-color:#a02e13}
+#connector-report .cr-total {font-size:15px;line-height:1.5;margin:12px 0 2px;font-weight:700}
+#connector-report .cr-outcome {font-size:21px;font-weight:700;line-height:1.35;margin:1em 0 .3em}
+#connector-report .cr-reset {font:inherit;min-height:44px;padding:0 5px;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;border:none;cursor:pointer;margin:0 0 1em}
+#connector-report .cr-button {display:inline-block;color:white;background:#19533b;line-height:1.35;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:12px}
+#connector-report .cr-button:hover {background:#113324;text-decoration:underline}
+#connector-report small {display:block;font-size:14px;margin:10px 0 0}
+#connector-report code {white-space:normal;overflow-wrap:anywhere}
+#connector-report .cr-offer {background:#172f28;color:white}
+#connector-report .cr-offer h3 {margin:0 0 12px;color:inherit}
+#connector-report .cr-offer .cr-button {background:#dcf5a3;color:#142f27}
+#connector-report :is(input,button,a):focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#connector-report .cr-panel a:focus-visible {outline-color:#19533b}
+#connector-report .cr-offer a:focus-visible {outline-color:white}
