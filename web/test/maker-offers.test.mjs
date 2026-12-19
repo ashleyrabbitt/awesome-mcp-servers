@@ -9,9 +9,10 @@ const maker={email:'maker@example.invalid',submissions:[],orders:[],owners:[],ch
 
 test('promotion is offered for approved tool submissions only',()=>{
  const pending=accountView({...maker,submissions:rows.slice(0,1)},[]);
- assert.doesNotMatch(pending,/Promote this tool/);
+ assert.doesNotMatch(pending,/data-maker-feature-offer|Promote this tool/);
  assert.match(pending,/Request a correction or withdrawal/);
  const accepted=accountView({...maker,submissions:[{...rows[0],status:'accepted',published_tool_id:'sample-1'}]},[]);
+ assert.match(accepted,/data-maker-feature-offer="sample-1"/);
  assert.match(accepted,/offer=featured&amp;tool=sample-1#request/);
 });
 
@@ -68,4 +69,32 @@ test('approval requires configured checkout and keeps support out of payment req
  assert.doesNotMatch(adminView(data),/data-business="approve-order"/);
  assert.match(adminView({...data,checkoutOffers:['listing-copy']}),/data-business="approve-order"/);
  assert.doesNotMatch(adminView({...data,orders:[{...order,offer:'listing-help',amount:0}]}),/data-business="approve-order"/);
+});
+test('feature offer measurement checks the signed-in maker and keeps their first qualifying view',async()=>{
+ const key='a'.repeat(64), digest=await hash(key), session='b'.repeat(64);
+ const writes=[];
+ const fetcher=async(url,options)=>{
+  if(url.includes('superpowers_config'))return Response.json([{value:digest}]);
+  if(url.includes('superpowers_sessions'))return Response.json([{email:maker.email}]);
+  if(url.includes('superpowers_admins'))return Response.json([]);
+  if(url.includes('superpowers_tools'))return Response.json([{id:'sample-1'}]);
+  if(url.includes('superpowers_submissions')){
+   writes.push({url,method:options.method,body:JSON.parse(options.body)});
+   return new Response(null,{status:204});
+  }
+  throw Error('Unexpected request');
+ };
+ const run=token=>handleBusiness(new Request('https://example.invalid',{method:'POST',
+  headers:{'x-superpowers-key':key},body:JSON.stringify({action:'track',session:token,
+   data:{kind:'maker_feature_offer_view',tool_id:'sample-1'}})}),{env:()=>'https://db.invalid',fetcher});
+ assert.equal((await run('')).status,401);
+ assert.equal((await run(session)).status,200);
+ assert.equal(writes.length,1);
+ assert.equal(writes[0].method,'PATCH');
+ const filter=new URL(writes[0].url).searchParams;
+ assert.equal(filter.get('contact_email'),'eq.'+maker.email);
+ assert.equal(filter.get('status'),'eq.accepted');
+ assert.equal(filter.get('published_tool_id'),'eq.sample-1');
+ assert.equal(filter.get('feature_offer_seen_at'),'is.null');
+ assert.ok(Date.parse(writes[0].body.feature_offer_seen_at));
 });
