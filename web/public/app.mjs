@@ -1,3 +1,4 @@
+import {directoryResults} from './directory-pages.mjs';
 import {installFounder,keepStudioDraft} from './founder-client.mjs';
 import {studioReceipt} from './founder-studio.mjs';
 installFounder();
@@ -39,7 +40,7 @@ import {cleanProgress} from './power-state.mjs';
 import {workflows} from './content.mjs';
 const main=document.querySelector('#main');
 const known=new Set(curated.map(t=>t.id));
-let searchRequest=0,servicesRequest=0;
+let searchRequest=0,servicesRequest=0,previousSearch;
 let items=[...curated],state={powerPath:cleanPowerPath(),saved:[],compare:[],progress:{},promptSaved:[],promptDrafts:{},labPlans:{},labDrafts:{},labCalculator:{},limit:12,quizStep:1,answers:{}},toastTimer;
 installBusiness(()=>items);
 installUsefulWork({getItems:()=>items,loadKit:saveMany,navigate,notice:toast,startTrial:p=>{state.trial=cleanTrial({...trialFromTools(p.ids,items),task:p.outcome,criteria:p.checks.join('\n'),sample:p.sample});navigate('/tool-trial');toast('Practice case loaded. Previously saved trial is unchanged until you save.');}});
@@ -190,7 +191,27 @@ document.addEventListener('click',event=>{const t=event.target.closest('button')
 function refreshCatalogView(){if(/^\/(founder-launch-studio|work-sample-builder|finder|first-win|worksheets|journeys|kits|opportunity-finder|field-guide|prompts|workflow-lab|time-savings|resources|how-to|submit|services)(\/|$)/.test(location.pathname)){sync();return}const draft=captureInputs(main);render();restoreInputs(main,draft);}
 try{let response=await fetch('/api/catalog');let databaseCatalog=response.ok;if(!databaseCatalog)response=await fetch('/imported.json');if(!response.ok)throw new Error('Catalog unavailable');const imported=await response.json();items=databaseCatalog?imported:[...curated,...imported];items.forEach(t=>known.add(t.id));readState(true);refreshCatalogView()}catch(error){readState();refreshCatalogView();toast('The full catalog could not load. Featured tools are still available. Please refresh to retry.')}
 
-async function refreshSearch(){const request=++searchRequest;if(location.pathname!=='/directory')return;const locationKey=location.href;const params=new URLSearchParams(location.search);params.set('limit',state.limit);try{const response=await fetch('/api/search?'+params);if(!response.ok)throw new Error('Search unavailable');const result=await response.json();if(request!==searchRequest||location.href!==locationKey)return;const draft=captureInputs(main);state.searchRows=result.items;state.searchTotal=result.total;main.innerHTML=renderRoute(location.href,items,state);sync();restoreInputs(main,draft);refreshPromotions()}catch{if(request===searchRequest&&location.href===locationKey){const count=document.querySelector('#result-count');if(count)count.textContent+=' · Offline catalog search'}}}
+async function refreshSearch(){
+ const request=++searchRequest;
+ if(location.pathname!=='/directory'){previousSearch=undefined;return}
+ const locationKey=location.href;
+ const active=()=>request===searchRequest&&location.href===locationKey;
+ try{
+   const result=await directoryResults(location.search,state.limit,previousSearch,active);
+   if(!result||!active())return;
+   previousSearch=result;
+   const draft=captureInputs(main);
+   state.searchRows=result.items;state.searchTotal=result.total;
+   main.innerHTML=renderRoute(location.href,items,state);
+   sync();restoreInputs(main,draft);refreshPromotions();
+ }catch{
+   if(active()){
+     previousSearch=undefined;
+     const count=document.querySelector('#result-count');
+     if(count)count.textContent+=' · Offline catalog search';
+   }
+ }
+}
 
 
 document.addEventListener('input',event=>{const field=event.target.closest('.power-sheet-field');if(field)field.querySelector('.power-print-answer').textContent=field.querySelector('textarea').value;});
