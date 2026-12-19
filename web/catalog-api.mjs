@@ -21,3 +21,11 @@ export async function allPublishedTools(fields,filter='',request=catalogRequest)
   after=next;
  }
 }
+
+// Both search RPCs return a page object. Only the full catalog is an array.
+export function overlaySearchPage(page, overlay) {
+  if (!Array.isArray(page?.items) || !Number.isSafeInteger(page.total) || page.total < 0) {
+    throw new Error('Invalid catalog search response');
+  }
+  return {total:page.total, items:page.items.map(overlay)};
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {searchParameters} from '../catalog-api.mjs';
+import {searchParameters,overlaySearchPage} from '../catalog-api.mjs';
 import {directoryResults} from '../public/directory-pages.mjs';
 import {directoryStudio} from '../public/directory-studio.mjs';
 
@@ -91,4 +91,15 @@ test('offset stays bounded and local fallback lets visitors continue past 500',(
   assert.match(offline,/Showing 504 of 1177/);
   assert.match(offline,/href="\/tools\/tool-504"/);
   assert.doesNotMatch(offline,/href="\/tools\/tool-505"/);
+});
+
+test('search keeps the database total and applies editorial overrides to the current page only', async()=>{
+  const page = {items:[tool(505),tool(506)],total:1810};
+  const result = overlaySearchPage(page, row => row.id === 'tool-505' ? {...row,availability:'discontinued'} : row);
+  assert.equal(result.total,1810);
+  assert.equal(result.items[0].availability,'discontinued');
+  assert.deepEqual(result.items[1],tool(506));
+  assert.deepEqual(page.items[0],tool(505));
+  assert.deepEqual(overlaySearchPage({total:0,items:[]},x=>x),{total:0,items:[]});
+  assert.throws(()=>overlaySearchPage([],x=>x),/Invalid catalog search response/);
 });
