@@ -1,4 +1,4 @@
-const roleUrl = 'https://job-boards.greenhouse.io/togetherai/jobs/5271149007';
+const roleUrl = 'https://www.together.ai/careers';
 const previousExercise = '/guides/first-ai-job-portfolio-exercise';
 const forecast = '/guides/ai-outlook-2027-2028#entry-level';
 const leader = '/guides/ai-leaders-to-follow#chip-huyen';
@@ -13,10 +13,10 @@ const quickstartExercise = {
   answer:'A useful technical-writing sample makes the source, assumptions and test evidence visible. Give the reader a copyable request, an expected response, one failure case and a short record of what you corrected.',
   readingTime:'7 minute read + 60 minutes of practice',
   datePublished:'2026-12-07',
-  dateModified:'2026-12-07',
+  dateModified:'2026-12-21',
   tools:[],
   sections:[
-    section('opening','This week’s role · Technical Writer Intern at Together AI',`<p>Together AI is hiring a Technical Writer Intern for its Developer Experience team in San Francisco. The employer describes a 12–14 week summer 2027 internship with cohort dates of May 17–August 6 or June 14–September 3. The estimated U.S. hourly rate is $41, with a housing stipend and benefits also listed. The application asks whether candidates can work four days per week in the San Francisco office.</p><p>Applicants must be enrolled in a bachelor’s or master’s program in computer science, technical communication or a related field and expect to graduate in December 2027 or later. The application requests one or two writing samples. Python or TypeScript, Git and interest in developer learning are relevant to the work.</p><p><a href="${roleUrl}" data-job-apply="togetherai-5271149007" target="_blank" rel="noopener noreferrer">Read the direct employer posting and apply ↗</a> · <a href="/jobs?stage=early">Browse early-career openings</a></p><p>This independent exercise was created for AI Superpower readers. Together AI sets its own application and hiring process.</p>`),
+    section('opening','Archived role · Technical Writer Intern at Together AI',`<p>Together AI’s Technical Writer Intern posting was live when this exercise was published December 7, 2026. The employer described a 12–14 week summer 2027 internship in San Francisco, an estimated $41 hourly rate, a housing stipend and four in-office days per week. The direct role page returned 404 during the December 21 board audit, so it has been retired from the current jobs board.</p><p>The independent exercise remains useful practice for developer documentation. <a href="${roleUrl}" target="_blank" rel="noopener noreferrer">See Together AI’s current careers page ↗</a> · <a href="/jobs?stage=early">Browse verified early-career openings</a></p><p>Together AI did not commission this exercise. A completed practice sample is not an application or evidence that the archived role remains available.</p>`),
     section('source-note','Minutes 0–10 · Freeze the fictional source',`<p>Use this fictional endpoint. It is complete enough for the exercise and does not require an account.</p><pre class="article-prompt"><code>POST https://api.example.dev/v1/summaries
 Headers:
   Authorization: Bearer $EXAMPLE_API_KEY
@@ -48,11 +48,11 @@ Errors:
     ['Can I use Python instead of curl?','Yes. Preserve the same method, path, headers, body fields, expected response and failure check.']
   ],
   sources:[
-    ['Together AI official internship posting',roleUrl],
+    ['Together AI careers page; internship posting closed December 21',roleUrl],
     ['Together AI documentation', 'https://docs.together.ai/docs/introduction'],
     ['Chip Huyen: Building LLM applications for production','https://huyenchip.com/2023/04/11/llm-engineering.html']
   ],
-  reviewNote:'Employer posting reviewed December 7, 2026. Pay, location, dates and eligibility come from the direct posting. The API, inputs, feedback and rubric are original fictional practice material.',
+  reviewNote:'Employer posting reviewed December 7, 2026 and found closed December 21, 2026. The exercise remains archived practice. Pay and office requirements describe the posting as it appeared on December 7. The API, inputs, feedback and rubric are original fictional practice material.',
   nextTitle:'Turn the quickstart into a work sample.',
   next:'Bring the source note, corrected draft and checks you completed. Export a concise case study you can discuss.',
   nextHref:'/work-sample-builder',

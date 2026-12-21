@@ -2,7 +2,8 @@ import {watchLinks} from './ai-watch-guides.mjs';
 const root = '/guides/';
 export const fieldLinks = {
   ...watchLinks,
-  career: root + 'design-an-ai-evaluation-loop',
+  career: root + 'design-an-ai-field-readiness-lab',
+  careerDecember14: root + 'design-an-ai-evaluation-loop',
   careerDecember7: root + 'test-an-ai-api-quickstart',
   careerPrevious: root + 'first-ai-job-portfolio-exercise',
   companies: root + 'who-makes-ai-models',

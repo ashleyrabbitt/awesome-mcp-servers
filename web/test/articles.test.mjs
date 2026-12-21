@@ -28,21 +28,24 @@ test('everyday additions are discoverable with distinct publisher destinations a
  assert.equal(new Set(newUrls).size,everydayPicks.length);
  for(const url of newUrls)assert.ok(destinations.has(url));
 });
-test('December 14 evaluation exercise is featured while earlier exercises remain available',async()=>{
- const [home,jobs,newsletter,exercise,december7,november30]=await Promise.all([
+test('December 21 enablement exercise is featured while earlier exercises remain available',async()=>{
+ const [home,jobs,newsletter,exercise,december14,december7,november30]=await Promise.all([
   read('index.html'),read('jobs/index.html'),read('newsletter/index.html'),
+  read('guides/design-an-ai-field-readiness-lab/index.html'),
   read('guides/design-an-ai-evaluation-loop/index.html'),
   read('guides/test-an-ai-api-quickstart/index.html'),
   read('guides/first-ai-job-portfolio-exercise/index.html')
  ]);
- for(const html of [home,jobs,newsletter])assert.ok(html.includes('/guides/design-an-ai-evaluation-loop'));
+ for(const html of [home,jobs,newsletter])assert.ok(html.includes('/guides/design-an-ai-field-readiness-lab'));
  assert.ok(exercise.includes('Twelve-point rubric'));
- assert.ok(exercise.includes('Minutes 70–75'));
- assert.ok(exercise.includes('Senior AI Product Manager, Evals &amp; Annotations'));
- assert.ok(exercise.includes('$200,000–$250,000'));
- assert.ok(december7.includes('Technical Writer Intern'));
+ assert.ok(exercise.includes('Minutes 65–70'));
+ assert.ok(exercise.includes('Technical Enablement Specialist'));
+ assert.ok(exercise.includes('$111,000–$152,550'));
+ assert.ok(exercise.includes('up to 25% travel'));
+ assert.ok(december14.includes('Senior AI Product Manager, Evals &amp; Annotations'));
+ assert.ok(december7.includes('Archived role · Technical Writer Intern'));
  assert.ok(november30.includes('Senior Product Designer at CodePath'));
- for(const stale of ['Growth Marketing Intern (Summer 2027)','Designated Technical Support Engineer','AI Product Manager, Coding/Multimodal','Product Marketing Manager, Partners','Senior Open Source Design Engineer','Principal, Technical Content &amp; Editorial','Product Marketing – Agents','Developer Advocate','Growth PM','Full Stack Software Engineer'])assert.ok(!jobs.includes(stale),stale);
+ for(const stale of ['Technical Writer Intern','Growth Marketing Intern (Summer 2027)','Designated Technical Support Engineer','AI Product Manager, Coding/Multimodal','Product Marketing Manager, Partners','Senior Open Source Design Engineer','Principal, Technical Content &amp; Editorial','Product Marketing – Agents','Developer Advocate','Growth PM','Full Stack Software Engineer'])assert.ok(!jobs.includes(stale),stale);
  assert.ok(!jobs.includes('Backend Developer'));
  assert.ok(!jobs.includes('Data+AI Workforce Transformation Practitioner'));
 });

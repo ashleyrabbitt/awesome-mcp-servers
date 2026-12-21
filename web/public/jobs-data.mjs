@@ -2,11 +2,11 @@ import {december14Jobs} from './december-14-ai-jobs.mjs';
 import {expandedJobs} from './expanded-ai-jobs.mjs';
 import {careerPicks} from './explore-data/careers.mjs';
 // Curation date only. Do not treat checkedAt as the employer's posting date.
-export const jobsEdition = '2026-12-14';
+export const jobsEdition = '2026-12-21';
 
-const checked = {checkedAt: '2026-12-14', status: 'Open when checked'};
+const checked = {checkedAt: '2026-12-21', status: 'Open when checked'};
 
-export const jobs = [
+const rawJobs = [
   ...december14Jobs,
   ...expandedJobs,
   ...careerPicks.filter(row=>row.kind==='opening').map(row=>({
@@ -112,6 +112,28 @@ export const jobs = [
     applicationUrl: 'https://job-boards.greenhouse.io/securityscorecard/jobs/8324966'
   }
 ];
+
+// Direct employer pages returned 404 on December 21, 2026. Keep the IDs here so
+// the weekly audit is reviewable without leaving closed roles on the public board.
+const retiredJobIds = new Set([
+  'scaleai-4730862005','togetherai-5311313007','labelbox-5158989007',
+  'scaleai-4748330005','databricks-8971681002','anthropic-5504262008',
+  'scaleai-4730306005','databricks-8910846002','safariai-5019966007',
+  'togetherai-5271149007','anthropic-5454800008','scaleai-4534631005',
+  'togetherai-5302781007','safariai-5024708007','safariai-4677712007',
+  'assemblyai-4729671005','nebius-4875906101','databricks-8546367002',
+  'databricks-8194599002','coherehealth-8203550003','gleanwork-4749825005',
+  'safari-deployment-engineer-manager',
+  'safari-ai-sales-development-representative-miami-candidates-only-5077155007',
+  'extenteam-product-engineer-full-stack-shared-services-platform-5368794008',
+  '10a-labs-technical-writer-instructional-designer-4467508009',
+  'safari-ai-gtm-engineering-lead-5200856007',
+  'hone-health-product-manager-ai-5209898008'
+]);
+
+export const jobs = rawJobs
+  .filter(job=>!retiredJobIds.has(job.id))
+  .map(job=>({...job,checkedAt:'2026-12-21',status:'Open when checked'}));
 
 
 
