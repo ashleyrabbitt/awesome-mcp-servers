@@ -191,7 +191,7 @@ document.addEventListener('click',event=>{const t=event.target.closest('button')
  if('printWorksheet' in t.dataset){document.querySelectorAll('.power-sheet-field').forEach(s=>{s.querySelector('.power-print-answer').textContent=s.querySelector('textarea').value;});window.print();}
 });
 
-function refreshCatalogView(){if(/^\/(founder-launch-studio|work-sample-builder|finder|first-win|worksheets|journeys|kits|opportunity-finder|field-guide|prompts|workflow-lab|time-savings|resources|how-to|submit|services)(\/|$)/.test(location.pathname)){sync();return}const draft=captureInputs(main);render();restoreInputs(main,draft);}
+function refreshCatalogView(){if(/^\/(where-to-launch|founder-launch-studio|work-sample-builder|finder|first-win|worksheets|journeys|kits|opportunity-finder|field-guide|prompts|workflow-lab|time-savings|resources|how-to|submit|services)(\/|$)/.test(location.pathname)){sync();return}const draft=captureInputs(main);render();restoreInputs(main,draft);}
 try{let response=await fetch('/api/catalog');let databaseCatalog=response.ok;if(!databaseCatalog)response=await fetch('/imported.json');if(!response.ok)throw new Error('Catalog unavailable');const imported=await response.json();items=databaseCatalog?imported:[...curated,...launchAdditions,...imported];items.forEach(t=>known.add(t.id));readState(true);refreshCatalogView()}catch(error){readState();refreshCatalogView();toast('The full catalog could not load. Featured tools are still available. Please refresh to retry.')}
 
 async function refreshSearch(){

@@ -10,7 +10,9 @@ test('the December collection has unique records, no imported engagement and no 
  assert.equal(launchProducts.length,185);
  assert.equal(new Set(launchProducts.map(t=>t.id)).size,185);
  assert.equal(new Set(launchProducts.map(t=>t.group)).size,26);
- assert.equal(launchAdditions.length,171);
+ assert.equal(launchAdditions.filter(t=>t.launchCollection).length,171);
+ assert.equal(launchAdditions.filter(t=>t.tag==='Launch resources').length,17);
+ assert.equal(new Set(launchAdditions.map(t=>t.id)).size,launchAdditions.length);
  assert.equal(launchProducts.filter(t=>t.existing).length,8);
  for(const t of launchProducts){
   assert.match(t.id,/^[a-z0-9-]+$/);assert.ok(t.firstTry&&t.description);

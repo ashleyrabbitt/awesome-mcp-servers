@@ -7,7 +7,7 @@ import {comparisons} from '../public/power-path.mjs';
 test('launch resources render complete standalone pages with unique metadata',()=>{
   const titles = new Set();
   const descriptions = new Set();
-  assert.equal(launchGuideRoutes.length,19);
+  assert.equal(launchGuideRoutes.length,22);
   for(const path of launchGuideRoutes){
     const html=launchGuidePage(path);
     const {title,description}=launchGuideMeta(path);
@@ -34,7 +34,11 @@ test('hub reaches all guides, and all links to tasks, comparisons and launches r
     assert.ok(hub.includes('href="'+path+'"'),path);
     const html=launchGuidePage(path);
     for(const [,href] of html.matchAll(/href="([^"]+)"/g)){
-      if(/^\/(where-to-launch|ai-tasks|comparisons|best)\//.test(href))assert.ok(paths.has(href),href);
+      if(/^\/(where-to-launch|ai-tasks|comparisons|best)\//.test(href))assert.ok(paths.has(href.split('#')[0]),href);
+      if(href.startsWith('/where-to-launch')&&href.includes('#')){
+        const [page,id]=href.split('#');
+        assert.ok(launchGuidePage(page).includes('id="'+id+'"'),href);
+      }
     }
     if(path.startsWith('/where-to-launch/')&&!path.endsWith('checklist')){
       assert.match(html,/Try this example/);
@@ -47,7 +51,9 @@ test('hub reaches all guides, and all links to tasks, comparisons and launches r
 test('launch checklist is printable without scripts and there are no hidden tasks',()=>{
   const html=launchGuidePage('/where-to-launch/checklist');
   const rows=[...html.matchAll(/<label><input type="checkbox" data-lg-check="(\d+)"><span>[^<]+<\/span><\/label>/g)];
-  assert.equal(rows.length,13);
+  assert.equal(rows.length,30);
+  assert.match(html,/data-lg-check="7"><span>Read the channel rules/);
+  assert.match(html,/data-lg-check="13"><span>Test one improvement/);
   assert.equal(new Set(rows.map(x=>x[1])).size,rows.length);
   assert.ok(html.includes('max="'+rows.length+'"'));
 });
@@ -75,4 +81,36 @@ test('workshop calculations reject inconsistent inputs and handle empty cohorts'
   assert.match(workshopResults([0,0,0,0]),/unavailable/);
   assert.match(workshopResults([10,11,5,4]),/at most/);
   for(const bad of [NaN,-1,1.5,Infinity,'1'])assert.match(workshopResults([10,4,3,bad]),/whole numbers/);
+});
+
+test('all 15 core guides have an actionable plan, platform comparisons, FAQs and references',()=>{
+  for(const id of ['directory-backlinks','startup-launch-sites','free-startup-directories','waitlist','product-hunt','reddit','show-hn','relaunch','checklist','chrome-extensions','developer-tools','mobile-apps','saas','side-projects','ai-tools']){
+    const html=launchGuidePage('/where-to-launch/'+id);
+    for(const selector of ['id="launch-plan"','id="platforms"','id="questions"','Further reading'])assert.ok(html.includes(selector),id+' '+selector);
+    assert.ok(html.split('id="questions"')[1].match(/<summary>/g).length>=3,id);
+    assert.ok(html.split('id="launch-plan"')[1].split('</section>')[0].match(/<li>/g).length>=4,id);
+    assert.doesNotMatch(html,/undefined|\[object Object\]/);
+  }
+});
+test('the finder provides verifiable profiles and an offline list with no duplicates',async()=>{
+  const {launchAdditions}=await import('../public/launch-products.mjs');
+  const {curated}=await import('../public/catalog.mjs');
+  const {readFile}=await import('node:fs/promises');
+  const imported=JSON.parse(await readFile(new URL('../public/imported.json',import.meta.url),'utf8'));
+  const all=new Set([...launchAdditions,...curated,...imported].map(t=>t.id));
+  const {planText,matchingChannels}=await import('../public/launch-reference.mjs');
+  const hub=launchGuidePage('/where-to-launch');
+  const profiles=[...hub.matchAll(/href="\/tools\/([a-z0-9-]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(profiles).size,29);
+  for(const slug of profiles)assert.ok(all.has(slug),slug);
+  assert.equal(matchingChannels().length,13);
+  assert.deepEqual(matchingChannels('waitlist','paid').map(c=>c.id),['betalist']);
+  assert.ok(matchingChannels('developer-tools','zero').some(c=>c.id==='devhunt'));
+  assert.ok(matchingChannels('developer-tools','zero').every(c=>['free','conditional'].includes(c.access)));
+  assert.equal(matchingChannels('ai-tools','paid').length,0);
+  const plan=planText(['ais','hn','hn','<nope>']);
+  assert.equal(plan.match(/Show HN ·/g).length,1);
+  assert.match(plan,/https:\/\/aisuperpower.cc\/submit/);
+  assert.match(plan,/news.ycombinator.com\/submit/);
+  assert.doesNotMatch(plan,/nope|undefined|BetaList/);
 });

@@ -1,3 +1,4 @@
+import {launchResources} from './launch-resources.mjs';
 // December 22 directory review. Publisher URLs and original editorial copy only.
 // Records already published keep their current database identities and metadata.
 export const launchProducts = [
@@ -206,4 +207,4 @@ export const launchAdditions = launchProducts.filter(t=>!t.referenceOnly&&!t.exi
  permissions:'Check access, retention and usage terms first. Use sample data and review any external action before approval.',
  status:'Publisher information reviewed', tested:false, date:'2026-12-22',
  pricing_model:'Unknown', directory_added_at:'2026-12-22', directory_updated_at:'2026-12-22', launchCollection:true
-}));
+})).concat(launchResources);

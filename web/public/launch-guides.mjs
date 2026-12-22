@@ -1,3 +1,5 @@
+import {strategyGuides} from './launch-strategy.mjs';
+import {launchFinder,launchPlan,launchReference,setupLaunchFinder} from './launch-reference.mjs';
 import {escapeHTML as e} from './catalog.mjs';
 
 const base = '/where-to-launch';
@@ -23,6 +25,7 @@ const sources = {
 
 // Each guide pairs a distribution decision with a specific, observable outcome.
 const guides = [
+  ...strategyGuides,
   {
     id:'ai-tools', group:'Product', name:'AI tools and agents',
     title:'Launch an AI tool with a test anyone can repeat',
@@ -63,7 +66,7 @@ const guides = [
     action:['Plan the release',base+'/checklist'], sources:['apple','google']
   },
   {
-    id:'saas', group:'Product', name:'Subscription software',
+    id:'saas', group:'Product', name:'SaaS products',
     title:'Launch a SaaS trial people can finish',
     description:'Help a small team reach a useful result during its first session, then check the path from that result to a paid account.',
     steps:[
@@ -141,7 +144,7 @@ const guides = [
     action:['Turn feedback into themes','/ai-tasks/categorize-customer-feedback'], sources:['reddit']
   },
   {
-    id:'directories', group:'Channel', name:'Free launch directories',
+    id:'directories', group:'Channel', name:'Write a directory listing',
     title:'Choose a launch directory by the people it serves',
     description:'Compare AI Superpower, BetaList and Launching Next. Prepare a clear listing and check which sources send people who use the product.',
     steps:[
@@ -154,7 +157,7 @@ const guides = [
     action:['Submit a free listing','/submit'], links:['/listing-policy','/maker'], sources:['beta','next','links']
   },
   {
-    id:'waitlist', group:'Timing', name:'A useful waitlist',
+    id:'waitlist', group:'Timing', name:'Build a waitlist',
     title:'Turn a waitlist into a small pilot',
     description:'Test the promise on your signup page, invite the first group and learn whether those people can actually use the product.',
     steps:[
@@ -206,7 +209,7 @@ const guides = [
     action:['Compare chart tools','/ai-tasks/turn-a-spreadsheet-into-a-chart'], links:['/maker'], sources:['analytics']
   },
   {
-    id:'relaunch', group:'Timing', name:'A meaningful relaunch',
+    id:'relaunch', group:'Timing', name:'Relaunch a product',
     title:'Decide when an update deserves another launch',
     description:'Use the last round of feedback to show what users can do now, reconnect with early testers and update your listing.',
     steps:[
@@ -220,8 +223,16 @@ const guides = [
   }
 ];
 
+// Keep the original 1–13 identifiers stable when inserting new phases.
 const checkGroups = [
-  ['Before you announce', [
+  ['Two to four weeks before', 14, [
+    'Draft a tagline of 60 characters or fewer and ask a tester to explain it back.',
+    'Match each of three customer benefits to a screenshot, measured result or approved quote.',
+    'Describe the real problem that led you to build the product.',
+    'Check account access, moderation rules, queue dates and any required badge.',
+    'Choose a weekly listing or community and a separate demo day you can support.'
+  ]],
+  ['Before you announce', 1, [
     'State who the product helps and what they can finish in one visit.',
     'Open the public link signed out on a phone and a computer.',
     'Complete the sample using a keyboard and check the labels on every step.',
@@ -229,19 +240,37 @@ const checkGroups = [
     'Replace real customer information in the sample, screenshots and video.',
     'Check that a failed attempt can be retried without duplicate work or charges.'
   ]],
-  ['On launch day', [
+  ['Test your product and media', 19, [
+    'Time a fresh signup and the first result. Try for one minute to join and five to finish the sample.',
+    'Confirm your analytics goal, error alerts, usage limits and response to a traffic spike.',
+    'Export several logo sizes, a favicon and four to six screenshots showing outcomes.',
+    'Play the 30–90 second demo muted and verify that its captions explain the action.',
+    'Give the landing page one main action and test the confirmation or invitation email.'
+  ]],
+  ['Invite your audience', 24, [
+    'Share the confirmed time with people who opted in and preview any launch offer and expiry.',
+    'Prepare a short request for feedback. Remove requests for votes and incentives for reviews.',
+    'Prepare your own channel-specific remarks, including a maker comment for Product Hunt if relevant.'
+  ]],
+  ['On launch day', 7, [
     'Read the channel rules and confirm that the submission fits.',
     'Preview the listing, including the first image and the destination link.',
     'Record the publication URL, date and first task you want to measure.',
     'Assign a person to answer questions and document unexpected behavior.'
   ]],
-  ['After one week', [
+  ['Within 48 hours', 27, [
+    'Check the support inbox and public threads. Aim to respond within an hour during staffed periods.',
+    'Ask new users who requested follow-up what almost stopped them from finishing.',
+    'Ask for permission before using feedback publicly. Correct any outdated directory listings.',
+    'Schedule a short account of what you learned and one change you will test next week.'
+  ]],
+  ['After one week', 11, [
     'Count completed tasks and repeat visits by source, keeping unknowns separate.',
     'Group the questions by where people got stuck. Reproduce the most common problem.',
     'Test one improvement with the same input. Update the demo and close the loop with testers.'
   ]]
 ];
-const totalChecks = checkGroups.reduce((sum,[,rows])=>sum+rows.length,0);
+const totalChecks = checkGroups.reduce((sum,[,,rows])=>sum+rows.length,0);
 const kit = [
   ['Build the first version','Base44 and Lovable','Create the same client portal and check what a second client can see.','/comparisons/app-builders'],
   ['Check an agent’s answers','Braintrust, LangSmith, DeepEval and Ragas','Try a case with a known answer and another with missing evidence. Can a reviewer trace an error?','/ai-tasks/evaluate-model-outputs'],
@@ -256,7 +285,7 @@ const workshopPath=base+'/product-photo-workshop';
 const pages = new Map([
   [workshopPath,{title:'Launch a product photo workshop with five tools',description:'Build a sample photo, signup form, landing page and social invitation. Use the calculator to measure signups and attendance for a small online workshop.'}],
   [base,{title:'Where to launch your product',description:'Find a launch channel for your audience. Get practical guides for AI tools, mobile apps, developer products and more, plus a free launch checklist.'}],
-  [base+'/checklist',{title:'Product launch checklist',description:'Track 13 checks from first demo through launch week. Test the public experience, prepare your listing and follow up on early feedback.'}],
+  [base+'/checklist',{title:'Product launch checklist',description:`Track ${totalChecks} checks from first demo through launch week. Test the public experience, prepare your listing and follow up on early feedback.`}],
   ['/best',{title:'Best tools for a product launch',description:'Compare tools for building, testing and promoting a product. Use the same task to judge each option and find alternatives to your current setup.'}],
   ...guides.map(g=>[base+'/'+g.id,g])
 ]);
@@ -276,21 +305,28 @@ const button = (href,label) => '<a class="button" href="'+e(href)+'">'+e(label)+
 const kitNav = () => `<nav class="lg-nav" aria-label="Launch resources">${link('/launches','Explore launches')}${link(base,'Where to launch')}${link(base+'/checklist','Launch checklist')}${link('/best','Best tools')}${link('/launch-lab','Launch Lab')}${link('/submit','Submit a tool')}</nav>`;
 const workshopLink=()=>`<p class="lg-project-link">Try a complete project. ${link(workshopPath,'Launch a product photo workshop with five tools')}</p>`;
 function hub() {
-  return `<div class="lg-intro"><div><h1>Where to launch your product</h1><p>Who can tell you if it works? Start with the people who already do the task. Choose a guide below to plan their first visit.</p></div>
-    <aside><h2>Ready to go live?</h2><p>Run ${totalChecks} checks before, during and after launch.</p>${button(base+'/checklist','Open the checklist')}</aside></div>
-    ${workshopLink()}
+  const guideLink=g=>link(base+'/'+g.id,g.name);
+  return `<div class="lg-intro"><div><h1>Where to launch your product</h1><p>Find an audience for your first release, compare costs and save a shortlist of places to share your work.</p>
+    <div class="lg-options">${button(base+'#platforms','Compare launch sites') }${link(base+'#launch-tools','Explore launch tools')}</div></div>
+    <aside><h2>Ready to go live?</h2><p>Run ${totalChecks} checks before, during and after launch. Keep your progress or print a copy.</p>${button(base+'/checklist','Open the checklist')}</aside></div>
+    <div class="lg-start">${strategyGuides.map((g,i)=>`<div><span>0${i+1}</span>${guideLink(g)}</div>`).join('')}</div>
     <div class="lg-index">${[['Product','What are you building?'],['Channel','Where will you share it?'],['Timing','What comes next?']].map(([group,title])=>
-      `<section><h2>${title}</h2><ul>${guides.filter(g=>g.group===group).map(g=>`<li>${link(base+'/'+g.id,g.name)}</li>`).join('')}</ul></section>`
+      `<section><h2>${title}</h2><ul>${guides.filter(g=>g.group===group).map(g=>`<li>${guideLink(g)}</li>`).join('')}${group==='Channel'?`<li>${link('/launches','This week on AI Superpower')}</li><li>${link('/best','Best tools for a launch')}</li>`:''}${group==='Timing'?`<li>${link(base+'/checklist','Launch checklist')}</li>`:''}</ul></section>`
     ).join('')}</div>
-    <section class="lg-band"><div><h2>Start with one short demo</h2><p>Turn a customer question into five shots and a launch email in Founder Launch Studio.</p></div>${button('/founder-launch-studio','Write a free script')}</section>`;
+    ${launchFinder()}
+    <section class="lg-band"><div><h2>Start with one short demo</h2><p>Turn a customer question into five shots and a launch email in Founder Launch Studio.</p></div>${button('/founder-launch-studio','Write a free script')}</section>
+    <div class="lg-example-link">${workshopLink()}</div>`;
 }
 
 function guide(g) {
-  return `<article><header class="lg-lead"><h1>${e(g.title)}</h1><p>${e(g.description)}</p></header>
-    <div class="lg-split"><div><ol class="lg-steps">${g.steps.map(([title,body])=>`<li><h2>${e(title)}</h2><p>${e(body)}</p></li>`).join('')}</ol>
-    ${g.sources?`<section class="lg-source"><h2>Check the current guidance</h2><ul>${g.sources.map(id=>`<li>${link(sources[id][1],sources[id][0])}</li>`).join('')}</ul></section>`:''}</div>
+  const plan=launchPlan(g.id);
+  const resourceLinks=(g.sources||[]).map(key=>sources[key]);
+  return `<article><header class="lg-lead"><h1>${e(g.title)}</h1><p>${e(g.description)}</p>
+    ${plan?`<div class="lg-options">${link(base+'/'+g.id+'#launch-plan','Jump to the plan') }${link(base+'/'+g.id+'#platforms','Compare platforms') }${link(base+'/'+g.id+'#questions','FAQs')}</div>`:''}</header>
+    <div class="lg-split"><div><ol class="lg-steps">${g.steps.map(([title,body])=>`<li><h2>${e(title)}</h2><p>${e(body)}</p></li>`).join('')}</ol></div>
     <aside><h2>Try this example</h2><p>${e(g.example)}</p><h2>What to measure</h2><p>${e(g.measure)}</p>
-    ${button(g.action[1],g.action[0])}${(g.links||[]).map(path=>link(path,names[path])).join('')}</aside></div></article>`;
+    ${button(g.action[1],g.action[0])}${(g.links||[]).map(path=>link(path,names[path])).join('')}</aside></div>
+    ${plan}${launchReference(g.id,resourceLinks)}</article>`;
 }
 function best() {
   return `<header class="lg-lead"><h1>Best tools for a product launch</h1><p>Pick the job that takes the most time. Use these editorial shortlists to test two options with the same input. Keep the one that gets you to a result you can approve within budget.</p>
@@ -344,16 +380,15 @@ function workshop() {
     </aside></div></article>`;
 }
 function checklist() {
-  let number=0;
   return `<header class="lg-lead"><h1>Product launch checklist</h1><p>Use this list during a rehearsal, then check back after the first week. You can also print the page or save it as a PDF from your browser.</p></header>
-    <div class="lg-split" data-lg-list><div>${checkGroups.map(([title,checks])=>`<fieldset><legend>${title}</legend>${checks.map(line=>`<label><input type="checkbox" data-lg-check="${++number}"><span>${e(line)}</span></label>`).join('')}</fieldset>`).join('')}</div>
+    <div class="lg-split" data-lg-list><div>${checkGroups.map(([title,first,checks])=>`<fieldset><legend>${title}</legend>${checks.map((line,index)=>`<label><input type="checkbox" data-lg-check="${first+index}"><span>${e(line)}</span></label>`).join('')}</fieldset>`).join('')}</div>
     <aside><h2>Your progress</h2><div hidden data-lg-live><output aria-live="polite"></output><progress max="${totalChecks}" aria-label="Completed launch checks" value="0"></progress><p data-lg-note></p><button type="button" class="button light" data-lg-clear>Clear checks</button></div>
     ${link(base+'/demo','Plan the demo')}${link(base+'/measurement','Measure the first week')}${link('/submit','Submit a listing')}</aside></div>`;
 }
 export function launchGuidePage(path) {
   const g = pages.get(path);
   if(!g)return '';
-  const body = path===base ? hub() : path==='/best' ? best() : path===workshopPath ? workshop() : g.id ? guide(g) : checklist();
+  const body = path===base ? hub() : path==='/best' ? best() : path===workshopPath ? workshop() : g.id ? guide(g) : checklist()+launchPlan('checklist')+launchReference('checklist');
   return `<div class="wrap launch-guides">${kitNav()}${body}</div>`;
 }
 
@@ -395,6 +430,8 @@ if(typeof document!=='undefined' && document.addEventListener){
     const box=event.target.closest?.('[data-lg-workshop]');
     if(box)box.querySelector('output').textContent=workshopResults([...box.querySelectorAll('input')].map(el=>el.valueAsNumber));
   });
+  document.addEventListener('site:navigate',setupLaunchFinder);
+  document.addEventListener('DOMContentLoaded',setupLaunchFinder);
   document.addEventListener('site:navigate',enhanceChecklist);
   document.addEventListener('DOMContentLoaded',enhanceChecklist);
 }
