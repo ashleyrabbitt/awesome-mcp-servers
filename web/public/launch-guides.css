@@ -1,0 +1,59 @@
+/* Follow the shared directory typography and palette. */
+.launch-guides{max-width:1120px;overflow-wrap:anywhere;padding-bottom:36px}
+.launch-guides h1,.launch-guides h2,.launch-guides p{margin:0}
+.launch-guides h1{font-size:clamp(2.65rem,5.5vw,4.85rem);line-height:1.03;letter-spacing:-.052em;max-width:22ch;text-wrap:balance}
+.launch-guides h2,.launch-guides legend{font:700 clamp(1.5rem,2.3vw,2rem)/1.14 var(--serif);letter-spacing:-.035em}
+.launch-guides p{margin-top:12px;line-height:1.65;font-size:1.04rem;max-width:68ch}
+.launch-guides a:not(.button){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.launch-guides a:not(.button):hover{text-decoration-thickness:2px;color:var(--plum)}
+.launch-guides .button{white-space:normal;text-align:center;max-width:100%;line-height:1.4}
+.launch-guides :focus-visible{outline:3px solid var(--plum);outline-offset:4px}
+.lg-nav,.lg-options{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:.92rem;font-weight:600}
+.lg-nav{border-bottom:1px solid var(--line);padding:22px 0}
+.lg-options{margin-top:22px}
+.lg-intro,.lg-lead{padding:clamp(36px,5vw,70px) 0}
+.lg-intro p,.lg-lead p{font-size:clamp(1.12rem,1.7vw,1.28rem);max-width:59ch;margin-top:20px}
+.lg-intro,.lg-split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:clamp(28px,5vw,76px);align-items:start}
+.lg-intro{align-items:center}
+.launch-guides aside{padding:clamp(24px,3vw,34px);border-radius:22px;background:var(--sage)}
+.launch-guides aside p{font-size:1rem;margin-top:12px}
+.launch-guides aside h2+ p + h2{margin-top:26px}
+.launch-guides aside .button{margin-top:20px}
+.launch-guides aside a:not(.button){display:block;width:fit-content;margin-top:16px}
+.lg-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.lg-index h2{font-size:clamp(1.4rem,2.05vw,1.9rem)}
+.lg-index ul{list-style:none;padding:0;margin:18px 0 0}
+.lg-index li{border-top:1px solid var(--line)}
+.lg-index a{display:block;padding:13px 0;font-size:1.05rem}
+.lg-band{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:38px;background:var(--lavender);padding:clamp(22px,3vw,38px);border-radius:22px}
+.lg-band p{max-width:55ch}
+.lg-band .button{flex-shrink:0}
+.lg-steps{padding-left:1.85em;margin:0}
+.lg-steps li::marker{font:700 1.22rem var(--sans);color:var(--plum)}
+.lg-steps li{padding:0 0 32px 8px}
+.lg-source{border-top:1px solid var(--line);padding-top:24px}
+.lg-source li{margin:10px 0}
+.lg-kit section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;border-top:1px solid var(--line);padding:26px 0}
+.lg-kit p{margin-top:0}.lg-kit strong{display:block;margin-top:10px;font-weight:500;color:var(--muted)}
+.launch-guides fieldset{padding:0;border:0;min-width:0;margin:0 0 32px}
+.launch-guides legend{padding:0;margin-bottom:14px}
+.launch-guides label{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;font-size:1.02rem}
+.launch-guides input[type=checkbox]{width:21px;height:21px;margin:3px 0 0;flex-shrink:0;accent-color:var(--plum)}
+.launch-guides input:checked + span{color:var(--muted);text-decoration:line-through}
+.launch-guides output,.launch-guides progress{display:block;margin-top:14px;accent-color:var(--plum);width:100%}
+@media(max-width:830px){
+  .lg-index,.lg-kit section,.lg-split,.lg-intro{grid-template-columns:1fr}
+  .lg-kit section{gap:12px}
+  .lg-band{flex-direction:column;align-items:flex-start}
+  .lg-nav{gap:12px 18px}
+  [data-lg-list] aside{grid-row:1}
+}
+@media print{
+  .launch-guides .lg-nav,.launch-guides [data-lg-clear],.launch-guides aside a,.launch-guides [data-lg-note]{display:none}
+  .launch-guides .lg-split{display:block}
+  .launch-guides h1{font-size:26pt}.launch-guides legend{font-size:16pt}
+  .launch-guides .lg-lead{padding:12px 0}
+  .launch-guides label,.launch-guides p{font-size:10pt;padding:4px 0;break-inside:avoid}
+  .launch-guides input[type=checkbox]{width:13px;height:13px}
+  .launch-guides fieldset{margin-bottom:12px}
+}

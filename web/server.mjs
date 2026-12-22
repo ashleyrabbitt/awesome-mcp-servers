@@ -1,3 +1,6 @@
+import {launchRequest} from './launch-api.mjs';
+import {launchAdditions} from './public/launch-products.mjs';
+import {launchBoard,launchPaths,weeklyHome,monday} from './public/launch-board.mjs';
 import {availableKits} from './founder-offers.mjs';
 import {hasContentQuery} from './public/seo.mjs';
 import {serveMcp} from './mcp-http.mjs';
@@ -24,10 +27,28 @@ import {fileURLToPath} from 'node:url';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'dist');
 let searchCatalog;
 async function bundledCatalog(){
- searchCatalog??=readFile(new URL('./public/imported.json',import.meta.url),'utf8').then(raw=>[...curated,...JSON.parse(raw)]).catch(error=>{searchCatalog=undefined;throw error;});
+ searchCatalog??=readFile(new URL('./public/imported.json',import.meta.url),'utf8').then(raw=>[...curated,...launchAdditions,...JSON.parse(raw)]).catch(error=>{searchCatalog=undefined;throw error;});
  return searchCatalog;
 }
 const editorialCatalogOverlay=tool=>{const editorial=curated.find(item=>item.id===tool?.id);return editorial?.availability==='discontinued'?{...tool,...editorial}:tool;};
+async function launchCalendar(){
+ if(!process.env.SUPERPOWERS_SUPABASE_URL)return null;
+ return catalogRequest('rpc/superpowers_launch_calendar',{}).catch(()=>null);
+}
+async function liveEdition(url){
+ const base=await bundledCatalog(), calendar=await launchCalendar();
+ const monthly=url.pathname.endsWith('-month');
+ const response=monthly?await launchRequest({method:'GET',url:'/api/launch-community/stats',headers:{}}):null;
+ const stats=response?.body?.items;
+ const key=url.pathname.includes('last')?'last_month':'this_month';
+ const requested=url.pathname==='/launch-archive'&&/^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('week')||'')?url.searchParams.get('week'):monday();
+ const ids=monthly?(stats||[]).filter(t=>t[key]>0).sort((a,b)=>b[key]-a[key]||a.tool_id.localeCompare(b.tool_id)).slice(0,100).map(t=>t.tool_id)
+   :(calendar?.slots||[]).filter(t=>t.week===requested).slice(0,100).map(t=>t.id);
+ const safe=ids.filter(id=>/^[a-z0-9-]+$/.test(id));
+ const current=safe.length?await catalogRequest('superpowers_tools?published=eq.true&select=data&id=in.('+safe.join(',')+')').catch(()=>[]):[];
+ const items=[...new Map([...base,...current.map(r=>r.data)].map(t=>[t.id,t])).values()];
+ return url.pathname==='/'?weeklyHome(items,calendar||{}):launchBoard(url.href,items,{}, {calendar:calendar||{},stats,failed:monthly&&!stats});
+}
 const materialSite = {id:'aisuperpower', name:'AI Superpower', accent:'#116849', titles:{'/downloads/tool-tests/invoice-extraction.zip':'Invoice extraction test files','/downloads/tool-tests/research-synthesis.zip':'Research synthesis test files','/downloads/tool-tests/marketing-data-connectors.zip':'Marketing data connector test files','/downloads/lovable/Lovable-Starter-Kit.zip':'Lovable starter kit'}, files:{
   has(file) {
     return file.startsWith('/downloads/') && /\.(?:pdf|zip|csv|md|txt|json)$/i.test(file) && !file.split('/').some(part=>part.startsWith('.')) && existsSync(path.join(root,file));
@@ -38,7 +59,7 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
   // Consolidate the public www alias only. Keep private links, API calls, signed URLs and downloads intact.
   if(req.headers.host?.toLowerCase()==='www.aisuperpower.cc'&&['GET','HEAD'].includes(req.method)){
     const page=new URL(req.url,'https://aisuperpower.cc');
-    if(/^\/(?:$|(?:launch-lab|founder-launch-studio|guides|learn|directory|submit|advertise|comparisons|tools|news|ai-practice|agent-launch-planner|startup-opportunities|workflows|ai-tasks)(?:\/|$)|(?:robots\.txt|sitemap(?:-tools)?\.xml|index\.html)$)/.test(page.pathname)){
+    if(/^\/(?:$|(?:launch-lab|founder-launch-studio|guides|learn|directory|submit|advertise|comparisons|tools|news|ai-practice|agent-launch-planner|launches|launch-archive|where-to-launch|best|startup-opportunities|workflows|ai-tasks)(?:\/|$)|(?:robots\.txt|sitemap(?:-tools)?\.xml|index\.html)$)/.test(page.pathname)){
       const target='https://aisuperpower.cc'+page.pathname+page.search;
       res.writeHead(308,{'Location':target,'Cache-Control':'public, max-age=300'});res.end();return;
     }
@@ -48,10 +69,20 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
   if(await serveEditorial(req,res))return;
   attachEditorialDiscovery(req,res);
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto: https://assets.mailerlite.com https://preview.mailerlite.io"};
+ if(req.url.startsWith('/api/launch-community/')){
+   const r=await launchRequest(req);
+   res.writeHead(r.status,{...security,'Content-Type':'application/json','X-Robots-Tag':'noindex',...r.headers});
+   res.end(req.method==='HEAD'?'':JSON.stringify(r.body));return;
+ }
  if(/^\/api\/(maker\/|stripe\/webhook|promotions|digest\/unsubscribe)/.test(req.url)){const r=await businessRequest(req);res.writeHead(r.status,{...security,'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex',...r.headers});res.end(req.method==='HEAD'?'':JSON.stringify(r.body));return}
  if(req.method==='POST'&&req.url==='/api/submissions'){try{const result=await submissionRequest(req,{save:saveSubmission,allow:allowSubmission});res.writeHead(result.status,{...security,'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex'});res.end(JSON.stringify(result.body));}catch{res.writeHead(400,{...security,'Content-Type':'application/json'});res.end(JSON.stringify({error:'Unable to read the form. Please retry.'}));}return}
  if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405,{...security,Allow:'GET, HEAD'});res.end('Method not allowed');return}
  try{const url=new URL(req.url,'http://localhost');if(hasContentQuery(url)||url.pathname.startsWith('/api/'))security['X-Robots-Tag']='noindex, follow';if(url.pathname==='/health'){res.writeHead(200,{...security,'Content-Type':'application/json'});res.end(req.method==='HEAD'?'':JSON.stringify({status:'ok',service:'superpowers'}));return}
+ if(url.pathname==='/api/launch-calendar'){
+   const data=await launchCalendar();
+   res.writeHead(data?200:503,{...security,'Content-Type':'application/json','Cache-Control':'no-cache'});
+   res.end(req.method==='HEAD'?'':JSON.stringify(data||{error:'Calendar unavailable'}));return;
+ }
  if(url.pathname==='/api/founder-offers'){
    const kits=await availableKits();
    res.writeHead(200,{...security,'Content-Type':'application/json','Cache-Control':'public, max-age=60'});
@@ -69,6 +100,13 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
  let status=200;try{const info=await stat(filename);if(info.isDirectory())filename=path.join(filename,'index.html');await stat(filename)}catch{status=404;filename=path.join(root,'404/index.html')}
  if(status===200&&(decoded.endsWith('/index.html')||(decoded!=='/'&&decoded.endsWith('/')))){const canonicalPath=decoded.replace(/\/index\.html$/,'').replace(/\/$/,'')||'/';res.writeHead(308,{...security,Location:canonicalPath+url.search});res.end();return}
  // Render filtered searches and dated calendars for direct visits as well as client navigation.
+ if(status===200 && (url.pathname==='/'||launchPaths.includes(url.pathname))){
+   const [template,body]=await Promise.all([readFile(filename,'utf8'),liveEdition(url)]);
+   const html=url.pathname==='/'?template.replace(/<section class="wrap lb-home"[\s\S]*?<\/section>/,()=>body):
+     template.replace(/(<main id="main" tabindex="-1">)[\s\S]*?(<\/main>)/,(_,start,end)=>start+body+end);
+   res.writeHead(200,{...security,'Content-Type':mime['.html'],'Cache-Control':'no-cache'});
+   res.end(req.method==='HEAD'?'':html);return;
+ }
  const timedWorkshops=url.pathname==='/workshops';
  const timedCalendar=timedWorkshops||url.pathname==='/events'||url.pathname==='/explore-ai/events-and-conferences';
  const guideSearch=url.searchParams.has('q')&&(exploreRoutes.includes(url.pathname)||url.pathname==='/ai-tasks');

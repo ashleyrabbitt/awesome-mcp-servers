@@ -1,3 +1,5 @@
+import {setupBoard} from './launch-browser.mjs';
+import {launchAdditions} from './launch-products.mjs';
 import {directoryResults} from './directory-pages.mjs';
 import {installFounder,keepStudioDraft} from './founder-client.mjs';
 import {listingReceipt,watchReceipt} from './receipt-offers.mjs';
@@ -39,9 +41,10 @@ import {captureInputs,restoreInputs} from './input-state.mjs';
 import {cleanProgress} from './power-state.mjs';
 import {workflows} from './content.mjs';
 const main=document.querySelector('#main');
-const known=new Set(curated.map(t=>t.id));
+const known=new Set([...curated,...launchAdditions].map(t=>t.id));
 let searchRequest=0,servicesRequest=0,previousSearch;
-let items=[...curated],state={powerPath:cleanPowerPath(),saved:[],compare:[],progress:{},promptSaved:[],promptDrafts:{},labPlans:{},labDrafts:{},labCalculator:{},limit:12,quizStep:1,answers:{}},toastTimer;
+let items=[...curated,...launchAdditions],state={powerPath:cleanPowerPath(),saved:[],compare:[],progress:{},promptSaved:[],promptDrafts:{},labPlans:{},labDrafts:{},labCalculator:{},limit:12,quizStep:1,answers:{}},toastTimer;
+setupBoard(()=>items,state);
 installBusiness(()=>items);
 installUsefulWork({getItems:()=>items,loadKit:saveMany,navigate,notice:toast,startTrial:p=>{state.trial=cleanTrial({...trialFromTools(p.ids,items),task:p.outcome,criteria:p.checks.join('\n'),sample:p.sample});navigate('/tool-trial');toast('Practice case loaded. Previously saved trial is unchanged until you save.');}});
 installDiscovery({getItems:()=>items,getSaved:()=>state.saved,loadKit:saveMany,navigate,notice:toast});
@@ -189,7 +192,7 @@ document.addEventListener('click',event=>{const t=event.target.closest('button')
 });
 
 function refreshCatalogView(){if(/^\/(founder-launch-studio|work-sample-builder|finder|first-win|worksheets|journeys|kits|opportunity-finder|field-guide|prompts|workflow-lab|time-savings|resources|how-to|submit|services)(\/|$)/.test(location.pathname)){sync();return}const draft=captureInputs(main);render();restoreInputs(main,draft);}
-try{let response=await fetch('/api/catalog');let databaseCatalog=response.ok;if(!databaseCatalog)response=await fetch('/imported.json');if(!response.ok)throw new Error('Catalog unavailable');const imported=await response.json();items=databaseCatalog?imported:[...curated,...imported];items.forEach(t=>known.add(t.id));readState(true);refreshCatalogView()}catch(error){readState();refreshCatalogView();toast('The full catalog could not load. Featured tools are still available. Please refresh to retry.')}
+try{let response=await fetch('/api/catalog');let databaseCatalog=response.ok;if(!databaseCatalog)response=await fetch('/imported.json');if(!response.ok)throw new Error('Catalog unavailable');const imported=await response.json();items=databaseCatalog?imported:[...curated,...launchAdditions,...imported];items.forEach(t=>known.add(t.id));readState(true);refreshCatalogView()}catch(error){readState();refreshCatalogView();toast('The full catalog could not load. Featured tools are still available. Please refresh to retry.')}
 
 async function refreshSearch(){
  const request=++searchRequest;
