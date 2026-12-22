@@ -15,7 +15,7 @@ test('launch resources render complete standalone pages with unique metadata',()
     titles.add(title);
     descriptions.add(description);
     assert.equal(html.match(/<h1>/g)?.length,1,path);
-    assert.doesNotMatch(html,/undefined|<script|href="(?:javascript:|#|")/i);
+    assert.doesNotMatch(html,/undefined|<header\b|<script|href="(?:javascript:|#|")/i);
     assert.match(html,/href="\/launches"/);
     assert.match(html,/href="\/submit"/);
   }

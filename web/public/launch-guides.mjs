@@ -321,16 +321,16 @@ function hub() {
 function guide(g) {
   const plan=launchPlan(g.id);
   const resourceLinks=(g.sources||[]).map(key=>sources[key]);
-  return `<article><header class="lg-lead"><h1>${e(g.title)}</h1><p>${e(g.description)}</p>
-    ${plan?`<div class="lg-options">${link(base+'/'+g.id+'#launch-plan','Jump to the plan') }${link(base+'/'+g.id+'#platforms','Compare platforms') }${link(base+'/'+g.id+'#questions','FAQs')}</div>`:''}</header>
+  return `<article><div class="lg-lead"><h1>${e(g.title)}</h1><p>${e(g.description)}</p>
+    ${plan?`<div class="lg-options">${link(base+'/'+g.id+'#launch-plan','Jump to the plan') }${link(base+'/'+g.id+'#platforms','Compare platforms') }${link(base+'/'+g.id+'#questions','FAQs')}</div>`:''}</div>
     <div class="lg-split"><div><ol class="lg-steps">${g.steps.map(([title,body])=>`<li><h2>${e(title)}</h2><p>${e(body)}</p></li>`).join('')}</ol></div>
     <aside><h2>Try this example</h2><p>${e(g.example)}</p><h2>What to measure</h2><p>${e(g.measure)}</p>
     ${button(g.action[1],g.action[0])}${(g.links||[]).map(path=>link(path,names[path])).join('')}</aside></div>
     ${plan}${launchReference(g.id,resourceLinks)}</article>`;
 }
 function best() {
-  return `<header class="lg-lead"><h1>Best tools for a product launch</h1><p>Pick the job that takes the most time. Use these editorial shortlists to test two options with the same input. Keep the one that gets you to a result you can approve within budget.</p>
-    <div class="lg-options">${link('/alternatives','Find alternatives')}${link('/comparisons','Compare tools')}${link('/ai-tasks','Browse all tasks')}</div></header>
+  return `<div class="lg-lead"><h1>Best tools for a product launch</h1><p>Pick the job that takes the most time. Use these editorial shortlists to test two options with the same input. Keep the one that gets you to a result you can approve within budget.</p>
+    <div class="lg-options">${link('/alternatives','Find alternatives')}${link('/comparisons','Compare tools')}${link('/ai-tasks','Browse all tasks')}</div></div>
     ${workshopLink()}
     <div class="lg-kit">${kit.map(([title,tools,trial,path])=>`<section><div><h2>${link(path,title)}</h2><strong>${e(tools)}</strong></div><p>${e(trial)}</p></section>`).join('')}</div>
     <section class="lg-band"><div><h2>Which one earned its place?</h2><p>Record the usable output, corrections, cost and review time. Save your decision as a download.</p></div>${button('/tool-trial','Open Tool Trial Lab')}</section>`;
@@ -345,8 +345,8 @@ export function workshopResults(values) {
 }
 function workshop() {
   const sample=workshopFields.map(([,n])=>n);
-  return `<article><header class="lg-lead"><h1>Launch a product photo workshop with five tools</h1>
-    <p>Can a seller give a mug a new backdrop without changing its glaze? Turn that question into a free, eight-seat online class. Build the signup path and check whether the right people show up.</p></header>
+  return `<article><div class="lg-lead"><h1>Launch a product photo workshop with five tools</h1>
+    <p>Can a seller give a mug a new backdrop without changing its glaze? Turn that question into a free, eight-seat online class. Build the signup path and check whether the right people show up.</p></div>
     <div class="lg-split"><div><ol class="lg-steps">
       <li><h2>Make one honest before-and-after.</h2>
         <p>Photograph a mug you own on a plain table. Use ${link('/tools/productshot-ai','ProductShot AI')} to stage a second scene. Try “Put the mug on a pale wooden shelf in soft window light. Keep the blue glaze, white rim and single handle unchanged.”</p>
@@ -380,7 +380,7 @@ function workshop() {
     </aside></div></article>`;
 }
 function checklist() {
-  return `<header class="lg-lead"><h1>Product launch checklist</h1><p>Use this list during a rehearsal, then check back after the first week. You can also print the page or save it as a PDF from your browser.</p></header>
+  return `<div class="lg-lead"><h1>Product launch checklist</h1><p>Use this list during a rehearsal, then check back after the first week. You can also print the page or save it as a PDF from your browser.</p></div>
     <div class="lg-split" data-lg-list><div>${checkGroups.map(([title,first,checks])=>`<fieldset><legend>${title}</legend>${checks.map((line,index)=>`<label><input type="checkbox" data-lg-check="${first+index}"><span>${e(line)}</span></label>`).join('')}</fieldset>`).join('')}</div>
     <aside><h2>Your progress</h2><div hidden data-lg-live><output aria-live="polite"></output><progress max="${totalChecks}" aria-label="Completed launch checks" value="0"></progress><p data-lg-note></p><button type="button" class="button light" data-lg-clear>Clear checks</button></div>
     ${link(base+'/demo','Plan the demo')}${link(base+'/measurement','Measure the first week')}${link('/submit','Submit a listing')}</aside></div>`;
