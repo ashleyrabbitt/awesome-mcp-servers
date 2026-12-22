@@ -59,7 +59,7 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
   // Consolidate the public www alias only. Keep private links, API calls, signed URLs and downloads intact.
   if(req.headers.host?.toLowerCase()==='www.aisuperpower.cc'&&['GET','HEAD'].includes(req.method)){
     const page=new URL(req.url,'https://aisuperpower.cc');
-    if(/^\/(?:$|(?:launch-lab|founder-launch-studio|guides|learn|directory|submit|advertise|comparisons|tools|news|ai-practice|agent-launch-planner|launches|launch-archive|where-to-launch|best|startup-opportunities|workflows|ai-tasks)(?:\/|$)|(?:robots\.txt|sitemap(?:-tools)?\.xml|index\.html)$)/.test(page.pathname)){
+    if(/^\/(?:$|(?:launch-lab|founder-launch-studio|guides|learn|directory|submit|advertise|comparisons|tools|news|ai-practice|agent-launch-planner|publishers|launches|launch-archive|where-to-launch|best|startup-opportunities|workflows|ai-tasks)(?:\/|$)|(?:robots\.txt|sitemap(?:-tools)?\.xml|index\.html)$)/.test(page.pathname)){
       const target='https://aisuperpower.cc'+page.pathname+page.search;
       res.writeHead(308,{'Location':target,'Cache-Control':'public, max-age=300'});res.end();return;
     }
@@ -106,6 +106,22 @@ export function createServer({saveSubmission,materialCall}={}){const allowSubmis
      template.replace(/(<main id="main" tabindex="-1">)[\s\S]*?(<\/main>)/,(_,start,end)=>start+body+end);
    res.writeHead(200,{...security,'Content-Type':mime['.html'],'Cache-Control':'no-cache'});
    res.end(req.method==='HEAD'?'':html);return;
+ }
+ if(status===200&&url.pathname==='/publishers'){
+   const items=process.env.SUPERPOWERS_SUPABASE_URL
+    ?await allPublishedTools('id,name:data->>name,publisher:data->>publisher,category:data->>category').catch(()=>bundledCatalog())
+    :await bundledCatalog();
+   const selected=items.find(t=>t.id===url.searchParams.get('tool'));
+   let products=items;
+   if(selected&&process.env.SUPERPOWERS_SUPABASE_URL){
+    const ids=items.filter(t=>t.publisher===selected.publisher&&/^[a-z0-9-]+$/.test(t.id)).map(t=>t.id).slice(0,100);
+    const rows=await catalogRequest('superpowers_tools?published=eq.true&select=data&id=in.('+ids.join(',')+')').catch(()=>[]);
+    if(rows.length)products=rows.map(r=>r.data);
+   }
+   const body=renderRoute(url.href,products);
+   const template=await readFile(filename,'utf8');
+   res.writeHead(200,{...security,'Content-Type':mime['.html'],'Cache-Control':'no-cache'});
+   res.end(req.method==='HEAD'?'':template.replace(/(<main id="main" tabindex="-1">)[\s\S]*?(<\/main>)/,(_,start,end)=>start+body+end));return;
  }
  const timedWorkshops=url.pathname==='/workshops';
  const timedCalendar=timedWorkshops||url.pathname==='/events'||url.pathname==='/explore-ai/events-and-conferences';

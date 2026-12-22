@@ -20,7 +20,7 @@ export function loadLaunchStats(){
 const selector='[data-launch-community],[data-launch-summary],[data-launch-moderation]';
 const mounted=new WeakSet();
 const slug=/^[a-z0-9-]{1,180}$/;
-const login='<a href="/account" target="_blank" rel="noopener">Sign in</a> in a separate tab, then return here and refresh.';
+const login='<a href="/account" target="_blank" rel="noopener">Sign in</a>, then return here and refresh.';
 const sumLine='<div class="lc-summary"><button class="lc-vote" type="button" data-lc="vote"></button><span class="lc-numbers"></span></div>';
 const message='<div class="lc-message" role="status"></div>';
 const button=(action,label)=>'<button type="button" data-lc="'+action+'">'+label+'</button>';
@@ -34,7 +34,7 @@ function updateSummary(host,stats={}){
   const plural=(n,word)=>n+' '+word+(n===1?'':'s');
   host.querySelector('.lc-numbers').textContent=[
     stats.ratings?'★ '+Number(stats.rating).toFixed(1)+' ('+stats.ratings+')':'No ratings yet',
-    plural(stats.comments||0,'comment'),plural(stats.clicks||0,'click')
+    plural(stats.comments||0,'comment'),plural(stats.clicks||0,'click')+' all time'
   ].join(' · ');
   for(const b of host.querySelectorAll('[data-lc="rate"]')){
     const value=Number(b.value);

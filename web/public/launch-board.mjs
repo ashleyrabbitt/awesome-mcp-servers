@@ -26,7 +26,8 @@ export const shiftWeek=(day,n)=>new Date(Date.parse(day)+weekMs*n).toISOString()
 export const shortDate=day=>new Date(day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
 export function range(day){
  const end=new Date(Date.parse(day)+6*86400000);
- return shortDate(day)+' – '+shortDate(end)+', '+end.getUTCFullYear();
+ const year=new Date(day).getUTCFullYear();
+ return shortDate(day)+(year===end.getUTCFullYear()?'':', '+year)+' – '+shortDate(end)+', '+end.getUTCFullYear();
 }
 const first='2026-12-21';
 const opening=['formsubmit','unicorn-platform','listingbott','enlyo','ikata','productshot-ai','skipcalls','crispforms','zoinvoice','therefor'];
@@ -73,7 +74,7 @@ export function launchRows(items,state={},stats,month){
  const scores=new Map((stats||[]).map(r=>[r.tool_id,r]));
  return items.map((t,i)=>{
    const r=scores.get(t.id);
-   const metric=month?'<strong class="lb-clicks">'+Number(r?.[month]||0).toLocaleString('en-US')+' visits</strong>':'';
+   const metric=month?'<strong class="lb-clicks">'+Number(r?.[month]||0).toLocaleString('en-US')+(month==='this_month'?' clicks this month':' clicks last month')+'</strong>':'';
    const name=t.referenceOnly?e(t.name):link('/tools/'+t.id,t.name);
    return `<article class="lb-row">
     <div class="lb-icon">${month?'<span>#'+(i+1)+'</span>':productSymbol(t)}</div>
@@ -120,7 +121,7 @@ export function boardContent(path,items,state={},options={}){
    const month=path.includes('last')?'last_month':'this_month';
    if(!stats)return failed?'<p role="alert">We couldn’t load visit counts. <button data-lb-retry>Retry</button></p>':'<p role="status">Loading recorded visits…</p>';
    const rows=monthRanking(items,stats,month);
-   return rows.length?'<p class="lb-note">Showing '+Math.min(rows.length,limit)+' of '+rows.length+' tools with recorded visits. Totals reflect tracked clicks, not unique people.</p>'+launchRows(rows.slice(0,limit),state,stats,month)+more(rows,limit):'<p>No recorded visits for this month yet.</p>';
+   return rows.length?'<p class="lb-note">Showing '+Math.min(rows.length,limit)+' of '+rows.length+' tools with recorded visits. One visitor can generate multiple clicks.</p>'+launchRows(rows.slice(0,limit),state,stats,month)+more(rows,limit):'<p>No recorded visits for this month yet.</p>';
  }
  const archive=path==='/launch-archive',selected=archive&&all.has(week)?week:live;
  const scores=new Map((stats||[]).map(r=>[r.tool_id,r.votes]));
@@ -150,6 +151,6 @@ export function launchBoard(url,items,state={},options={}){
  <a class="button" href="/submit">Submit your tool</a>
  <a href="/where-to-launch">Where to launch</a><a href="/where-to-launch/checklist">Launch checklist</a><a href="/founder-launch-studio">Demo script builder</a>
  <a href="/maker">Maker Desk</a><a href="/advertise">Sponsor a placement</a><a href="/advertise?offer=spotlight#request">Request a 30-day spotlight</a>
- <h2>Pick your next tool</h2><a href="/best">Best tools by task</a><a href="/alternatives">Find alternatives</a><a href="/comparisons">Head-to-head comparisons</a><a href="/directory">Browse the directory</a>
+ <h2>Pick your next tool</h2><a href="/best">Best tools by task</a><a href="/alternatives">Find alternatives</a><a href="/comparisons">Head-to-head comparisons</a><a href="/directory">Browse the directory</a><a href="/publishers">Browse publishers</a>
  <div id="business-promotions"></div></aside></div></div>`;
 }

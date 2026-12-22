@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {launchGuideRoutes,launchGuidePage,launchGuideMeta} from '../public/launch-guides.mjs';
+import {launchGuideRoutes,launchGuidePage,launchGuideMeta,workshopResults} from '../public/launch-guides.mjs';
 import {taskRoutes} from '../public/task-guides/tasks.mjs';
 import {comparisons} from '../public/power-path.mjs';
 
 test('launch resources render complete standalone pages with unique metadata',()=>{
   const titles = new Set();
   const descriptions = new Set();
-  assert.equal(launchGuideRoutes.length,18);
+  assert.equal(launchGuideRoutes.length,19);
   for(const path of launchGuideRoutes){
     const html=launchGuidePage(path);
     const {title,description}=launchGuideMeta(path);
@@ -58,4 +58,21 @@ test('community guidance acknowledges platform restrictions and links to primary
   assert.match(hn,/news\.ycombinator\.com\/newsguidelines/);
   assert.match(launchGuidePage('/where-to-launch/product-hunt'),/prohibits soliciting/);
   assert.match(launchGuidePage('/where-to-launch/reddit'),/support\.reddithelp\.com/);
+});
+
+test('worked example uses five publishable launch products and both discovery paths',async()=>{
+  const {launchAdditions}=await import('../public/launch-products.mjs');
+  const path='/where-to-launch/product-photo-workshop';
+  const html=launchGuidePage(path);
+  const slugs=[...html.matchAll(/href="\/tools\/([a-z0-9-]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(slugs).size,5);
+  for(const id of slugs)assert.ok(launchAdditions.some(t=>t.id===id),id);
+  for(const page of ['/best','/where-to-launch'])assert.ok(launchGuidePage(page).includes('href="'+path+'"'));
+  assert.match(html,/fictional launch/);
+});
+test('workshop calculations reject inconsistent inputs and handle empty cohorts',()=>{
+  assert.equal(workshopResults([60,12,8,6]),'Request rate 20% · Attendance among confirmed guests 75% · Visitors who attended 10%');
+  assert.match(workshopResults([0,0,0,0]),/unavailable/);
+  assert.match(workshopResults([10,11,5,4]),/at most/);
+  for(const bad of [NaN,-1,1.5,Infinity,'1'])assert.match(workshopResults([10,4,3,bad]),/whole numbers/);
 });

@@ -6,10 +6,11 @@ export async function handleLaunch(request,{env,fetcher=fetch}={}){
   if(!site||site.length<32)return reply({error:'Unauthorized'},401);
   try{
     const {action,data={},session=''}=await request.json();
-    if(!['stats','detail','queue','moderate','vote','rate','comment'].includes(action))return reply({error:'Unknown request'},400);
+    const sponsor=['sponsors','sponsor-desk','schedule'].includes(action);
+    if(!sponsor&&!['stats','detail','queue','moderate','vote','rate','comment'].includes(action))return reply({error:'Unknown request'},400);
     const key=env('SUPABASE_SERVICE_ROLE_KEY');
     // The RPC checks the configured site digest, active account and admin role in the same transaction.
-    const r=await fetcher(env('SUPABASE_URL')+'/rest/v1/rpc/superpowers_launch_api',{
+    const r=await fetcher(env('SUPABASE_URL')+'/rest/v1/rpc/'+(sponsor?'superpowers_sponsor_api':'superpowers_launch_api'),{
       method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
       body:JSON.stringify({p_site:await hash(site),p_session:/^[a-f0-9]{64}$/.test(session)?await hash(session):null,p_action:action,p_data:data}),
       signal:AbortSignal.timeout(8500)

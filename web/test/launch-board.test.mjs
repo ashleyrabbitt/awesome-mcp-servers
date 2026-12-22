@@ -51,3 +51,25 @@ test('launch hub, archives, collection and guides render through the main router
  assert.match(launchBoard('/launches',launchProducts,{}, {now:'2026-12-22'}),/href="\/tools\/formsubmit"/);
  assert.match(launchBoard('/launch-archive?week=bad',launchProducts,{}, {now:'2026-12-22'}),/Dec 21/);
 });
+
+import {publisherPage,byline} from '../public/publishers.mjs';
+import {rotation} from '../public/business.mjs';
+test('publishers use public labels and never take identities from contact records',()=>{
+ const data=[{id:'example',name:'Calculator',publisher:'Photo Studio',category:'Marketing',contact_email:'name@example.org'},
+  {id:'demo',name:'Demo',publisher:'Photo Studio',category:'Video'},
+  {id:'x',publisher:'test@example.org',name:'Private profile'}];
+ assert.equal(byline(data[2]),'');
+ const profile=publisherPage('/publishers?tool=example',data);
+ assert.match(profile,/2 listed products/);
+ assert.doesNotMatch(profile,/example.org|Private profile/);
+ assert.match(publisherPage('/publishers?q=calculator',data),/1 matching publishers/);
+ assert.match(renderRoute('/publishers',data),/Find a publisher/);
+});
+test('ad placement order rotates and expired, duplicate, unknown and discontinued records stay out',()=>{
+ const items=[{id:'a'},{id:'b'},{id:'c',availability:'discontinued'},{id:'d'}];
+ const weekly=[{tool_id:'a'},{tool_id:'unknown'}];
+ const monthly=[{tool_id:'a'},{tool_id:'b'},{tool_id:'c'},{tool_id:'d',ends_at:'1970-01-01T00:00:00Z'}];
+ assert.deepEqual(rotation(weekly,monthly,items,0).map(t=>t.tool_id),['a','b']);
+ assert.deepEqual(rotation(weekly,monthly,items,60000).map(t=>t.tool_id),['b','a']);
+ assert.deepEqual(rotation([],[],items,0),[]);
+});

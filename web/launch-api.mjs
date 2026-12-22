@@ -4,8 +4,8 @@ const fail=(error,status)=>reply({error},status);
 export async function launchRequest(req,{base=process.env.SUPERPOWERS_SUPABASE_URL,key=process.env.SUPERPOWERS_BUSINESS_KEY,fetcher=fetch}={}){
   try{
     const url=new URL(req.url,'https://aisuperpower.cc'),action=url.pathname.slice(prefix.length);
-    if(!url.pathname.startsWith(prefix)||!['stats','detail','queue','vote','rate','comment','moderate'].includes(action))return fail('Not found',404);
-    const read=['stats','detail','queue'].includes(action);
+    if(!url.pathname.startsWith(prefix)||!['sponsors','sponsor-desk','schedule','stats','detail','queue','vote','rate','comment','moderate'].includes(action))return fail('Not found',404);
+    const read=['sponsors','sponsor-desk','stats','detail','queue'].includes(action);
     if(req.method!==(read?'GET':'POST'))return fail('Method not allowed',405);
     const session=(req.headers.cookie||'').match(/(?:^|;\s*)sp_session=([a-f0-9]{64})(?:;|$)/)?.[1]||'';
     let data={};
@@ -28,7 +28,7 @@ export async function launchRequest(req,{base=process.env.SUPERPOWERS_SUPABASE_U
       if(!data||typeof data!=='object'||Array.isArray(data))return fail('Invalid request',400);
     }
     if(['detail','vote','rate','comment'].includes(action)&&!(typeof data.tool_id==='string'&&/^[a-z0-9-]{1,180}$/.test(data.tool_id)))return fail('Invalid tool',400);
-    if(action==='moderate'&&!(typeof data.id==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(data.id)))return fail('Invalid comment',400);
+    if(['moderate','schedule'].includes(action)&&!(typeof data.id==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(data.id)))return fail('Invalid comment',400);
     if(action==='comment'&&typeof data.body!=='string')return fail('Enter a comment',400);
     if(!base||!key)return fail('Community access is unavailable.',503);
     const r=await fetcher(base+'/functions/v1/superpowers-launch',{

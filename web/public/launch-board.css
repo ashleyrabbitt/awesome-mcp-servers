@@ -67,3 +67,13 @@
 [data-lb-spotlight] a:hover{text-decoration:underline}
 .lb-aside #business-promotions .business-grid .kit-card{margin-block:8px;min-width:0}
 .lb-aside #business-promotions :is(a,p){overflow-wrap:anywhere;white-space:normal}
+.lb-board .lb-head{border-bottom:none}
+.lb-actions .lb-clicks{display:block;max-width:160px;font-variant-numeric:tabular-nums}
+.lb-publishers .lb-controls{max-width:630px;grid-template-columns:1fr auto;align-items:end}
+.lb-publisher-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:36px;margin:16px 0 32px}
+.lb-publisher-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line);padding:18px 0;gap:6px 12px;overflow-wrap:anywhere}
+.lb-publisher-list a:hover strong,.detail-copy .eyebrow a{text-decoration:underline;text-underline-offset:4px}
+.lb-publisher-list strong{font-size:18px}
+.lb-publisher-list span,.lb-publisher-list small{font-size:14px;color:var(--muted)}
+.lb-publisher-list small{grid-column:1/-1}
+@media(max-width:560px){.lb-publishers .lb-controls{grid-template-columns:1fr}}

@@ -252,7 +252,9 @@ const kit = [
   ['Learn from feedback','Chattermill, Thematic, Canny and Enterpret','Give each tool the same notes. Can you trace a suggested fix to the relevant customer comment?','/ai-tasks/categorize-customer-feedback'],
   ['Report the result','LivelyChart, Graphy, ChartPixel and Infogram','Build a chart comparing visits with completed tasks. Check the denominator behind each percentage.','/ai-tasks/turn-a-spreadsheet-into-a-chart']
 ];
+const workshopPath=base+'/product-photo-workshop';
 const pages = new Map([
+  [workshopPath,{title:'Launch a product photo workshop with five tools',description:'Build a sample photo, signup form, landing page and social invitation. Use the calculator to measure signups and attendance for a small online workshop.'}],
   [base,{title:'Where to launch your product',description:'Find a launch channel for your audience. Get practical guides for AI tools, mobile apps, developer products and more, plus a free launch checklist.'}],
   [base+'/checklist',{title:'Product launch checklist',description:'Track 13 checks from first demo through launch week. Test the public experience, prepare your listing and follow up on early feedback.'}],
   ['/best',{title:'Best tools for a product launch',description:'Compare tools for building, testing and promoting a product. Use the same task to judge each option and find alternatives to your current setup.'}],
@@ -272,9 +274,11 @@ const names = {
 const link = (href,label) => '<a href="'+e(href)+'">'+e(label)+'</a>';
 const button = (href,label) => '<a class="button" href="'+e(href)+'">'+e(label)+'</a>';
 const kitNav = () => `<nav class="lg-nav" aria-label="Launch resources">${link('/launches','Explore launches')}${link(base,'Where to launch')}${link(base+'/checklist','Launch checklist')}${link('/best','Best tools')}${link('/launch-lab','Launch Lab')}${link('/submit','Submit a tool')}</nav>`;
+const workshopLink=()=>`<p class="lg-project-link">Try a complete project. ${link(workshopPath,'Launch a product photo workshop with five tools')}</p>`;
 function hub() {
   return `<div class="lg-intro"><div><h1>Where to launch your product</h1><p>Who can tell you if it works? Start with the people who already do the task. Choose a guide below to plan their first visit.</p></div>
     <aside><h2>Ready to go live?</h2><p>Run ${totalChecks} checks before, during and after launch.</p>${button(base+'/checklist','Open the checklist')}</aside></div>
+    ${workshopLink()}
     <div class="lg-index">${[['Product','What are you building?'],['Channel','Where will you share it?'],['Timing','What comes next?']].map(([group,title])=>
       `<section><h2>${title}</h2><ul>${guides.filter(g=>g.group===group).map(g=>`<li>${link(base+'/'+g.id,g.name)}</li>`).join('')}</ul></section>`
     ).join('')}</div>
@@ -291,8 +295,53 @@ function guide(g) {
 function best() {
   return `<header class="lg-lead"><h1>Best tools for a product launch</h1><p>Pick the job that takes the most time. Use these editorial shortlists to test two options with the same input. Keep the one that gets you to a result you can approve within budget.</p>
     <div class="lg-options">${link('/alternatives','Find alternatives')}${link('/comparisons','Compare tools')}${link('/ai-tasks','Browse all tasks')}</div></header>
+    ${workshopLink()}
     <div class="lg-kit">${kit.map(([title,tools,trial,path])=>`<section><div><h2>${link(path,title)}</h2><strong>${e(tools)}</strong></div><p>${e(trial)}</p></section>`).join('')}</div>
     <section class="lg-band"><div><h2>Which one earned its place?</h2><p>Record the usable output, corrections, cost and review time. Save your decision as a download.</p></div>${button('/tool-trial','Open Tool Trial Lab')}</section>`;
+}
+const workshopFields=[['Unique page visitors',60],['Unique requests',12],['Confirmed seats',8],['Attendees',6]];
+export function workshopResults(values) {
+  if(values.length!==4 || values.some(v=>!Number.isSafeInteger(v)||v<0))return 'Enter four whole numbers of zero or more.';
+  const [visitors,requests,confirmed,attendees]=values;
+  if(requests>visitors || confirmed>requests || attendees>confirmed)return 'Use one group for all four counts. Each step can have at most as many people as the step before it.';
+  const rate=(n,total)=>total?Number((n*100/total).toFixed(1))+'%':'unavailable';
+  return 'Request rate '+rate(requests,visitors)+' · Attendance among confirmed guests '+rate(attendees,confirmed)+' · Visitors who attended '+rate(attendees,visitors);
+}
+function workshop() {
+  const sample=workshopFields.map(([,n])=>n);
+  return `<article><header class="lg-lead"><h1>Launch a product photo workshop with five tools</h1>
+    <p>Can a seller give a mug a new backdrop without changing its glaze? Turn that question into a free, eight-seat online class. Build the signup path and check whether the right people show up.</p></header>
+    <div class="lg-split"><div><ol class="lg-steps">
+      <li><h2>Make one honest before-and-after.</h2>
+        <p>Photograph a mug you own on a plain table. Use ${link('/tools/productshot-ai','ProductShot AI')} to stage a second scene. Try “Put the mug on a pale wooden shelf in soft window light. Keep the blue glaze, white rim and single handle unchanged.”</p>
+        <p>Place the original and generated image side by side. Zoom in on the rim and handle. Reject any change to the actual product. Label the new backdrop as AI-generated. If the glaze changes, save that version as a teaching example of what to reject.</p></li>
+      <li><h2>Invite requests without overbooking.</h2>
+        <p>In ${link('/tools/crispforms','CrispForms')}, ask for an email for workshop updates and one optional question about the item the guest sells. End with “Request received. Check your inbox for a seat or waitlist update.” Keep a private roster and send confirmations manually to the first eight distinct eligible requests.</p>
+        <p>Use ${link('/tools/unicorn-platform','Unicorn Platform')} to create one page. Put the two images above the date, time zone, price and “Request a seat” link. Point the button to the form. Tell people what to bring, when to expect a reply and how to cancel.</p>
+        <p><strong>Test the handoff.</strong> Use your own test inbox and submit twice. Count the duplicate once. Rehearse a ninth request against a full sample roster. Verify that the ninth person gets a waitlist message and no meeting link. Clear test entries before going live.</p></li>
+      <li><h2>Check the invitation on a phone.</h2>
+        <p>Make a simple flyer using the approved images, schedule and signup instruction. Try ${link('/tools/freyavideo','FreyaVideo')} to animate the background. Pause the clip at the start, middle and end. Use the still flyer if the date changes or the product distorts. Repeat the details in the caption for people who skip the clip.</p>
+        <p>Put “Free product photo workshop” first on your ${link('/tools/litap','Litap')} profile and link it to the landing page. Open that profile signed out, follow the link and finish the form on a phone. Replace the link when registration closes.</p></li>
+    </ol>
+    <section class="lg-source"><h2>What to measure</h2>
+      <p>Suppose 60 people visit the page and 15 requests arrive, including three duplicates. That leaves 12 unique requests. Confirm eight, waitlist four and record six attendees. The request rate is 12 ÷ 60, or 20%. Attendance among confirmed guests is 6 ÷ 8, or 75%.</p>
+      <p>Use counts for the same group and time period. Count landing-page visitors once each. A tap on a profile link alone does not establish a visit.</p>
+      <div class="lg-workshop" data-lg-workshop>
+        <fieldset><legend>Try your own numbers</legend>${workshopFields.map(([label,n])=>`<label>${label}<input type="number" inputmode="numeric" min="0" step="1" required value="${n}"></label>`).join('')}</fieldset>
+        <output aria-live="polite">${workshopResults(sample)}</output>
+        <p>Use counts only. This calculation runs in your browser.</p>
+      </div>
+      <p>In this example four people are waiting and two confirmed places go unused. Try a reminder with an easy cancellation link so you can offer released places to the waitlist. Compare attendance at the next class.</p>
+    </section></div>
+    <aside><h2>Try this example</h2>
+      <p>This is a fictional launch plan. The product links lead to directory profiles. Check current plan limits and file permissions before using each service. Move the files and links between tools yourself.</p>
+      <h2>Sample invitation</h2>
+      <p>For someone who asked about a class, adapt this note and replace the date and link.</p>
+      <blockquote>Hi Jo, you asked how to brighten a product shot without changing the color buyers see. On February 10, 2027, from noon to 12:30 p.m. Eastern, we’ll test two backdrops on one blue mug and check the glaze together. Bring a photo you own or use my sample. It’s free, with eight places. Request a seat at [workshop link]. I’ll reply within a day.</blockquote>
+      <h2>Protect the guest list</h2>
+      <p>Keep addresses and meeting links out of public pages, image tools and social posts. Tell guests who can access the roster and when you will delete it. Ask separately before sending marketing emails.</p>
+      ${button(base+'/checklist','Run the launch checklist')}${link(base+'/measurement','Compare referral sources')}
+    </aside></div></article>`;
 }
 function checklist() {
   let number=0;
@@ -304,7 +353,7 @@ function checklist() {
 export function launchGuidePage(path) {
   const g = pages.get(path);
   if(!g)return '';
-  const body = path===base ? hub() : path==='/best' ? best() : g.id ? guide(g) : checklist();
+  const body = path===base ? hub() : path==='/best' ? best() : path===workshopPath ? workshop() : g.id ? guide(g) : checklist();
   return `<div class="wrap launch-guides">${kitNav()}${body}</div>`;
 }
 
@@ -342,6 +391,10 @@ function enhanceChecklist(){
   list.querySelector('[data-lg-live]').hidden=false;
 }
 if(typeof document!=='undefined' && document.addEventListener){
+  document.addEventListener('input',event=>{
+    const box=event.target.closest?.('[data-lg-workshop]');
+    if(box)box.querySelector('output').textContent=workshopResults([...box.querySelectorAll('input')].map(el=>el.valueAsNumber));
+  });
   document.addEventListener('site:navigate',enhanceChecklist);
   document.addEventListener('DOMContentLoaded',enhanceChecklist);
 }
