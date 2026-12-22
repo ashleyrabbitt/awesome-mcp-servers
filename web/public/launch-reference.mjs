@@ -99,7 +99,7 @@ function kitRows(id){
 }
 function examples(){
   const sets=[
-    ['Research a directory',[['Best Launch Directories','best-launch-directories'],['DirectoryHunter','directoryhunter'],['Listingbott','listingbott']],'Compare destinations and review any proposed submission list before paying.'],
+    ['Research a directory',[['Best Launch Directories','best-launch-directories'],['DirectoryHunter (access unconfirmed)','directoryhunter'],['Listingbott','listingbott']],'Compare destinations and review any proposed submission list before paying.'],
     ['Find a smaller audience',[['LiftOff Directory','liftoff-directory'],['IndieTool','indietool'],['AstroDir','astrodir']],'Explore a general launch board, an independent app directory or a niche collection for astrology tools.'],
     ['Run a small launch',[['FormSubmit','formsubmit'],['Litap','litap'],['ZoInvoice','zoinvoice']],'Collect pilot requests, share one page of links and prepare an invoice for a paid test.']
   ];

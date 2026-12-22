@@ -1,3 +1,4 @@
+import {channels,launchTools} from './launch-channels.mjs';
 // Public discovery profiles. Each source is the publisher's own site or guidance.
 // No launch date, ranking, endorsement or usage figures are implied by inclusion.
 const records = [
@@ -67,7 +68,7 @@ const records = [
     'Preview a welcome email on desktop and mobile and test its demo link with your own address.'],
   ['directoryhunter','DirectoryHunter','Research','https://directoryhunter.com/',
     'https://directoryhunter.com/',
-    'Find specialist directories and launch platforms for a product and compare their listed submission terms.',
+    'DirectoryHunter catalogs specialist directories and launch platforms. Its website did not respond during our December 22 check. Try Best Launch Directories while access is uncertain.',
     'Shortlist two directories for your niche and confirm the current fee and link policy on each submission page.']
 ];
 
@@ -80,6 +81,17 @@ const audiences = {
   'Social Media':['Marketers','Creators']
 };
 
+const keys={'product-hunt':'hunt','show-hn':'hn','indie-hackers':'indie','launching-next':'next'};
+function planDetails(id){
+  if(id==='directoryhunter')return {availability:'unverified',status:'Website reachability unconfirmed'};
+  const entry=[...channels,...launchTools].find(c=>c.id===(keys[id]||id));
+  if(!entry||entry.access==='check')return {};
+  const free=['show-hn','peerlist','product-hunt','reddit'].includes(id);
+  const paid=['plausible','betalist'].includes(id);
+  return {pricing:entry.cost,pricing_source:entry.source||entry.url,pricing_checked_at:'2026-12-22',
+    pricing_model:paid?'Paid':free?'Free':'Freemium',...(id==='plausible'?{trial_available:true}:{})};
+}
+
 export const launchResources=records.map(([id,name,category,url,sourceUrl,description,firstTry],i)=>({
   id,name,publisher:({'show-hn':'Hacker News',peerlist:'Peerlist',plausible:'Plausible'})[id]||name,
   category,type:'Workflow tools',url,sourceUrl,description,firstTry,roles:[...audiences[category]],
@@ -87,5 +99,5 @@ export const launchResources=records.map(([id,name,category,url,sourceUrl,descri
   level:'Guided setup',hosting:'Web',
   permissions:'Review account access and publication settings. Use sample data and check for charges before submitting or sharing.',
   status:'Publisher information reviewed',tested:false,date:'2026-12-22',
-  pricing_model:'Unknown',directory_added_at:'2026-12-22',directory_updated_at:'2026-12-22'
+  pricing_model:'Unknown',...planDetails(id),directory_added_at:'2026-12-22',directory_updated_at:'2026-12-22'
 }));

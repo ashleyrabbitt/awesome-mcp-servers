@@ -114,3 +114,21 @@ test('the finder provides verifiable profiles and an offline list with no duplic
   assert.match(plan,/news.ycombinator.com\/submit/);
   assert.doesNotMatch(plan,/nope|undefined|BetaList/);
 });
+
+test('launch profiles show practical first steps, pricing sources and an alternative for the unreachable site',async()=>{
+  const {launchResources}=await import('../public/launch-resources.mjs');
+  const {detail}=await import('../public/views.mjs');
+  assert.equal(launchResources.length,17);
+  for(const entry of launchResources){
+    const html=detail(entry,launchResources);
+    assert.match(html,/Try this first/);
+    assert.match(html,/Compare launch options and make a plan/);
+    if(entry.id==='directoryhunter'){
+      assert.match(html,/Try Best Launch Directories/);
+      assert.doesNotMatch(html,/href="\/go\/directoryhunter"/);
+    }else if(entry.id!=='indie-hackers'){
+      assert.ok(entry.pricing&&entry.pricing_source.startsWith('https://'),entry.id);
+      assert.ok(html.includes(entry.pricing_source));
+    }
+  }
+});
