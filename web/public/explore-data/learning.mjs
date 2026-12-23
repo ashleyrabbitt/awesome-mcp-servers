@@ -1,4 +1,96 @@
 export const learningPicks = [
+    {
+    "group": "events",
+    "id": "wacv-2027",
+    "title": "WACV 2027",
+    "date": "2027-01-04",
+    "endDate": "2027-01-08",
+    "expires": "2027-01-09T05:00:00+00:00",
+    "timezone": "America/New_York",
+    "format": "In person · Disney Springs, Florida",
+    "audience": "Applied computer vision",
+    "cost": "See organizer for registration and current rates",
+    "tags": [
+      "Conference",
+      "Disney Springs, Florida",
+      "Applied computer vision"
+    ],
+    "description": "Workshops open January 4–5. The main Winter Conference on Applications of Computer Vision runs January 6–8.",
+    "tryThis": "Pick a vision paper in your industry. Write down its test dataset and the image conditions it leaves out.",
+    "url": "https://wacv.thecvf.com/Conferences/2027/Dates",
+    "sourceUrl": "https://wacv.thecvf.com/Conferences/2027/Dates",
+    "sourceLabel": "Computer Vision Foundation",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "events",
+    "id": "iclr-2027",
+    "title": "ICLR 2027",
+    "date": "2027-04-26",
+    "endDate": "2027-04-30",
+    "expires": "2027-05-01T07:00:00+00:00",
+    "timezone": "America/Los_Angeles",
+    "format": "In person · California, United States",
+    "audience": "Machine learning research",
+    "cost": "See organizer for registration and current rates",
+    "tags": [
+      "Conference",
+      "California, United States",
+      "Machine learning research"
+    ],
+    "description": "The International Conference on Learning Representations brings researchers together to discuss how models learn representations from data.",
+    "tryThis": "Choose a representation-learning paper and find its baseline. Record which comparison would convince you to try the method.",
+    "url": "https://iclr.cc/Conferences/2027",
+    "sourceUrl": "https://iclr.cc/Conferences/2027",
+    "sourceLabel": "ICLR",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "events",
+    "id": "cvpr-2027",
+    "title": "CVPR 2027",
+    "date": "2027-06-20",
+    "endDate": "2027-06-24",
+    "expires": "2027-06-25T07:00:00+00:00",
+    "timezone": "America/Los_Angeles",
+    "format": "In person · Seattle, Washington",
+    "audience": "Computer vision researchers and engineers",
+    "cost": "See organizer for registration and current rates",
+    "tags": [
+      "Conference",
+      "Seattle, Washington",
+      "Computer vision researchers and engineers"
+    ],
+    "description": "CVPR opens with workshops and tutorials on June 20–21, followed by the main computer vision and pattern recognition conference.",
+    "tryThis": "Bring a small set of images your model misclassifies. Look for a paper that evaluates a similar failure and record how the authors measure it.",
+    "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
+    "sourceUrl": "https://cvpr.thecvf.com/Conferences/2027/Dates",
+    "sourceLabel": "Computer Vision Foundation",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "events",
+    "id": "acl-2027",
+    "title": "ACL 2027",
+    "date": "2027-08-17",
+    "endDate": "2027-08-22",
+    "expires": "2027-08-22T15:00:00+00:00",
+    "timezone": "Asia/Tokyo",
+    "format": "In person · Kyoto, Japan",
+    "audience": "Natural language processing researchers and evaluators",
+    "cost": "See organizer for registration and current rates",
+    "tags": [
+      "Conference",
+      "Kyoto, Japan",
+      "Natural language processing researchers and evaluators"
+    ],
+    "description": "ACL lists tutorials on August 17, workshops August 18–19 and the main computational linguistics conference August 20–22.",
+    "tryThis": "Choose a language technology evaluation. Compare the languages in the benchmark with the languages your users actually write.",
+    "url": "https://2027.aclweb.org/",
+    "sourceUrl": "https://2027.aclweb.org/",
+    "sourceLabel": "Association for Computational Linguistics",
+    "checked": "2026-12-23"
+  },
   {
     group: "events",
     title: "AI Dev NYC",

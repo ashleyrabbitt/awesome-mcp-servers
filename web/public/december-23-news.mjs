@@ -1,5 +1,47 @@
 export const december23News = [
   {
+    "id": "aws-quick-harvey-contract-source-check",
+    "topic": "Industry",
+    "art": "review",
+    "title": "AWS and Harvey show how legal teams can check a contract answer against the agreement",
+    "description": "An AWS walkthrough connects a workplace question with Harvey. Try it on a fictional renewal clause and check the quoted passage.",
+    "summary": "AWS published a walkthrough for using AWS Quick and Harvey in an in-house legal workflow. Its example links a business question with legal source material. That handoff gives a reviewer something concrete to check before a contract answer travels to another team.",
+    "takeaway": "A renewal summary is useful when the reviewer can locate the controlling clause, its exceptions and the document version.",
+    "action": "Use a fictional agreement and a later amendment that changes the notice period. Ask for the deadline, the exact clause and which version governs. Compare the answer with both documents.",
+    "caveat": "This is a vendor walkthrough. Access depends on workspace configuration and permissions. The example here is an independent practice task.",
+    "sourceTitle": "AWS Machine Learning Blog · Build agentic workflows for in-house legal teams with AWS Quick and Harvey",
+    "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/",
+    "next": [
+      "/tool-trial",
+      "Compare two answers against the same agreement"
+    ],
+    "date": "2026-12-22",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "publisher": "Amazon Web Services"
+  },
+  {
+    "id": "aws-agentcore-evaluator-migration-score-check",
+    "topic": "Agents",
+    "art": "data",
+    "title": "AWS introduces a way to move custom evaluators to AgentCore. Do the same examples still pass?",
+    "description": "AWS published an evaluator migration skill. Run your original checks and their replacements on identical examples to see which judgments change.",
+    "summary": "AWS introduced a skill for moving custom evaluators to Amazon Bedrock AgentCore. The walkthrough identifies the existing evaluation logic, maps it to an appropriate evaluator and validates the migrated implementation against the original. A migration can change the decisions a release check makes even when the overall score looks familiar.",
+    "takeaway": "Two evaluators can return the same average and disagree about exactly which answers are good enough to ship.",
+    "action": "Run both evaluators on the same saved answers. Mark every pass-to-fail and fail-to-pass change. Have a reviewer inspect a case in each direction and document which decision should stand.",
+    "caveat": "The workflow and supported mappings come from AWS documentation. The article does not establish score equivalence for your evaluation dataset.",
+    "sourceTitle": "AWS Machine Learning Blog · Introducing the migrating-evaluators-to-agentcore skill",
+    "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+    "next": [
+      "/tool-trial",
+      "Record each changed judgment"
+    ],
+    "date": "2026-12-22",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "publisher": "Amazon Web Services"
+  },
+  {
     id:'openai-financial-services-source-review-check',
     date:'2026-12-22',
     datePublished:'2026-12-23',
