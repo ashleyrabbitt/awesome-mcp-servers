@@ -315,7 +315,8 @@ function hub() {
     ).join('')}</div>
     ${launchFinder()}
     <section class="lg-band"><div><h2>Start with one short demo</h2><p>Turn a customer question into five shots and a launch email in Founder Launch Studio.</p></div>${button('/founder-launch-studio','Write a free script')}</section>
-    <div class="lg-example-link">${workshopLink()}</div>`;
+    <div class="lg-example-link">${workshopLink()}</div>
+    <section class="lg-example-link"><h2>Can a buyer see the result you promise?</h2><p>Show the input, the result and one limitation. The Maker Launch Evidence Kit includes editable listings, a demo storyboard and a workbook to track first use. Purchasing has no effect on directory acceptance or ranking.</p><p>${link('https://wealthexperiment.live/kits/maker-launch-evidence/?utm_source=aisuperpower&utm_medium=referral&utm_campaign=fieldkits','Preview the Maker Launch Evidence Kit · $29 once →')}</p></section>`;
 }
 
 function guide(g) {
@@ -383,7 +384,8 @@ function checklist() {
   return `<div class="lg-lead"><h1>Product launch checklist</h1><p>Use this list during a rehearsal, then check back after the first week. You can also print the page or save it as a PDF from your browser.</p></div>
     <div class="lg-split" data-lg-list><div>${checkGroups.map(([title,first,checks])=>`<fieldset><legend>${title}</legend>${checks.map((line,index)=>`<label><input type="checkbox" data-lg-check="${first+index}"><span>${e(line)}</span></label>`).join('')}</fieldset>`).join('')}</div>
     <aside><h2>Your progress</h2><div hidden data-lg-live><output aria-live="polite"></output><progress max="${totalChecks}" aria-label="Completed launch checks" value="0"></progress><p data-lg-note></p><button type="button" class="button light" data-lg-clear>Clear checks</button></div>
-    ${link(base+'/demo','Plan the demo')}${link(base+'/measurement','Measure the first week')}${link('/submit','Submit a listing')}</aside></div>`;
+    ${link(base+'/demo','Plan the demo')}${link(base+'/measurement','Measure the first week')}${link('/submit','Submit a listing')}</aside></div>
+    <p class="lg-project-link">Want a worked example for your launch? ${link('https://wealthexperiment.live/kits/maker-launch-evidence/?utm_source=aisuperpower&utm_medium=referral&utm_campaign=fieldkits','Preview the Maker Launch Evidence Kit · $29 one-time download')} for a listing template, claim audit and demo storyboard.</p>`;
 }
 export function launchGuidePage(path) {
   const g = pages.get(path);
