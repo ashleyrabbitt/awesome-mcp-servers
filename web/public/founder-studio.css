@@ -69,6 +69,7 @@
 #submission-status a:not(.button){text-decoration:underline;text-underline-offset:3px}
 #submission-status .receipt-options{padding-top:20px;border-top:1px solid #cad7cb;margin-top:22px}
 .receipt-options article{background:white;border:1px solid #cad7cb;border-radius:16px;padding:18px;margin-top:12px}
+.receipt-featured{background:#f4f7f2}
 .receipt-options h4{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;justify-content:space-between;font-size:22px}
 .receipt-options h4 strong{font-size:23px;color:#125a44}
 .receipt-example{display:grid;gap:6px;margin-bottom:14px;background:#e9f2e9;border-radius:10px;padding:14px;font-size:15px}

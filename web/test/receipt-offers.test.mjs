@@ -11,7 +11,8 @@ test('the receipt always puts confirmation and support before optional copy and 
  assert.match(html,/Get free support/);
  assert.match(html,/free demo script/);
  assert.ok(html.indexOf('Get free support')<html.indexOf('data-receipt-offer'));
- assert.doesNotMatch(html,/offer=featured|stripe\.com|<fake>/i);
+ assert.doesNotMatch(html,/stripe\.com|<fake>/i);
+ assert.match(html,/offer=featured/);
  for(const [offer,amount] of [['listing-copy','$99'],['sponsored-demo','$249']]){
   const url=new URL(html.match(new RegExp('href="([^"]+)" data-receipt-offer="'+offer+'"'))[1].replaceAll('&amp;','&'),'https://aisuperpower.cc');
   assert.equal(url.hash,'#request');
