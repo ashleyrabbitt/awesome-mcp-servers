@@ -1,8 +1,9 @@
 import {browserMeasurementAllowed} from './task-metrics.mjs';
 import {escapeHTML as e} from './catalog.mjs';
 import {studioReceipt} from './founder-studio.mjs';
+import {featuredPlacementReceipt} from './featured-placement.mjs';
 
-const options = ['listing-copy','sponsored-demo'];
+const options = ['listing-copy','sponsored-demo','featured'];
 export function listingReceipt(kind, result) {
  const tool=kind==='tool';
  return `<h2>Received. Your listing is in the review queue.</h2>
@@ -22,6 +23,7 @@ export function listingReceipt(kind, result) {
  <p>Show one task in a 60–90 second recording with sample data, captions, a sponsor label, a link and one revision.</p>
  <a class="button light" href="/advertise?offer=sponsored-demo&amp;via=receipt#request" data-receipt-offer="sponsored-demo" target="_blank" rel="noopener noreferrer">Discuss a demo ↗</a></article>
  <p>Prices in USD. Requests open in a new tab. Agree on scope, dates and any placement before you pay.</p>
+ ${featuredPlacementReceipt()}
  </section>${studioReceipt()}`:'<a href="/services">Explore the service directory ↗</a>'}`;
 }
 
