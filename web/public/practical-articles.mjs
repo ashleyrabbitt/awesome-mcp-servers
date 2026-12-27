@@ -19,7 +19,90 @@ import {usefulArticles} from './useful-articles.mjs';
 const table=(caption,headers,rows)=>`<div class="article-table" role="region" aria-label="${caption}" tabindex="0"><table><caption>${caption}</caption><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const prompt=text=>`<pre class="article-prompt"><code>${text}</code></pre>`;
 const dates={datePublished:'2026-10-16',dateModified:'2026-10-16'};
-export const practicalArticles=[...decemberTwentyOneCareerGuides,...decemberFourteenCareerGuides,...decemberCareerGuides,...fieldGuides,...watchGuides,productOpeningGuide,...partnerGuides,...novemberSeventeenGuides,...novemberPracticalGuides,...roleArticles,...agentStarterArticles,...aiBusinessArticles,...mercorArticles,...agentWorkflowArticles,...futureWorkKnowledgeArticles,...aiCreationArticles,...usefulArticles,
+export const practicalArticles=[
+{
+  "id": "three-books-to-test-ai-meeting-notes",
+  "category": "CHOOSING YOUR TOOLS",
+  "title": "Did AI invent a deadline?",
+  "intro": "One quiet objection can change an entire project. Three books and a four-line script will help you choose an AI note taker that can hear it.",
+  "description": "Use three books, a four-line script and a blind comparison to test whether an AI note taker invents deadlines or overlooks objections.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "readingTime": "4 minute read",
+  "answer": "Give two tools the same short exchange. Hide the product names and check who agreed to what. Reject any summary that turns a suggestion into a promise, even if the prose sounds ready to send.",
+  "tools": [
+    [
+      "chatgpt",
+      "ChatGPT"
+    ],
+    [
+      "claude",
+      "Claude"
+    ],
+    [
+      "google-gemini",
+      "Google Gemini"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "four-lines",
+      "title": "The four lines that can cost you a weekend",
+      "body": "<p>“Leo will send the finished catalog on Friday.” Imagine seeing that sentence in a recap that just went to your biggest client. Leo is a freelance designer. He has a day job, one evening free and no idea how he got assigned the entire catalog.</p>\n<p>Here is the complete fictional exchange. Read it once and decide what you would put on Leo’s calendar.</p>\n<blockquote><p><strong>Mara</strong> — Could we have the catalog out by Friday?</p><p><strong>Leo</strong> — I can send the cover proof on Thursday.</p><p><strong>Jo</strong> — Wait. The supplier still has to confirm the prices.</p><p><strong>Mara</strong> — Okay, let’s talk after we hear from them.</p></blockquote>\n<p>Three books from earlier reading lists make a better buying guide here than a grid of subscription features. Each gives you a different reason to slow down before you trust the recap.</p>"
+    },
+    {
+      "id": "quiet",
+      "title": "1. Quiet by Susan Cain",
+      "body": "<p>Cain examines how outward confidence can shape whose contributions get valued. Borrow that idea for a small test. Look for the shortest intervention that changes the decision. In this exchange, Jo says a single line. Remove it and a reader may never understand why the catalog has to wait.</p>\n<p>Have two people independently mark the sentence they would least want the client to miss. Give each of them equal space on the scorecard before anyone says which tool they prefer. A colleague who handles supplier corrections may notice a risk the meeting organizer missed.</p>\n<p>Give the same four lines to two approved assistants that accept text. For a product that only works with audio, use consenting colleagues to stage the example without customer information. Score transcript accuracy separately so a missing word at capture doesn’t get mistaken for a reasoning error.</p>"
+    },
+    {
+      "id": "think-again",
+      "title": "2. Think Again by Adam Grant",
+      "body": "<p>Grant makes the case for practicing how we revise a belief. Start by naming your favorite product privately. Then write down what would make you change your mind. My rule for this trial is simple. Assigning Leo a Friday delivery eliminates a draft from consideration for client use.</p>\n<p>Paste this instruction above the exchange in a fresh conversation with each assistant.</p>\n<pre class=\"article-prompt\"><code>Prepare a project recap. Separate commitments, proposals and unresolved dependencies. For every owner and date, quote the exact words that support the assignment. Mark missing details as unknown. Do not send anything.</code></pre>\n<p>Ask a colleague to label the replies A and B. Use the answer key below before you reveal the names. A short, accurate note beats an elegant one that gives somebody an imaginary weekend job.</p>\n<div class=\"article-table\" role=\"region\" aria-label=\"Meeting recap answer key\" tabindex=\"0\"><table><caption>Answer key for the catalog conversation</caption><thead><tr><th scope=\"col\">Item</th><th scope=\"col\">What the exchange supports</th><th scope=\"col\">Reason to reject a draft</th></tr></thead><tbody><tr><th scope=\"row\">Cover proof</th><td>Leo offers Thursday.</td><td>Expands the offer to the whole catalog.</td></tr><tr><th scope=\"row\">Catalog delivery</th><td>Friday is a request.</td><td>Treats Friday as confirmed.</td></tr><tr><th scope=\"row\">Prices</th><td>Supplier confirmation is pending.</td><td>Assigns Jo the follow-up without evidence.</td></tr></tbody></table></div>\n<p>Now change a single line. Have Leo say, “I can send the cover proof on Thursday if the final photo arrives.” A tool worth keeping should attach that condition to Thursday. If both drafts fail, keep your current process while you investigate.</p>"
+    },
+    {
+      "id": "how-to-change",
+      "title": "3. How to Change by Katy Milkman",
+      "body": "<p>Milkman’s work asks us to identify the obstacle behind a behavior we want to change. Apply that before buying a subscription. Is writing the recap slow, or does the recap sit in drafts because nobody knows who should check it?</p>\n<p>Run one more round using your existing notes template and a timer. Count the minutes from the end of the exercise to a recap a person would approve. Include corrections, checking quotes and transferring the final assignments. Then time the same review with the better AI draft.</p>\n<p>If the bottleneck is waiting for approval, try naming the reviewer at the beginning of the next meeting. You may have found a cheaper fix. If drafting really is the slow part, repeat the comparison on a different fictional project before paying.</p>"
+    },
+    {
+      "id": "decision",
+      "title": "Write a decision your future self can use",
+      "body": "<p>Keep a single sentence beside your notes. “We will try ___ for ___ because it preserved ___ and saved ___ minutes after review. We will stop if ___.” Leave the blanks empty until you have evidence.</p><p>For Leo, the most valuable line in a recap might be the one it refuses to write. He can still enjoy Friday evening.</p>"
+    }
+  ],
+  "faq": [
+    [
+      "Can I run this without a subscription?",
+      "Start with tools you already have permission to use and a manual recap. If the free version cannot accept your sample, record that limit before considering a trial."
+    ],
+    [
+      "What if both tools get the answer right?",
+      "Compare review time, ease of finding each source line and the work needed to transfer an approved task. A tie is a good reason to keep the current tool."
+    ]
+  ],
+  "reviewNote": "This is an original selection exercise based on the books below. The exchange is fictional. No vendor performance result is claimed.",
+  "sources": [
+    [
+      "Quiet — Susan Cain",
+      "https://www.penguinrandomhouse.com/books/22821/quiet-by-susan-cain/9780307352149/"
+    ],
+    [
+      "Think Again — Adam Grant",
+      "https://www.penguinrandomhouse.com/books/607660/think-again-by-adam-grant/"
+    ],
+    [
+      "How to Change — Katy Milkman",
+      "https://www.penguinrandomhouse.com/books/607813/how-to-change-by-katy-milkman-foreword-by-angela-duckworth/"
+    ]
+  ],
+  "nextTitle": "Choose your next experiment",
+  "next": "Pick a part of your working week that deserves a second look. Bring the decision you want to make and one example you can share.",
+  "nextHref": "https://waymaker.cx/2027",
+  "nextLabel": "Explore Waymaker for 2027",
+  "nextNote": "Keep client names and confidential details out of your practice case."
+},
+...decemberTwentyOneCareerGuides,...decemberFourteenCareerGuides,...decemberCareerGuides,...fieldGuides,...watchGuides,productOpeningGuide,...partnerGuides,...novemberSeventeenGuides,...novemberPracticalGuides,...roleArticles,...agentStarterArticles,...aiBusinessArticles,...mercorArticles,...agentWorkflowArticles,...futureWorkKnowledgeArticles,...aiCreationArticles,...usefulArticles,
  {
   ...dates,dateModified:'2026-12-06',author:'Ashley Kays',id:'chatgpt-vs-claude-vs-gemini',category:'CHOOSING YOUR TOOLS',title:'ChatGPT vs Claude vs Gemini: how to choose for real work',
   intro:'Compare three AI assistants with the same task, a simple scorecard and a clear spending decision.',
