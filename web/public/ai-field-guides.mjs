@@ -2,7 +2,8 @@ import {watchLinks} from './ai-watch-guides.mjs';
 const root = '/guides/';
 export const fieldLinks = {
   ...watchLinks,
-  career: root + 'design-an-ai-field-readiness-lab',
+  career: root + 'audit-a-workplace-search-answer',
+  careerDecember21: root + 'design-an-ai-field-readiness-lab',
   careerDecember14: root + 'design-an-ai-evaluation-loop',
   careerDecember7: root + 'test-an-ai-api-quickstart',
   careerPrevious: root + 'first-ai-job-portfolio-exercise',
@@ -117,7 +118,7 @@ const outlook = {...base,dateModified:'2026-12-14',id:'farzad-ai-economy-outlook
   faq:[['Is this an economic prediction from AI Superpower?','The purchasing-power argument and public ownership proposal are Farzad’s views. The payroll observations come from Stanford’s researchers. The indicators are editorial suggestions for following the question.']],
   sources:[['Farzad on model prices, December 14','https://www.youtube.com/watch?v=2XSEXg6GPmM'],['Farzad on modular data centers, December 10','https://www.youtube.com/watch?v=Loc_Td9VTdo'],['Farzad on who captures gains, December 9','https://www.youtube.com/watch?v=NyHCst2mPU8'],['Farzad’s November 18 video',videos.early],['Farzad’s November 24 video',videos.economy],['Farzad’s November 30 video',videos.hardware],['Farzad’s companion essay on metered work','https://farzad.fm/fznews/when-work-runs-on-a-meter'],['Stanford Digital Economy Lab',stanford],['Google Cloud infrastructure roundup','https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month']],
   reviewNote:'Updated December 14, 2026 after reviewing the three December video transcripts. Videos are linked to Farzad’s channel. Dates refer to publication, not the period covered by the payroll study.',
-  nextTitle:'Practice the part that needs your judgment.',next:'Review a tutor’s flawed feedback and turn your design decisions into a portfolio sample.',nextHref:fieldLinks.career,nextLabel:'Try the portfolio exercise',nextNote:'Uses fictional learner material.'};
+  nextTitle:'Practice the part that needs your judgment.',next:'Review a tutor’s flawed feedback and turn your design decisions into a portfolio sample.',nextHref:fieldLinks.careerPrevious,nextLabel:'Try the portfolio exercise',nextNote:'Uses fictional learner material.'};
 
 const people = {...base,dateModified:'2026-12-14',id:'ai-leaders-to-follow',category:'PEOPLE IN AI',title:'Thirteen AI leaders to follow, by the question you want answered',
   intro:'From fairness audits and energy use to speech models and cloud costs, each profile starts with a question and points to work you can inspect.',

@@ -2,6 +2,7 @@ import {watchGuides} from './ai-watch-guides.mjs';
 import {fieldGuides} from './ai-field-guides.mjs';
 import {decemberCareerGuides} from './december-career-guides.mjs';
 import {decemberFourteenCareerGuides} from './december-14-career-guide.mjs';
+import {searchQualityExercise} from './december-28-career-guide.mjs';
 import {decemberTwentyOneCareerGuides} from './december-21-career-guide.mjs';
 import {productOpeningGuide} from './product-opening-guide.mjs';
 import {partnerGuides} from './partner-guides.mjs';
@@ -102,7 +103,7 @@ export const practicalArticles=[
   "nextLabel": "Explore Waymaker for 2027",
   "nextNote": "Keep client names and confidential details out of your practice case."
 },
-...decemberTwentyOneCareerGuides,...decemberFourteenCareerGuides,...decemberCareerGuides,...fieldGuides,...watchGuides,productOpeningGuide,...partnerGuides,...novemberSeventeenGuides,...novemberPracticalGuides,...roleArticles,...agentStarterArticles,...aiBusinessArticles,...mercorArticles,...agentWorkflowArticles,...futureWorkKnowledgeArticles,...aiCreationArticles,...usefulArticles,
+searchQualityExercise,...decemberTwentyOneCareerGuides,...decemberFourteenCareerGuides,...decemberCareerGuides,...fieldGuides,...watchGuides,productOpeningGuide,...partnerGuides,...novemberSeventeenGuides,...novemberPracticalGuides,...roleArticles,...agentStarterArticles,...aiBusinessArticles,...mercorArticles,...agentWorkflowArticles,...futureWorkKnowledgeArticles,...aiCreationArticles,...usefulArticles,
  {
   ...dates,dateModified:'2026-12-06',author:'Ashley Kays',id:'chatgpt-vs-claude-vs-gemini',category:'CHOOSING YOUR TOOLS',title:'ChatGPT vs Claude vs Gemini: how to choose for real work',
   intro:'Compare three AI assistants with the same task, a simple scorecard and a clear spending decision.',
