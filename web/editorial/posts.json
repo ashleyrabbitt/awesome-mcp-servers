@@ -1,5 +1,317 @@
 [
   {
+    "slug": "windsor-connector-spend-mismatch",
+    "title": "Windsor connector totals off? Check one campaign",
+    "description": "Trace ad spend through a connector, a join and a chart with a $120 worked example. Learn to separate a reporting mismatch from a duplicate row.",
+    "quickAnswer": "Reconcile one campaign, one day and one currency before changing a whole dashboard. Find the first place the number changes between the original report and the chart.",
+    "answerQuestion": "Windsor connector totals off? Check one campaign",
+    "category": "Data connectors",
+    "topic": "Data connectors",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Planning cards and sample charts laid out for review — Follow the spend",
+    "imageCaption": "AI-generated editorial illustration. Follow the spend.",
+    "bodyHtml": "\n\n<h2>The $120 that turns into $240</h2>\n\n<p>Suppose an ad report shows $120 for a campaign. A separate table has two creative labels for the same campaign. If you attach the campaign total to both labels and sum the rows, the chart shows $240. Reconnecting the source won’t fix that join.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/windsor-connector-spend-mismatch-steps.svg\" width=\"1000\" height=\"558\" alt=\"Freeze a small sample → Count rows per key → Rebuild the total\">\n\n<h3>1. Freeze a small sample</h3><p>Pick a completed day and record currency, reporting time zone, account and campaign ID. Export just the identifier, date and spend from each side. Avoid names as keys.</p>\n\n<h3>2. Count rows per key</h3><p>Decide what one row represents. If two rows appear for a campaign-day, inspect which extra dimension separates them. Add breakdowns one at a time until the discrepancy returns.</p>\n\n<h3>3. Rebuild the total</h3><p>Aggregate both tables to the same level before joining. If creative-level spend is unavailable, label the campaign total separately. Retest with a second campaign that has a different number of creatives.</p>\n\n<h2>A prompt for the reconciliation</h2>\n\n<blockquote><p>For each campaign and date, show how many rows exist before and after the join. Flag keys where spend changes and list the columns that made those rows distinct.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/windsor-ai-alternatives-backfill-test\">How to compare Windsor.ai alternatives with a backfill test</a></p>\n\n<p><strong><a href=\"/guides/windsor-ai-and-data-connectors\">Read the connector selection guide</a></strong></p>",
+    "faq": [
+      {
+        "question": "Why not just remove duplicate amounts?",
+        "answer": "Two different campaigns can legitimately spend the same amount. Remove duplication only when you understand which record the number belongs to."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Windsor.ai connector directory",
+        "url": "https://windsor.ai/documentation/connectors/all-connectors/"
+      },
+      {
+        "label": "Windsor.ai API reference",
+        "url": "https://windsor.ai/documentation/reference/api/"
+      }
+    ],
+    "stepGraphic": true
+  },
+  {
+    "slug": "migrate-from-windsor-ai-parallel-test",
+    "title": "How to migrate from Windsor.ai without losing a report",
+    "description": "Move a dashboard in stages with a field inventory, a parallel run and a rollback rehearsal. Catch late conversions before retiring a connector.",
+    "quickAnswer": "Build a copy of one report against the new connector. Run old and new versions together until you can explain the differences and reproduce a refresh.",
+    "answerQuestion": "How to migrate from Windsor.ai without losing a report",
+    "category": "Data migration",
+    "topic": "Data migration",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Two teammates comparing notes on a laptop — Run both reports",
+    "imageCaption": "AI-generated editorial illustration. Run both reports.",
+    "bodyHtml": "\n\n<h2>The chart that looks identical until Monday</h2>\n\n<p>A weekend report appears to match on Friday afternoon. On Monday, late conversions update the old report and stay frozen in the new one. A migration test needs a second look at a date you already checked.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/migrate-from-windsor-ai-parallel-test-steps.svg\" width=\"1000\" height=\"558\" alt=\"Inventory dependencies → Run in parallel → Rehearse a rollback\">\n\n<h3>1. Inventory dependencies</h3><p>List the source accounts, field names, calculated columns, refresh schedule and people who use each output. Save a permitted export of the baseline. Record which history the replacement can actually retrieve.</p>\n\n<h3>2. Run in parallel</h3><p>Use a separate destination for the trial. Compare a closed period, a recent date and a day with no activity. Repeat after the next scheduled refresh. Check totals and a sample of individual keys.</p>\n\n<h3>3. Rehearse a rollback</h3><p>Switch a test copy back to the original data. Record who can restore the report, what interval would need a reload and how users will know which copy is current.</p>\n\n<h2>A sample acceptance rule</h2>\n\n<blockquote><p>We’ll switch after the report owner can reproduce spend by account, explain late changes in conversions and restore yesterday’s working copy without assistance.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/windsor-ai-alternatives-backfill-test\">How to compare Windsor.ai alternatives with a backfill test</a></p>\n\n<p><strong><a href=\"/guides/windsor-connector-spend-mismatch\">Diagnose a mismatched spend total</a></strong></p>",
+    "faq": [
+      {
+        "question": "When can I retire the old connection?",
+        "answer": "Wait until the agreed checks pass, required history is preserved and dependent reports have owners. Review retention and cancellation terms separately before ending service."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Windsor.ai connector directory",
+        "url": "https://windsor.ai/documentation/connectors/all-connectors/"
+      },
+      {
+        "label": "Windsor.ai API reference",
+        "url": "https://windsor.ai/documentation/reference/api/"
+      }
+    ],
+    "stepGraphic": true
+  },
+  {
+    "slug": "windsor-ai-alternatives-backfill-test",
+    "title": "How to compare Windsor.ai alternatives with a backfill test",
+    "description": "Try the same historical reporting task in each connector and compare field coverage, plan limits, refresh behavior and time spent repairing reports.",
+    "quickAnswer": "Ask every candidate to rebuild the same historical chart. Score coverage, refresh behavior and staff work before comparing subscription prices.",
+    "answerQuestion": "How to compare Windsor.ai alternatives with a backfill test",
+    "category": "Tool comparison",
+    "topic": "Tool comparison",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Creative director reviewing product photo proofs — Test the history",
+    "imageCaption": "AI-generated editorial illustration. Test the history.",
+    "bodyHtml": "\n\n<h2>The date that decides the shortlist</h2>\n\n<p>A shop needs year-over-year sales by channel. The demo shows a beautiful 30-day chart. The buyer needs the same week last year with a consistent channel definition. That single date can eliminate a long list of unsuitable options.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/windsor-ai-alternatives-backfill-test-steps.svg\" width=\"1000\" height=\"558\" alt=\"Define the hard case → Request an evidence sample → Compare operating effort\">\n\n<h3>1. Define the hard case</h3><p>Choose a real reporting question and write down the oldest date, necessary dimensions and destination. Ask the provider to distinguish source limits from plan or connector limits.</p>\n\n<h3>2. Request an evidence sample</h3><p>Use a permitted test account. Include a renamed campaign, a quiet day and an adjusted transaction. Check whether IDs, blanks and revisions survive the trip. Save the field list with the result.</p>\n\n<h3>3. Compare operating effort</h3><p>Record the recurring fee plus hours spent repairing data, refreshing files and answering discrepancies. Mark a missing required field as a blocker even if the overall score looks strong.</p>\n\n<h2>Ask for a historical demonstration</h2>\n\n<blockquote><p>Show me the oldest week this setup can reproduce for my source. Include the account ID, source date, original currency and a refresh that picks up a change.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/windsor-connector-spend-mismatch\">Windsor connector totals off? Check one campaign</a></p>\n\n<p><strong><a href=\"/guides/migrate-from-windsor-ai-parallel-test\">Prepare a parallel reporting test</a></strong></p>",
+    "faq": [
+      {
+        "question": "Is a manual export a fair alternative?",
+        "answer": "Yes, for an infrequent report with a clear owner. Time a complete cycle, including cleanup and the next refresh, so you can compare it fairly."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Windsor.ai connector directory",
+        "url": "https://windsor.ai/documentation/connectors/all-connectors/"
+      }
+    ],
+    "stepGraphic": true
+  },
+  {
+    "slug": "ai-tool-review-sites-real-tasks",
+    "title": "Which AI tool reviews actually test real work?",
+    "description": "Use a missing product measurement to test whether an AI review site shows the real input, rejected drafts, human edits and reproducible evidence.",
+    "quickAnswer": "Look for the original task, output, scoring rules and human fixes. A useful review gives you enough information to reproduce the test with your own example.",
+    "answerQuestion": "Which AI tool reviews actually test real work?",
+    "category": "AI reviews",
+    "topic": "AI reviews",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Coral handbag photographed beside ceramic accessories — Read the misses",
+    "imageCaption": "AI-generated editorial illustration. Read the misses.",
+    "bodyHtml": "\n\n<h2>Why two five-star reviews can disagree</h2>\n\n<p>One reviewer asks for a polished product description. Another asks for an accurate product description from an incomplete specification. A tool that invents the strap length may impress the first reviewer and fail the second.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/ai-tool-review-sites-real-tasks-steps.svg\" width=\"1000\" height=\"558\" alt=\"Find the input → Read the misses → Rerun the deciding case\">\n\n<h3>1. Find the input</h3><p>Look for the exact brief, files or an equivalent sample. Note the date, tool version and plan where available. Screenshots of a final draft alone tell you little about the conditions.</p>\n\n<h3>2. Read the misses</h3><p>Check for rejected examples, paid relationships and the editing required before a result could be used. A review that names its failure cases helps you judge whether they matter to you.</p>\n\n<h3>3. Rerun the deciding case</h3><p>Remove one essential fact from a sample you own. Compare tools without revealing the brand to the reviewer. Count unsupported claims and minutes to an acceptable version.</p>\n\n<h2>A review prompt you can repeat</h2>\n\n<blockquote><p>Write a short product description using only the supplied details. The strap length is unknown. Show what you would ask the maker before publishing.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/compare-ai-tools-cost-per-approved-draft\">Compare AI tools by cost per approved draft</a></p>\n\n<p><strong><a href=\"/guides/ai-tool-test-bench\">Set up a repeatable tool test</a></strong></p>",
+    "faq": [
+      {
+        "question": "What about directories and user ratings?",
+        "answer": "Use them to discover candidates and recurring complaints. Treat your own trial as the evidence for whether a tool can do a specific job consistently."
+      }
+    ],
+    "sources": [],
+    "stepGraphic": true
+  },
+  {
+    "slug": "upwork-mcp-invitation-review",
+    "title": "Upwork MCP, a read-only invitation review exercise",
+    "description": "Practice on a fictional freelance invitation. Separate proven skills from missing qualifications and decide which questions to ask before applying.",
+    "quickAnswer": "Start with one invitation and a skill list you can substantiate. Ask for evidence, gaps and a question. Keep outreach and submissions under your control.",
+    "answerQuestion": "Upwork MCP, a read-only invitation review exercise",
+    "category": "Freelance tools",
+    "topic": "Freelance tools",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Two teammates comparing notes on a laptop — Check the fit",
+    "imageCaption": "AI-generated editorial illustration. Check the fit.",
+    "bodyHtml": "\n\n<h2>The attractive job with one missing requirement</h2>\n\n<p>A fictional client wants a dashboard designer who can also own a database migration. Your portfolio shows dashboards and user interviews. “Can do everything requested” would turn a good match on design into a bad promise on engineering.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/upwork-mcp-invitation-review-steps.svg\" width=\"1000\" height=\"558\" alt=\"Check the connection → Build the evidence list → Make your own decision\">\n\n<h3>1. Check the connection</h3><p>Use Upwork’s current instructions to confirm supported clients, capabilities and permissions. For this exercise use a redacted copy if the connection cannot be limited to the access you want.</p>\n\n<h3>2. Build the evidence list</h3><p>Paste only approved portfolio facts. Match each requirement to a specific proof point. Mark missing evidence explicitly. Look for timing or attendance constraints that the tool may overlook.</p>\n\n<h3>3. Make your own decision</h3><p>Check the original invitation and client context. Choose whether to decline, ask a question or prepare a proposal. No action on the platform is necessary to run this exercise.</p>\n\n<h2>A prompt for a private fit check</h2>\n\n<blockquote><p>Review this example only. Give me three columns for requirement, evidence and open question. Do not contact the client, submit an application or invent experience.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/ai-research-synthesis-contradictory-interviews\">AI research synthesis when two interviews disagree</a></p>\n\n<p><strong><a href=\"/guides/upwork-mcp-freelance-workflow\">Explore the freelance workflow</a></strong></p>",
+    "faq": [
+      {
+        "question": "What if the result is a partial match?",
+        "answer": "Ask which deliverable the client actually expects you to own. A clear limit on scope can be more useful than a long list of adjacent skills."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Upwork’s MCP guide",
+        "url": "https://support.upwork.com/hc/en-us/articles/55446516654611-How-to-use-Upwork-with-AI-agents-through-MCP"
+      },
+      {
+        "label": "Upwork’s automation guidance",
+        "url": "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly"
+      }
+    ],
+    "stepGraphic": true
+  },
+  {
+    "slug": "shopify-mcp-product-synonym-test",
+    "title": "Shopify MCP search, can it find a bag by what fits inside?",
+    "description": "See whether a Shopify catalog assistant can move from a product name to a real shopper’s question about notebook width and a zipper opening.",
+    "quickAnswer": "Test product names, shopper language and a constraint the listing can’t prove. Check what comes back from the catalog before judging the final answer.",
+    "answerQuestion": "Shopify MCP search, can it find a bag by what fits inside?",
+    "category": "Shopping assistants",
+    "topic": "Shopping assistants",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Coral handbag photographed beside ceramic accessories — Measure the bag",
+    "imageCaption": "AI-generated editorial illustration. Measure the bag.",
+    "bodyHtml": "\n\n<h2>“Will my notebook fit?” is a tricky search</h2>\n\n<p>A product listing gives the outside width of a bag as 12 inches. The shopper needs to slide in an 11-inch notebook. A narrow zipper opening could decide the purchase. External width alone can’t settle the question.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/shopify-mcp-product-synonym-test-steps.svg\" width=\"1000\" height=\"558\" alt=\"Create a question ladder → Read the raw evidence → Test an honest limit\">\n\n<h3>1. Create a question ladder</h3><p>Start with the exact product name. Try a synonym like “work tote.” Then ask about the notebook. Keep the store and market fixed so the comparisons mean something.</p>\n\n<h3>2. Read the raw evidence</h3><p>Inspect the returned product and visible listing. Look for opening width, internal dimensions and shape. Note which details exist on the page but never appear in the assistant’s evidence.</p>\n\n<h3>3. Test an honest limit</h3><p>Ask for a recommendation and require its supporting measurement. If the opening is unknown, the useful next step is a question to the merchant. Repeat after adding a verified measurement to a test listing.</p>\n\n<h2>Try a shopper’s question</h2>\n\n<blockquote><p>Which bag fits a rigid notebook eleven inches wide? Cite the usable opening for each recommendation. If you only have exterior dimensions, explain the uncertainty.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/functional-prototype-realistic-demo\">What makes an AI prototype feel functional?</a></p>\n\n<p><strong><a href=\"/guides/shopify-ai-mcp-practical-guide\">Explore Shopify catalog tools</a></strong></p>",
+    "faq": [
+      {
+        "question": "Does a search miss mean the product is unavailable?",
+        "answer": "No. Try the exact product name and inspect the store listing. Discovery, availability and proof of fit are separate checks."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Shopify developer documentation",
+        "url": "https://shopify.dev/docs/agents/catalog/storefront-catalog"
+      }
+    ],
+    "stepGraphic": true
+  },
+  {
+    "slug": "ai-research-synthesis-contradictory-interviews",
+    "title": "AI research synthesis when two interviews disagree",
+    "description": "Use two conflicting dashboard interviews to map themes, evidence and exceptions. Includes a prompt that preserves opposing views for product teams.",
+    "quickAnswer": "Keep contradictory evidence visible. Group each observation by participant context and decision, then test whether the disagreement points to two different workflows.",
+    "answerQuestion": "AI research synthesis when two interviews disagree",
+    "category": "Research",
+    "topic": "Research",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Small workshop group sorting ideas on a glass board — Keep both views",
+    "imageCaption": "AI-generated editorial illustration. Keep both views.",
+    "bodyHtml": "\n\n<h2>The dashboard people want and don’t want</h2>\n\n<p>A manager says, “I need to see every order.” A dispatcher says, “Hide anything that’s already handled.” One checks coverage at the end of the day. The other needs the next exception right now. Averaging the two responses would make a poor default for both.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/ai-research-synthesis-contradictory-interviews-steps.svg\" width=\"1000\" height=\"558\" alt=\"Label the context → Ask for counterexamples → Choose a follow-up\">\n\n<h3>1. Label the context</h3><p>Use approved, de-identified notes. Keep an anonymous participant ID, role, moment and exact supporting words for each observation. Preserve unclear statements as open questions.</p>\n\n<h3>2. Ask for counterexamples</h3><p>For every proposed theme, request the strongest contrary observation. Open the original notes. Check whether the objection comes from a different role or the same person doing another task.</p>\n\n<h3>3. Choose a follow-up</h3><p>Prototype an exception view with access to the full list. Ask both people to complete their jobs. Watch whether either has to reconstruct missing context elsewhere.</p>\n\n<h2>A synthesis prompt to copy</h2>\n\n<blockquote><p>For each theme, give supporting IDs, a conflicting example and a follow-up question. Separate participant statements from your interpretation. Don’t report percentages from these two interviews.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/upwork-mcp-invitation-review\">Upwork MCP, a read-only invitation review exercise</a></p>\n\n<p><strong><a href=\"/guides/ai-product-manager-evidence-workflow\">Trace a product decision back to evidence</a></strong></p>",
+    "faq": [
+      {
+        "question": "Should I count repeated mentions?",
+        "answer": "Count participants and mentions separately. One person repeating a frustration five times is different from five people independently describing it."
+      }
+    ],
+    "sources": [],
+    "stepGraphic": true
+  },
+  {
+    "slug": "functional-prototype-realistic-demo",
+    "title": "What makes an AI prototype feel functional?",
+    "description": "Prototype a calendar conflict with three states, saved preferences and a recovery path. Give testers a way to explore the limits of an AI demo.",
+    "quickAnswer": "Let the tester change an input, recover from an error and reopen the result. Label simulated data and actions so the team knows what the prototype proves.",
+    "answerQuestion": "What makes an AI prototype feel functional?",
+    "category": "Prototyping",
+    "topic": "Prototyping",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Maker testing a cardboard prototype — Lose the slot",
+    "imageCaption": "AI-generated editorial illustration. Lose the slot.",
+    "bodyHtml": "\n\n<h2>A booking demo with one slot left</h2>\n\n<p>A calendar lets you choose any hour and always says “confirmed.” It proves a button can change a screen. Now imagine someone else takes the final slot while you are entering details. That’s the moment a product team needs to see.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/functional-prototype-realistic-demo-steps.svg\" width=\"1000\" height=\"558\" alt=\"Write three states → Keep the user’s work → Reopen the record\">\n\n<h3>1. Write three states</h3><p>Start with available, pending and taken. Define which actions change the state. Use fictional dates and a separate demo environment with no connection to a real calendar.</p>\n\n<h3>2. Keep the user’s work</h3><p>Simulate the lost slot after the tester types preferences. Show two alternatives while keeping those preferences intact. Let the person go back without starting again.</p>\n\n<h3>3. Reopen the record</h3><p>Ask a second tester to find the updated request and identify what is still pending. Tell observers which behavior is local and which would require a production integration.</p>\n\n<h2>An example message for the demo</h2>\n\n<blockquote><p>The slot you picked is no longer available. Your preferences are saved in this demo. Choose another time or return to your request.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/shopify-mcp-product-synonym-test\">Shopify MCP search, can it find a bag by what fits inside?</a></p>\n\n<p><strong><a href=\"/guides/mcp-publishing-workflow-test-report\">See how to document a workflow test</a></strong></p>",
+    "faq": [
+      {
+        "question": "Does this prove the booking system can handle simultaneous users?",
+        "answer": "No. It tests the user experience of a conflict. A working service needs separate engineering checks for concurrent updates and failures."
+      }
+    ],
+    "sources": [],
+    "stepGraphic": true
+  },
+  {
+    "slug": "copilot-studio-maker-topic-test",
+    "title": "Copilot Studio maker test for two similar requests",
+    "description": "Test similar questions in Microsoft Copilot Studio. Compare fresh conversations with a midstream correction and inspect the response at each step.",
+    "quickAnswer": "Build a small set of nearly identical phrases that should take different paths. Use the test pane to inspect the response and, where available, the topic that handled each turn.",
+    "answerQuestion": "Copilot Studio maker test for two similar requests",
+    "category": "Copilot Studio",
+    "topic": "Copilot Studio",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Service technician reviewing a tablet beside a van — Test the intent",
+    "imageCaption": "AI-generated editorial illustration. Test the intent.",
+    "bodyHtml": "\n\n<h2>“Where is my order?” and “Where do I order?”</h2>\n\n<p>One shopper wants a shipment update. Another is ready to buy. The words overlap, the job changes completely. A useful test also includes “my order,” where the right first move may be a clarifying question.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/copilot-studio-maker-topic-test-steps.svg\" width=\"1000\" height=\"558\" alt=\"Draft the answer key → Test clean conversations → Try a midstream correction\">\n\n<h3>1. Draft the answer key</h3><p>Write two tracking requests, two purchase questions and one ambiguous phrase. Define an acceptable response for each before running the agent. Use sample identifiers only.</p>\n\n<h3>2. Test clean conversations</h3><p>Start each case in a fresh test conversation. Save the first response and any visible topic trace. Check which instruction, trigger or knowledge source could have sent it the wrong way.</p>\n\n<h3>3. Try a midstream correction</h3><p>Ask about a shipment, then say “Actually, I meant placing a new order.” Check whether the next turn changes direction. Retest the original five cases after any revision.</p>\n\n<h2>One way to clarify intent</h2>\n\n<blockquote><p>I can help with an order you already placed or show you where to start a new one. Which would you like?</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/functional-prototype-realistic-demo\">What makes an AI prototype feel functional?</a></p>\n\n<p><strong><a href=\"/guides/agents-get-real-work-done\">Plan a test for an agent</a></strong></p>",
+    "faq": [
+      {
+        "question": "Is a correct topic enough to pass?",
+        "answer": "Read the whole answer. Even the right topic can ask for unnecessary information or send someone to an outdated link. Verify the next step too."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Test your agent in Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot"
+      }
+    ],
+    "stepGraphic": true
+  },
+  {
+    "slug": "compare-ai-tools-cost-per-approved-draft",
+    "title": "Compare AI tools by cost per approved draft",
+    "description": "Compare two tools with ten customer drafts, actual review effort and a simple calculation. Includes a sample worksheet and a critical error rule.",
+    "quickAnswer": "Add the trial’s software cost and review time, then divide by the drafts you can actually use. Count rejected attempts in the cost.",
+    "answerQuestion": "Compare AI tools by cost per approved draft",
+    "category": "Tool comparison",
+    "topic": "Tool comparison",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T02:41:15.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 2,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "Planning cards and sample charts laid out for review — Count the edits",
+    "imageCaption": "AI-generated editorial illustration. Count the edits.",
+    "bodyHtml": "\n\n<h2>The cheaper plan loses a small trial</h2>\n\n<p>Tool A costs $20 for the test period and takes 100 minutes of review. Tool B costs $35 and takes 40 minutes. At an illustrative $30 per staff hour, total costs are $70 and $55. Each produced ten drafts. Only eight from A and nine from B passed.</p>\n\n<img loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:16px\" src=\"/assets/ai-practice/compare-ai-tools-cost-per-approved-draft-steps.svg\" width=\"1000\" height=\"558\" alt=\"Set the pass rule → Count the work → Calculate the result\">\n\n<h3>1. Set the pass rule</h3><p>Give both tools the same ten fictional customer requests. Require accurate facts, a clear next step and no unsupported promises. Grade without seeing which tool wrote the draft.</p>\n\n<h3>2. Count the work</h3><p>Track reading, edits, reruns and discarded attempts. Allocate the same length of subscription time to each trial. Add usage charges if the plan bills them separately.</p>\n\n<h3>3. Calculate the result</h3><p>Divide $70 by eight for $8.75 per accepted draft. Divide $55 by nine for about $6.11. Repeat with new examples before treating a nine-for-ten result as typical.</p>\n\n<h2>Your review sheet</h2>\n\n<blockquote><p>For each draft, record the case ID, reviewer minutes, retries, final decision and reason for rejection. Add the subscription allocation once for the whole batch.</p></blockquote>\n\n\n\n\n\n<p>Read next · <a href=\"/guides/ai-tool-review-sites-real-tasks\">Which AI tool reviews actually test real work?</a></p>\n\n<p><strong><a href=\"/tool-trial\">Plan a comparison trial</a></strong></p>",
+    "faq": [
+      {
+        "question": "What if a tool makes one serious error?",
+        "answer": "Set a separate stop rule for critical mistakes. A low average cost cannot make a draft safe to use when it invents a commitment you cannot honor."
+      }
+    ],
+    "sources": [],
+    "stepGraphic": true
+  },
+  {
     "slug": "communicate-with-ai-agents-decision-brief",
     "title": "Communicate with AI agents: a decision brief you can test",
     "description": "Build a reusable professional skill: prepare evidence-backed information for a person and their AI, then test fit, accuracy and permissions.",
