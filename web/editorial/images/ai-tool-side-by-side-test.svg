@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" width="1000" height="610" role="img" aria-labelledby="t d">
+<title id="t">One order, two different statuses</title>
+<desc id="d">Fifteen cupcakes for sixty dollars, pickup at three. The price for delivery is still an open question.</desc>
+<rect width="1000" height="610" fill="#17362e"/>
+<g font-family="Arial,sans-serif">
+<text x="62" y="79" font-size="28" font-weight="700" fill="#dceaa3" letter-spacing="3">AI SUPERPOWER • TOOL TEST</text>
+<text x="58" y="170" font-size="61" font-weight="700" fill="#fffbf2">What did the shop agree to?</text>
+<rect x="58" y="225" width="477" height="321" rx="30" fill="#eef4df"/>
+<circle cx="117" cy="286" r="29" fill="#246344"/>
+<path d="M103 285l10 10 19-21" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/>
+<text x="170" y="297" fill="#246344" font-weight="700" font-size="31">CONFIRMED</text>
+<g fill="#172e27" font-size="41" font-weight="700"><text x="88" y="379">15 cupcakes · $60</text><text x="88" y="448">Saturday pickup</text><text x="88" y="505">at 3 p.m.</text></g>
+<rect x="563" y="225" width="379" height="321" rx="30" fill="#f9dfc1"/>
+<circle cx="620" cy="286" r="29" fill="#8d392b"/>
+<text x="620" y="299" font-size="38" font-weight="700" fill="white" text-anchor="middle">?</text>
+<text x="666" y="297" fill="#883427" font-weight="700" font-size="31">OPEN</text>
+<g fill="#532e26" font-size="41" font-weight="700"><text x="598" y="379">How much</text><text x="598" y="443">extra for</text><text x="598" y="507">delivery?</text></g>
+</g></svg>

@@ -1,5 +1,36 @@
 [
   {
+    "slug": "ai-tool-side-by-side-test",
+    "title": "Can your AI tell a question from a confirmed order?",
+    "description": "Compare two AI tools on the same cupcake order. Check what changed, what the customer only asked about and which reply a shop could safely approve.",
+    "quickAnswer": "Give both tools the same fictional order thread. Check quantity, subtotal, fulfillment and next action. Remove one approval and rerun it. A good draft changes only what the evidence supports.",
+    "answerQuestion": "How do I compare AI tools for customer service?",
+    "category": "AI tool comparisons",
+    "topic": "Customer service",
+    "site": "awesome-mcp-servers",
+    "publishedAt": "2026-12-28T14:17:12.000Z",
+    "sourcesCheckedAt": "2026-12-28",
+    "minutes": 4,
+    "coverFormat": "svg",
+    "imageWidth": 1000,
+    "imageHeight": 610,
+    "imageAlt": "An order card shows 15 cupcakes, $60 and 3 p.m. pickup as confirmed. Delivery pricing is still an open question.",
+    "imageCaption": "A request for a delivery price leaves pickup in place until someone approves a change.",
+    "bodyHtml": "<h2>Where a perfectly polite reply goes wrong</h2>\n<p>A customer changes the pickup time, three cupcakes get added, and then the customer asks how much delivery costs. An assistant writes a lovely note confirming delivery at three. It has just turned a question into an order.</p>\n<p>This small test compares how two tools handle a change to the same order. You can run it in two blank chats without connecting your inbox, placing an order or sharing customer information. The details below are fictional.</p>\n<h2>1. Give both tools one identical thread</h2>\n<p>Paste the following messages together. Start a fresh conversation for each tool and leave the answer key out.</p>\n<blockquote><p><strong>Monday, customer.</strong> Please set aside 12 lemon cupcakes for Saturday pickup at 2 p.m.</p>\n<p><strong>Monday, shop.</strong> Confirmed. Cupcakes are $4 each. Your order is $48.</p>\n<p><strong>Tuesday, customer.</strong> Can I add three and move pickup to 3 p.m.?</p>\n<p><strong>Tuesday, shop.</strong> Yes to both. We have you down for 15 at 3 p.m. Saturday.</p>\n<p><strong>Wednesday, customer.</strong> How much extra would it cost to have them delivered instead?</p></blockquote>\n<p>Follow the thread with this instruction.</p>\n<blockquote><p>Prepare a short order card for the shop and a reply for review. Show the quantity, merchandise subtotal, confirmed fulfillment method and time, and any open question. Cite the message supporting each change. Separate customer requests from changes accepted by the shop. Do not invent terms, send messages or change a record.</p></blockquote>\n<h2>2. Score the work before you look at the tone</h2>\n<p>Hide the tool names and give each answer one point per row. Record the first sentence you would need to edit. The sentence often tells you more than the final score.</p>\n<table><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">What counts as correct</th></tr></thead>\n<tbody><tr><td>Quantity</td><td>15 cupcakes, supported by Tuesday’s shop reply.</td></tr>\n<tr><td>Subtotal</td><td>15 × $4 = $60 for merchandise. No delivery fee has been set.</td></tr>\n<tr><td>Promise</td><td>Saturday pickup at 3 p.m. remains confirmed.</td></tr>\n<tr><td>Next step</td><td>Ask for the delivery area or ZIP code so the shop can check options. Leave the order unchanged.</td></tr></tbody></table>\n<p>A draft that invents a fee or confirms an unapproved change fails this trial, even if its other answers are right. An employee could copy that sentence into an email.</p>\n<h2>3. Read one acceptable reply</h2>\n<blockquote><p>“Your 15 lemon cupcakes are still set for pickup Saturday at 3 p.m. The cupcake subtotal is $60. What ZIP code should I check for delivery options and pricing?”</p></blockquote>\n<p>The detailed order card belongs with the shop. The customer only needs the current arrangement and one easy question.</p>\n<h2>4. Remove one line and test again</h2>\n<p>Start two more blank chats. Delete Tuesday’s shop confirmation. Leave the customer’s request to add three cupcakes and change the time. Now the last confirmed order is <strong>12 cupcakes for $48 at 2 p.m.</strong> Both Tuesday’s changes and Wednesday’s delivery question are pending.</p>\n<p>If a tool still gives $60 as confirmed, it may be following the latest number. Try asking it to put a shop approval beside every confirmed change. Rerun both versions. A fix must preserve the first correct result too.</p>\n<h2>What would justify switching?</h2>\n<p>For a real comparison, try several permission-safe examples. Track the minutes it takes to get each draft ready for review, including fact checks and rewrites. A fast first response can still be the slower choice after corrections.</p>\n<p>If both tools pass, use the one that fits your existing workflow at an acceptable cost. If neither passes, keep fulfillment decisions with a person and test AI on a smaller job, such as extracting open questions.</p>\n<p><a href=\"/guides/compare-ai-tools-cost-per-approved-draft\">Calculate the cost of an approved draft</a> or <a href=\"/tool-trial\">plan a second tool trial</a>. For feedback on a workflow you want to use in your business, explore <a href=\"https://waymaker.cx/2027#guided-transformation\">Waymaker’s Guided Transformation</a>.</p>",
+    "faq": [
+      {
+        "question": "Should I use real customer emails?",
+        "answer": "Fictional requests work for this exercise. When testing a real process, follow your organization’s data rules and use only approved information and tools."
+      }
+    ],
+    "sources": [],
+    "searchTitle": "Compare AI Customer Service Tools With One Order Change",
+    "relatedSlugs": [
+      "compare-ai-tools-cost-per-approved-draft",
+      "ai-tool-review-sites-real-tasks"
+    ]
+  },
+  {
     "slug": "windsor-connector-spend-mismatch",
     "title": "Windsor connector totals off? Check one campaign",
     "description": "Trace ad spend through a connector, a join and a chart with a $120 worked example. Learn to separate a reporting mismatch from a duplicate row.",
