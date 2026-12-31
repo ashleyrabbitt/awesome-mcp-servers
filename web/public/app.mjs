@@ -17,6 +17,8 @@ import {playbooks} from './useful-work.mjs';
 installWorkflowDemos();
 import {installTaskMetrics} from './task-metrics.mjs';
 installTaskMetrics();
+import {installStarter} from './starter-plan.mjs';
+installStarter();
 import {installLaunch} from './launch-client.mjs';
 installLaunch();
 import {installUsefulWork,refreshUsefulWork} from './useful-work-client.mjs';

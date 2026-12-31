@@ -31,7 +31,8 @@ export function refreshedHome(items,state,card){
        <input id="home-tool-query" type="search" name="query" maxlength="300" placeholder="What do you want to do?">
        <button type="submit">Find tools <span aria-hidden="true">→</span></button>
      </form>
-     <div class="home-examples"><span>Try</span><a href="/search?query=video">Edit a video</a><a href="/search?query=research">Research an idea</a></div>
+     <div class="home-examples"><span>Try</span><a href="/search?query=video">Edit a video</a><a href="/search?query=research">Research an idea</a><a href="/start">Get a personal tool plan →</a></div>
+     <p class="starter-return" data-starter-return hidden></p>
    </div>
    <a class="home-cover" href="/guides/ten-ai-tools-comparison-field-guide">
      <img src="/assets/home-field-guide.webp" width="900" height="600" alt="" fetchpriority="high">

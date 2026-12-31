@@ -1,3 +1,4 @@
+import {createStarter} from './starter-plan.mjs';
 import {playbooks,roleKits,playbookMarkdown,stackCost} from './useful-work.mjs';
 import {changeCards,publicKitView} from './useful-work-views.mjs';
 import {refreshBusiness} from './business.mjs';
@@ -11,7 +12,7 @@ export function installUsefulWork(options){({getItems,loadKit,startTrial,navigat
  document.addEventListener('growth-ready',event=>{library=event.detail.library||null;extras=event.detail.useful||null;});document.addEventListener('growth-reset',()=>{library=null;extras=null;});
  document.addEventListener('change',event=>{const b=event.target;if(!b.matches('[data-playbook-check]'))return;const p=playbooks.find(p=>p.id===b.dataset.playbookCheck);if(!p)return;const saved=progress();saved[p.id]=[...document.querySelectorAll('[data-playbook-check="'+p.id+'"]:checked')].map(x=>Number(x.value));try{localStorage.setItem(key,JSON.stringify(saved));showProgress();}catch{notice('Browser storage is unavailable. Download the checklist to keep a copy.');}});
  document.addEventListener('submit',async event=>{const f=event.target;
-  if(f.id==='useful-starter'){event.preventDefault();navigate('/start?'+new URLSearchParams(new FormData(f)));return;}
+  if(f.id==='useful-starter'){event.preventDefault();createStarter(f,navigate);return;}
   if(f.id==='stack-cost'){event.preventDefault();const elements=[...f.querySelectorAll('[data-cost-row]')],rows=elements.map(el=>Object.fromEntries([...el.querySelectorAll('input,select')].map(x=>[x.name,x.value]))),money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}),result=f.querySelector('[role="status"]');if(f.dataset.costMode==='alternatives'){result.textContent=rows.map((row,i)=>{const r=stackCost([row]);return elements[i].querySelector('legend').textContent+': '+(r?money.format(r.monthly)+' per month equivalent; '+money.format(r.annualEquivalent)+' annual equivalent.':'Unknown — enter a valid price, seats and usage allowance.');}).join('\n');}else{const r=stackCost(rows);result.textContent=r?money.format(r.monthly)+' per month equivalent · '+money.format(r.annualEquivalent)+' annual equivalent, based on your entries.':'Enter each price, seat count and usage allowance. Leave unknown amounts unestimated.';}return;}
   if(!f.matches('[data-useful]')&&f.id!=='digest-unsubscribe')return;event.preventDefault();if(f.dataset.sending)return;f.dataset.sending='true';const b=f.querySelector('button'),msg=f.querySelector('[role="status"]'),fd=new FormData(f),d=Object.fromEntries(fd);b.disabled=true;msg.textContent='Saving…';
   try{let action=f.dataset.useful;

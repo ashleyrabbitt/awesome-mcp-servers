@@ -39,6 +39,7 @@ const summaries={
 '/media-kit':'AI Superpower sponsorship options, founder launch services and transparent reporting expectations.',
 '/advertise':'Promote your AI tool with a labeled directory placement, a founder launch kit or a Power Notes sponsorship. Free listings remain available.',
 '/work-with-us':'Get practical AI help with a working session, founder launch kit, workflow setup or team training. Confirm scope and availability before payment.',
+'/start':'Match your task to one AI tool and a free step-by-step workflow. Try a sample, check your results and save the plan on your device.',
 '/finder':'Find a practical AI task match based on your work, goal, budget approach and setup experience. Save tool starting points and follow a free learning path.',
 '/first-win':'A free seven-day AI challenge: choose a task, map the work, test a tool, create a draft, review it and save a reusable kit. Track your progress in your browser.',
 '/comparisons':'Compare AI tools for app building, product demos, dictation, campaign visuals, research and automation with publisher sources, setup tradeoffs and criteria for your own same-task trial.',
