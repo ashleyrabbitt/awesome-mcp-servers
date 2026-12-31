@@ -1,9 +1,10 @@
+import {december31Jobs} from './december-31-jobs.mjs';
 import {december23Jobs} from './december-23-ai-jobs.mjs';
 import {december14Jobs} from './december-14-ai-jobs.mjs';
 import {expandedJobs} from './expanded-ai-jobs.mjs';
 import {careerPicks} from './explore-data/careers.mjs';
 // Curation date only. Do not treat checkedAt as the employer's posting date.
-export const jobsEdition = '2026-12-28';
+export const jobsEdition = '2026-12-31';
 
 const checked = {checkedAt: '2026-12-21', status: 'Open when checked'};
 
@@ -117,6 +118,12 @@ const rawJobs = [
 // Direct employer pages returned 404 on December 21, 2026. Keep the IDs here so
 // the weekly audit is reviewable without leaving closed roles on the public board.
 const retiredJobIds = new Set([
+  'coreweave-4708357006',
+  'coreweave-4738244006',
+  'databricks-8824179002',
+  'databricks-8933544002',
+  'tribalscale-forward-deployed-engineer-fort-lauderdale-miami-4722069006',
+
   'gleanwork-4746981005',
   'scaleai-4745021005',
   'scaleai-4739727005',
@@ -140,6 +147,6 @@ const retiredJobIds = new Set([
   'hone-health-product-manager-ai-5209898008'
 ]);
 
-export const jobs = [...december23Jobs, ...rawJobs]
+export const jobs = [...december31Jobs, ...december23Jobs, ...rawJobs]
   .filter(job => !retiredJobIds.has(job.id))
   .map(job => ({...job, checkedAt: jobsEdition, status: 'Open when checked'}));

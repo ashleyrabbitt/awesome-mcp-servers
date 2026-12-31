@@ -13,7 +13,7 @@ export function growthFixRegistration() {
  return `<section class="studio-action-band" aria-labelledby="growth-fix-workshop"><div><h2 id="growth-fix-workshop">Where do good inquiries stall?</h2><p>The group workshop is paused. With the $497 Growth Fix, Ashley helps you simplify one offer, its inquiry step and the first customer reply.</p></div><a href="https://agency.waymaker.cx/growth-sprint?utm_source=aisuperpower&amp;utm_medium=referral&amp;utm_campaign=growth_fix">Explore the implementation service →</a></section>`;
 }
 
-export const eventsChecked='2026-12-23';
+export const eventsChecked='2026-12-31';
 const eventDateFormat = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 const researchedEvents = learningPicks.filter(row=>row.group==='events').map(row=>{
  const start = new Date(row.date+'T12:00Z'), end = new Date(row.endDate+'T12:00Z');

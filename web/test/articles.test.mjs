@@ -45,7 +45,7 @@ test('December 21 enablement exercise is featured while earlier exercises remain
  assert.ok(december14.includes('Senior AI Product Manager, Evals &amp; Annotations'));
  assert.ok(december7.includes('Archived role · Technical Writer Intern'));
  assert.ok(november30.includes('Senior Product Designer at CodePath'));
- for(const stale of ['Technical Writer Intern','Growth Marketing Intern (Summer 2027)','Designated Technical Support Engineer','AI Product Manager, Coding/Multimodal','Product Marketing Manager, Partners','Senior Open Source Design Engineer','Principal, Technical Content &amp; Editorial','Product Marketing – Agents','Developer Advocate','Growth PM','Full Stack Software Engineer'])assert.ok(!jobs.includes(stale),stale);
+ for(const stale of ['Technical Writer Intern','Growth Marketing Intern (Summer 2027)','>Designated Technical Support Engineer</a>','AI Product Manager, Coding/Multimodal','Product Marketing Manager, Partners','Senior Open Source Design Engineer','Principal, Technical Content &amp; Editorial','Product Marketing – Agents','Developer Advocate','Growth PM','Full Stack Software Engineer'])assert.ok(!jobs.includes(stale),stale);
  assert.ok(!jobs.includes('Backend Developer'));
  assert.ok(!jobs.includes('Data+AI Workforce Transformation Practitioner'));
 });

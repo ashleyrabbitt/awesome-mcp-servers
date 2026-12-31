@@ -1,4 +1,5 @@
 import {decemberLaunches} from './december-16-collection.mjs';
+import {december31Products} from './december-31-products.mjs';
 import {december23Products} from './december-23-products.mjs';
 import {builderTools} from './ai-builder-tools.mjs';
 import {novemberPricing} from './november-22-pricing.mjs';
@@ -28,7 +29,7 @@ import {workflowTools} from './workflow-tools.mjs';
 import {spotlight} from './spotlight.mjs';
 const make=(id,name,publisher,type,category,roles,description,url,hosting,level,permissions,tag,mark,color)=>({id,name,publisher,type,category,roles,description,url,sourceUrl:url,hosting,level,permissions,tag,mark,color,status:'Documentation reviewed',date:'2026-10-06',pricing:'Check provider',tested:false});
 export const curated=[
-...december23Products,...taskProducts,...catalogAdditions,...builderTools,
+...december31Products,...december23Products,...taskProducts,...catalogAdditions,...builderTools,
 ...productHuntNovemberTwenty,
 ...creatorMarketingPicks,
 onCrew,

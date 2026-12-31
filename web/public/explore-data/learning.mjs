@@ -1,4 +1,6 @@
+import {december31Events} from './december-31-events.mjs';
 export const learningPicks = [
+  ...december31Events,
     {
     "group": "events",
     "id": "wacv-2027",
