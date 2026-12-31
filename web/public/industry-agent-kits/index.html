@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Three AI agent starter kits | AI Superpower</title>
+<meta name="description" content="Build a listing fact check, compare a project request to the agreed scope, or turn a class response pattern into a short lesson. Free offline instructions, sample answers and review checks.">
+<link rel="stylesheet" href="/industry-agent-kits/style.css">
+<link rel="canonical" href="https://aisuperpower.cc/industry-agent-kits">
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="4.5" aria-hidden="true"><path d="M16 0v32M0 16h32M4.7 4.7l22.6 22.6M4.7 27.3L27.3 4.7"/></svg>AI Superpower.</div>
+<button id="saveAll" title="Download three fictional practice kits as a text file"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save all 3 (.txt)</button>
+</div></header>
+<div class="wrap">
+<div class="hero">
+<div><div class="eyebrow">Free field guide &nbsp; / &nbsp; Ashley Kays</div><h1>AI agent starter kits</h1></div>
+<p>Pick a job, copy the instructions into your AI assistant and check its work against a fictional case. Save the kit for offline practice. Running the prompt requires your own AI assistant.</p>
+</div>
+<div role="group" aria-label="Choose your industry" class="choices">
+<button aria-pressed="true" data-i="0"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="m2 11 10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg><span><strong>Real estate</strong><small>Check a listing draft</small></span></button>
+<button aria-pressed="false" data-i="1"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 12h20M10 12v2h4v-2"/></svg><span><strong>Consulting</strong><small>Check a scope change</small></span></button>
+<button aria-pressed="false" data-i="2"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 6C8 3 4 3 2 4v15c2-1 6-1 10 2 4-3 8-3 10-2V4c-2-1-6-1-10 2zM12 6v15"/></svg><span><strong>Educators</strong><small>Plan a short reteach</small></span></button>
+</div>
+<noscript>Open this file in a browser with JavaScript enabled to build and download your practice kits. The downloadable edition also works offline.</noscript>
+<main>
+<section class="top" aria-live="polite"><div id="badge" class="eyebrow"></div><h2 id="title"></h2><p id="goal"></p></section>
+<div class="cols">
+<section class="pane">
+<h3><span>1</span>Build your instructions</h3>
+<p id="tip" class="muted"></p>
+<div role="group" aria-label="Input material" class="toggle"><button id="example" aria-pressed="true">Fictional case</button><button id="own" aria-pressed="false">My practice notes</button></div>
+<div id="inputs"></div>
+<details id="promptBox"><summary>Read the full prompt</summary><textarea id="prompt" aria-label="Generated instructions" rows="13" readonly></textarea></details>
+<div class="actions"><button class="primary" id="copy">Copy prompt</button><button id="save">Save kit (.txt)</button></div>
+<div id="feedback" role="status"></div>
+<p class="muted">Use a fresh chat with external actions turned off. Paste the prompt, run it once, then compare the result here. Remove private information before using your own notes.</p>
+</section>
+<section class="pane">
+<h3><span>2</span>Compare the result</h3>
+<p class="muted" id="compare"></p>
+<dl class="reference" id="reference"></dl>
+<h3><span>3</span>Review before use</h3>
+<div class="checks" id="checks"></div>
+<div id="count" class="count" role="status"></div>
+<div class="meter" aria-hidden="true"><div id="bar"></div></div>
+<details id="challenge"><summary>Try a harder case</summary><p id="twist"></p><p id="expected"></p></details>
+</section>
+</div>
+<section class="pathways" aria-label="Other options">
+<a href="/industry-agent-kits-offline.html" download="AI-Superpower-Starter-Kits.html">Download all three kits for offline use ↓</a>
+<a href="https://agency.waymaker.cx/agent-workflows/starter?utm_source=aisuperpower&amp;utm_medium=referral&amp;utm_campaign=one_workflow&amp;utm_content=industry_kits" rel="noreferrer">Want help setting up a recurring task? See the $500 setup ↗</a>
+<a href="/ai-for-your-work">Explore AI for your role ↗</a></section></main>
+<footer class="foot"><div><strong>AI Superpower · Ashley Kays</strong><br>Nothing is sent by this page. Notes stay in memory while it is open. Saved files and clipboard copies remain on your device. “Save all 3” includes only the fictional cases.</div><button id="clear">Clear my notes &amp; checks</button></footer>
+<pre id="print" hidden></pre>
+</div>
+<script src="/industry-agent-kits/main.js" defer></script>
+</body></html>
