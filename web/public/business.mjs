@@ -39,8 +39,18 @@ function refreshSubmissions(page=0){
  if(!target||!reportData?.submissions)return;
  target.innerHTML=submissionQueue(reportData.submissions,document.querySelector('#maker-search')?.value||'',document.querySelector('#maker-group')?.value||'',page);
 }
+// Only pass the public listing identifier to the existing approval workflow.
+function listingSlug(value){
+ const raw=String(value??'').trim();
+ if(/^[a-z0-9-]{2,120}$/.test(raw))return raw;
+ const match=raw.match(/^(?:https:\/\/(?:www\.)?aisuperpower\.cc)?\/tools\/([a-z0-9-]{2,120})\/?(?:[?#].*)?$/);
+ if(match)return match[1];
+ throw Error('Paste your published AI Superpower listing link or the part after /tools/. Check Maker Desk if your listing is still pending.');
+}
+
 export function campaignInquiry(values,now=new Date()){
  const {featured_week,...data}=values;
+ if(data.tool_id || (data.offer==='featured' && Object.hasOwn(data,'tool_id')))data.tool_id=listingSlug(data.tool_id);
  const quote=sponsorQuotes.find(o=>o[0]===data.offer);
  if(quote){
    if((data.details||'').trim().length<20)throw Error('Describe your product and goal in at least 20 characters.');
@@ -60,6 +70,7 @@ export function installBusiness(items){getItems=items;
    const offer=event.target;
    if(!offer.matches('[data-business="inquiry"] select[name="offer"]'))return;
    const week=offer.form.querySelector('[data-featured-week]');
+   offer.form.elements.namedItem('tool_id').required=offer.value==='featured';
    if(!week)return;
    week.hidden=offer.value!=='featured';
    week.querySelector('select').disabled=week.hidden;

@@ -5,6 +5,7 @@ import {curated} from '../public/catalog.mjs';
 import {listingReceipt} from '../public/receipt-offers.mjs';
 import {businessPage} from '../public/business-views.mjs';
 import {featuredPlacementHref} from '../public/featured-placement.mjs';
+import {campaignInquiry} from '../public/business.mjs';
 import {createServer} from '../server.mjs';
 
 const editorial=/never changes approval, review speed or editorial ranking/;
@@ -86,4 +87,32 @@ test('direct service and workflow submit links render without the featured place
   assert.match(html,/id="listing-form"/);
   assert.doesNotMatch(html,/id="featured-placement"|data-featured-placement/);
  }
+});
+
+test('makers can find an approved listing or keep a pending submission free',()=>{
+ const card=renderRoute('/submit',curated).split('id="featured-placement"')[1].split('</article>')[0];
+ assert.match(card,/href="#listing-form"/);
+ assert.match(card,/href="\/maker" target="_blank" rel="noopener noreferrer"/);
+ assert.match(card,/Promote this tool/);
+ const receipt=listingReceipt('tool',{reference:'test',email_sent:false});
+ assert.match(receipt,/Your new listing is pending/);
+ assert.doesNotMatch(receipt,/Request a week now/i);
+ const form=businessPage('/advertise',{offer:'featured',tool:'my-tool'});
+ assert.match(form,/name="tool_id" type="text" value="my-tool"[^>]*required/);
+ assert.match(form,/For published tools only/);
+ assert.doesNotMatch(form,/buy\.stripe\.com|checkout\.stripe\.com/);
+ for(const offer of ['listing-copy','listing-help','training']) {
+  assert.doesNotMatch(businessPage('/advertise',{offer}),/name="tool_id"[^>]*required/);
+ }
+});
+
+test('a pasted listing URL sends only its slug, without changing consent',()=>{
+ const draft={offer:'featured',details:'A fictional product for a test audience.',consent:false};
+ for(const value of ['my-tool',' /tools/my-tool/ ','https://aisuperpower.cc/tools/my-tool?utm_source=test#about','https://www.aisuperpower.cc/tools/my-tool/']){
+  assert.deepEqual(campaignInquiry({...draft,tool_id:value}),{...draft,tool_id:'my-tool'});
+ }
+ for(const value of ['','  ','https://other.invalid/tools/my-tool','https://aisuperpower.cc.attacker.invalid/tools/my-tool','https://aisuperpower.cc/tools/my-tool/other','/tools/a','my tool']){
+  assert.throws(()=>campaignInquiry({...draft,tool_id:value}),/Maker Desk/);
+ }
+ assert.equal(campaignInquiry({offer:'listing-help',tool_id:''}).tool_id,'');
 });
