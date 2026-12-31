@@ -56,7 +56,7 @@ export function starterView(params){
       <button type="button" class="button light" data-starter-save="${e(query)}">Save plan on this device</button>
     </div>
     <span role="status" data-starter-status></span>
-    <p><a class="text-link" href="/field-tests/${p.id}">Compare three tools</a> · <a class="text-link" download href="/downloads/${p.id}.md" data-task-action="download" data-task-id="${p.id}">Download the practice guide</a></p>
+    <p><a class="text-link" href="/field-tests/${p.id}">Compare three tools</a> · <a class="text-link" href="/downloads/${p.id}.md">Get the practice guide (email access)</a></p>
     ${requested?`<details class="starter-help"><summary>Want Ashley’s help with this task?</summary>
        <p>Bring your example and review the result with Ashley in a $350 AI Working Session. Agree on the scope, timing and terms before paying.</p>
        <a class="text-link" href="/work-with-us?offer=working-session&amp;workflow=${p.id}#request" data-task-action="help" data-task-id="${p.id}">Ask about this session →</a>
@@ -131,6 +131,6 @@ export function installStarter(){
         event('workflow_plan_saved',choice);
       }
       updateSaved();
-    }catch{status.textContent='Browser storage is unavailable. Download the practice guide to keep a copy.';}
+    }catch{status.textContent='Browser storage is unavailable. Bookmark this page to reopen your plan.';}
   },true);
 }
